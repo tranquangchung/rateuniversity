@@ -107,6 +107,13 @@ export default async function mapPage(el) {
   // Hàng này bắt đầu trung tính ("Chấm trường một chạm") — không tự gán trường.
   // Chưa chọn trường (currentId null) thì hàng số mờ (p-map-quickoff), bấm số sẽ hiện lời
   // nhắc "Chọn trường trước đã" + đưa con trỏ tới ô "Gõ tên trường…".
+  // Mạng chậm có cửa sổ "đang lưu trường": vừa bấm chọn trường trong hộp hỏi, setHome
+  // còn bay chưa về thì currentId vẫn null. Cờ homePending phân biệt cửa sổ này với
+  // "chưa chọn trường": điểm bấm trong lúc đang lưu được XẾP HÀNG (quickQueued),
+  // không hiện lời nhắc ngược, không giật tiêu điểm — sự kiện 'home' về là ghi luôn.
+  let homePending = false;
+  let homePickId = null; // trường đang được lưu — chỉ xả cú bấm xếp hàng khi đúng trường đó về
+  let quickQueued = null;
   const quickLabel = h('span', { class: 'muted small' }, 'Chấm trường một chạm');
   const quickHint = h('p', { class: 'small muted p-map-quickhint', role: 'status', hidden: true }, 'Chọn trường trước đã');
   const quickRow = h('div', { class: 'p-map-quick p-map-quickoff' }, quickLabel,
@@ -114,6 +121,7 @@ export default async function mapPage(el) {
       Array.from({ length: 10 }, (_, i) => h('button', {
         class: 'btn p-map-quickbtn', type: 'button', 'aria-label': `Chấm ${i + 1} điểm`,
         onclick: () => {
+          if (homePending) { quickQueued = i + 1; return; } // trường đang lưu — xếp hàng cú bấm, 'home' về là ghi
           if (!currentId) {
             quickHint.hidden = false;
             const inp = askPick.querySelector('input');
@@ -134,7 +142,13 @@ export default async function mapPage(el) {
   let pickedInAsk = false;
   const askPick = schoolPicker({
     label: 'Bạn học trường nào?',
-    onpick: s => { pickedInAsk = true; setHome(s.id).catch(err => { toast(err.message); pickedInAsk = false; }); },
+    onpick: s => {
+      pickedInAsk = true;
+      // đặt cờ TRƯỚC khi setHome bay — cú bấm điểm trong lúc chờ được xếp hàng,
+      // không bị chốt chặn hiểu nhầm thành "chưa chọn trường".
+      homePending = true; homePickId = s.id; quickQueued = null; // đổi trường mới → cú bấm xếp hàng của trường cũ vô hiệu
+      setHome(s.id).catch(err => { toast(err.message); pickedInAsk = false; homePending = false; homePickId = null; quickQueued = null; });
+    },
   });
   // Câu dẫn khớp với hàng một chạm — chọn trường trước, rồi mới chấm.
   const askBox = h('div', { class: 'stack p-map-ask', hidden: !asking },
@@ -530,7 +544,17 @@ export default async function mapPage(el) {
   // pickedInAsk = vừa chọn trường trong hộp hỏi lần đầu — chỉ làm mới thẻ
   // chấm (setCurrent, không zoom), hộp vẫn mở; choose() sẽ endAsk + zoom bản đồ, quá
   // tay cho luồng này (người dùng còn có thể bấm "Để sau" hoặc chạm số).
+  // Trường vừa lưu về mà có cú bấm điểm xếp hàng trong lúc chờ (homePending) thì
+  // ghi luôn cú bấm đó — endAsk trước vì doRate từ chối khi hộp hỏi còn mở.
   const onHome = e => {
+    if (homePending && e.detail.id === homePickId) {
+      homePending = false; homePickId = null;
+      pickedInAsk = false;
+      setCurrent(e.detail.id, false);
+      const q = quickQueued; quickQueued = null;
+      if (q != null) { endAsk(); doRate(q); }
+      return;
+    }
     if (e.detail.id && pickedInAsk) { pickedInAsk = false; setCurrent(e.detail.id, false); return; }
     if (e.detail.id) choose(e.detail.id, true); else renderCur();
   };
@@ -563,7 +587,7 @@ export default async function mapPage(el) {
     stamp(score);
     try {
       const cmt = commentTa ? commentTa.value.trim() : '';
-      const { post, below } = await rate(s.id, score, cmt || undefined);
+      const { post, below, above } = await rate(s.id, score, cmt || undefined);
       if (dead) return; // rời trang lúc POST đang gửi — không vẽ tiếp lên map đã gỡ
       if (post) toast('Đã đăng kèm bình luận của bạn.');
       if (commentTa) { notes.delete(s.id); commentTa.value = ''; commentDetails.open = false; }
@@ -573,7 +597,7 @@ export default async function mapPage(el) {
       // Chữ đầu bọc trong span để co được trên màn hẹp — text trần với
       // nowrap là flex item không co (min-width:auto), đẩy nút Hoàn tác tràn mép phải.
       doneRow.replaceChildren(h('span', {}, `Đã chấm ${s.short} ${score} điểm.`),
-        h('span', { class: 'muted small' }, cheer(score, below)),
+        h('span', { class: 'muted small' }, cheer(score, below, above)),
         h('button', { class: 'btn', type: 'button', onclick: () => undoRate(s.id, before, post) }, 'Hoàn tác'));
       doneRow.hidden = false;
       const next = firstUnrated(s);

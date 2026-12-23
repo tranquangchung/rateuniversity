@@ -182,19 +182,25 @@ export async function rate(id, score, comment) {
   dispatchEvent(new CustomEvent('rated', { detail: { id, score } })); return r;
 }
 // Câu nói vui sau khi chấm: một câu ngắn theo từng mức điểm, kèm
-// so sánh với những người chấm khác — `below` là % người khác chấm thấp hơn mình
-// (server trả về; null khi mình là người chấm đầu tiên nên chỉ nói câu điểm số).
+// so sánh với những người chấm khác — `below` là % người khác chấm thấp hơn mình,
+// `above` là % người khác chấm cao hơn mình (server trả về; null khi mình là người
+// chấm đầu tiên nên chỉ nói câu điểm số).
 const CHEER_LINE = {
   1: 'Mạnh tay thật đó.', 2: 'Nghiêm khắc có thừa.', 3: 'Chưa hài lòng rồi.',
   4: 'Chưa qua môn của bạn.', 5: 'Tròn điểm, chưa tròn niềm tin.', 6: 'Tạm ổn, chưa xuất sắc.',
   7: 'Ổn áp, được đó.', 8: 'Đáng giới thiệu luôn.', 9: 'Còn thiếu một bước nữa là hoàn hảo.',
   10: 'Hết lời để khen luôn!',
 };
-export const cheer = (score, below) => {
+// Nhánh "khó tính hơn" theo `above` — % người khác chấm CAO HƠN mình thật sự.
+// Đừng dùng 100 − below: nó gộp cả phiếu đồng điểm vào phần "không thấp hơn",
+// nên trường mọi lượt đều bằng điểm sẽ hiện "khó tính hơn 100%" trong khi
+// không ai chấm cao hơn mình. below và above không thể cùng >= 55 vì tổng hai
+// số luôn ≤ 100%, nên thứ tự hai nhánh trên không hoán đổi được.
+export const cheer = (score, below, above) => {
   const line = CHEER_LINE[score] || '';
   if (below == null) return line;
   if (below >= 55) return `${line} Bạn rộng tay hơn ${below}% người chấm trường này.`;
-  if (below <= 45) return `${line} Bạn khó tính hơn ${100 - below}% người chấm trường này.`;
+  if (above >= 55) return `${line} Bạn khó tính hơn ${above}% người chấm trường này.`;
   return `${line} Điểm của bạn na ná mọi người.`;
 };
 /** Hoàn tác lượt chấm: trả về điểm cũ, hoặc xoá hẳn nếu trước đó chưa chấm. */

@@ -102,7 +102,7 @@ export default async function (el, params, query) {
         onclick: act(async () => {
           const r = await rate(id, n);
           // Câu nói vui theo điểm + so với người chấm khác.
-          toast(`Cảm ơn bạn đã chấm ${n} điểm cho ${s.short}. ${cheer(n, r.below)}`);
+          toast(`Cảm ơn bạn đã chấm ${n} điểm cho ${s.short}. ${cheer(n, r.below, r.above)}`);
           await refresh();
         }),
       }, String(n)));

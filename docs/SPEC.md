@@ -3,7 +3,7 @@ Web chấm điểm các trường đại học Việt Nam từ 1 đến 10 trên
 "Trường tôi" = trường người dùng chọn (`home`), "trường bạn" = các trường còn lại. Giao diện 100% tiếng Việt có dấu, giọng thân thiện, xưng "bạn". Không cần đăng ký. Không bịa số liệu: chưa có dữ liệu thì hiện trạng thái trống có hướng dẫn.
 
 ## Kỹ thuật
-- Backend: Cloudflare Worker (`src/worker.js`, ES module, không thư viện ngoài) + D1 (`schema.sql`) + static assets từ `public/`. Cấu hình `wrangler.jsonc`: binding `DB` (D1), `ASSETS`, `run_worker_first: true` — mọi lời vào `/api/` và `/auth/` chạy qua Worker, còn lại phục vụ static. Danh sách trường import thẳng từ `data/universities.json`, không để trong D1.
+- Backend: Cloudflare Worker (`src/worker.js`, ES module, không thư viện ngoài) + D1 (`schema.sql`) + static assets từ `public/`. Cấu hình `wrangler.jsonc`: binding `DB` (D1), `ASSETS`, `run_worker_first` cho `/api/*`, `/auth/*`, `/s/*`; `workers_dev: false` nên Worker chỉ được gọi qua Pages — các đường này chạy qua Worker, còn lại phục vụ static. Danh sách trường import thẳng từ `data/universities.json`, không để trong D1.
 - Hạn mức free: 5 triệu dòng đọc, 100 nghìn dòng ghi mỗi ngày. Không quét bảng ratings để tính trung bình: giữ sẵn bảng tổng hợp cập nhật cùng `DB.batch()` khi chấm; mọi truy vấn có index.
 - Chặn abuse: POST phải cùng origin với trang (chặn cross-site, 403), body JSON ≤16KB, giới hạn 60 POST/phút theo IP, hơn 20 khách mới/phút theo IP → 429.
 - Frontend: HTML + CSS + ES modules thuần trong `public/`. Không build, không CDN, không framework. Trình duyệt chỉ gọi cùng origin.
@@ -27,7 +27,7 @@ Danh tính: cookie `sid` ngẫu nhiên 256 bit (HttpOnly, SameSite=Lax, Secure k
 - GET /schools → `{schools:[School + {avg:number|null, count, points, rank}]}` — points/rank là điểm xếp hạng cân bằng, cùng một con số dùng ở mọi trang (xem /rankings).
 - GET /me → `{home:id|null, ratings:{id:score}, brick:{today,school,streak}, tag, user:{nick,named}|null, loginEnabled, devLogin}` — `nick` đã là tên hiển thị: chưa đặt tên (hoặc nickname cũ dạng `Bạn <5-6 hex>`) → server trả `Sinh viên giấu tên`, `named:false`.
 - POST /home `{school:id|null}` → `{ok:true}`
-- POST /rate `{school, score:1..10 nguyên, comment?}` → `{avg, count, below, post?}` — một lượt/person/trường, chấm lại là ghi đè; `score:null` xoá lượt chấm (trả `{avg,count}`); `below` = % lượt chấm khác (trừ của mình) thấp hơn điểm mình vừa cho, `null` khi tổng ≤1 lượt; `comment` (nếu có) thành bài Tranh luận gắn điểm, cần đăng nhập.
+- POST /rate `{school, score:1..10 nguyên, comment?}` → `{avg, count, below, above, post?}` — một lượt/person/trường, chấm lại là ghi đè; `score:null` xoá lượt chấm (trả `{avg,count}`); `below`/`above` = % lượt chấm khác (trừ của mình) thấp hơn/cao hơn điểm mình vừa cho, `null` khi tổng ≤1 lượt; `comment` (nếu có) thành bài Tranh luận gắn điểm, cần đăng nhập.
 - GET /stats → `{schools, ratings, average|null, raters}`
 - GET /school/:id → `{school (có avg,count,points,rank), rank:int|null, histogram:[10 số], median|null, trend:[{date,avg,count}] (30 ngày, chỉ ngày có chấm), highest:[{school,avg,count}], lowest:[...], supporters, bricks, builders}` — highest/lowest = nhóm người chấm theo home, khác chính nó, ≥3 lượt, mốc trung bình 5,5, tối đa 5.
 - GET /rankings?sort=top|low|most&region=&province=&type=&field= → `{items:[{id,avg,count,points,rank}], minVotes:3}` — điểm Bayes `(C·m + sum)/(C + n)` với C=5, m=trung bình chung cả web (5,5 nếu chưa có dữ liệu); `avg` trả về vẫn là trung bình thật; top/low chỉ gồm trường ≥3 lượt, most thì không.

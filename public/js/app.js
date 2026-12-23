@@ -20,6 +20,7 @@ const routes = {
 
 let cleanup = null;
 let token = 0;
+let mount = null; // hộp chứa của lượt vẽ hiện tại — lượt vẽ kế tách nó khỏi tài liệu
 
 function parseHash() {
   const raw = location.hash.replace(/^#/, '');
@@ -42,6 +43,11 @@ function note(msg, err) {
 async function render() {
   const my = ++token;
   if (cleanup) { try { cleanup(); } catch { /* trang cũ tự dọn */ } cleanup = null; }
+  // Tách hộp của lượt vẽ trước khỏi tài liệu: lượt cũ đang chờ mạng ở bất kỳ await nào
+  // mà tỉnh dậy muộn cũng chỉ vẽ vào hộp đã gỡ — trang hiện tại không bao giờ bị
+  // chồng thêm một bản trang cũ. Nếu lượt cũ về muộn kèm hàm dọn, bên dưới vẫn gọi
+  // hàm đó để gỡ hẹn giờ, listener của nó.
+  if (mount) mount.remove();
   hideToast(); // chuyển trang là tắt thông báo còn sót của trang trước
   const { segs, query } = parseHash();
   const name = segs[0] || '';
@@ -66,13 +72,18 @@ async function render() {
 
   if (!route) { note('Không tìm thấy trang bạn muốn vào.'); return; }
 
-  app.replaceChildren(h('div', { class: 'page' }, h('div', { class: 'sheet empty' }, 'Đang tải trang…')));
+  // Mỗi lượt vẽ một hộp RIÊNG: trang mới dựng trong hộp này. Hộp cũ đã bị gỡ từ đầu
+  // hàm nên module cũ chờ mạng xong vẫn an toàn khi append vào hộp của mình.
+  const box = h('div');
+  mount = box;
+  box.append(h('div', { class: 'page' }, h('div', { class: 'sheet empty' }, 'Đang tải trang…')));
+  app.replaceChildren(box);
   try {
     const mod = await import(route.page);
     if (my !== token) return; // đã chuyển trang trong lúc tải
     if (typeof mod.default !== 'function') throw new Error('Trang không có hàm mặc định.');
-    app.replaceChildren();
-    const res = await mod.default(app, segs.slice(1), query);
+    box.replaceChildren();
+    const res = await mod.default(box, segs.slice(1), query);
     if (my !== token) { if (typeof res === 'function') { try { res(); } catch { /* bỏ qua */ } } return; }
     if (typeof res === 'function') cleanup = res;
   } catch (err) {

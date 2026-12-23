@@ -63,10 +63,10 @@ test('POST /api/rate: chấm điểm rồi đổi điểm, upsert một điểm/
   const b = S(1);
   let r = await c.post('/api/rate', { school: b, score: 8 });
   assert.equal(r.status, 200);
-  assert.deepEqual(r.json, { avg: 8, count: 1, below: null }); // phiếu đầu tiên: không ai để so sánh
+  assert.deepEqual(r.json, { avg: 8, count: 1, below: null, above: null }); // phiếu đầu tiên: không ai để so sánh
   r = await c.post('/api/rate', { school: b, score: 5 }); // đổi điểm
   assert.equal(r.status, 200);
-  assert.deepEqual(r.json, { avg: 5, count: 1, below: null });
+  assert.deepEqual(r.json, { avg: 5, count: 1, below: null, above: null });
   let s = (await getSchools(url)).find(x => x.id === b);
   assert.equal(s.avg, 5);
   assert.equal(s.count, 1);
@@ -285,6 +285,7 @@ test('POST /api/rate trả về below: % người chấm khác thấp điểm h�
   r = await me.post('/api/rate', { school: t, score: 8 }); // giữ nguyên 8
   assert.equal(r.json.count, 5);
   assert.equal(r.json.below, 100, 'cả 4 người còn lại đều chấm thấp hơn 8');
+  assert.equal(r.json.above, 0, 'không ai chấm cao hơn 8');
   // Thêm 2 người chấm 8 và 2, mình đổi xuống 5 → phiếu: 2,3,3,3,3,5,8
   // Phiếu người khác thấp hơn 5: 1+4=5 trên tổng 6 phiếu của họ → round(5/6*100)=83
   assert.equal((await newClient(url).post('/api/rate', { school: t, score: 8 })).status, 200);
@@ -293,4 +294,33 @@ test('POST /api/rate trả về below: % người chấm khác thấp điểm h�
   assert.equal(r.json.avg, 3.9); // (5+3*4+8+2)/7 = 27/7
   assert.equal(r.json.count, 7);
   assert.equal(r.json.below, 83);
+});
+
+test('POST /api/rate trả về above: % người chấm khác cao điểm hơn mình; đồng điểm → 0', async () => {
+  // Trường riêng S(61) để không đụng số liệu các test trước.
+  const t = S(61);
+  const me = newClient(url);
+  let r = await me.post('/api/rate', { school: t, score: 10 });
+  assert.equal(r.json.below, null);
+  assert.equal(r.json.above, null, 'người chấm đầu tiên chưa có gì để so sánh');
+  // Mọi người còn lại cũng chấm 10 — đồng điểm toàn bộ: không ai cao hơn, không ai thấp hơn mình.
+  // Câu nói vui phải dựa vào above thật ở trạng thái này, đừng suy ra từ 100 − below.
+  for (let i = 0; i < 3; i++) {
+    const g = newClient(url);
+    assert.equal((await g.post('/api/rate', { school: t, score: 10 })).status, 200);
+  }
+  r = await me.post('/api/rate', { school: t, score: 10 });
+  assert.equal(r.json.count, 4);
+  assert.equal(r.json.below, 0);
+  assert.equal(r.json.above, 0, 'mọi lượt đồng điểm — không ai cao hơn mình');
+  // Thêm 2 người chấm 4 rồi mình đổi xuống 8 → phiếu: 4,4,8,10,10,10.
+  // Phiếu người khác: 4,4,10,10,10 — cao hơn 8 là 3/5 → 60; thấp hơn 8 là 2/5 → 40.
+  for (let i = 0; i < 2; i++) {
+    const g = newClient(url);
+    assert.equal((await g.post('/api/rate', { school: t, score: 4 })).status, 200);
+  }
+  r = await me.post('/api/rate', { school: t, score: 8 });
+  assert.equal(r.json.count, 6);
+  assert.equal(r.json.above, 60);
+  assert.equal(r.json.below, 40);
 });

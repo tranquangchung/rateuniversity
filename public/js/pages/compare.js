@@ -8,16 +8,8 @@ import { postCard } from './debate.js'; // vẽ bài viết cùng kiểu với t
 
 const WEAK_N = 10; // dưới 10 lượt chấm điểm còn dao động mạnh — tô mờ điểm + nhắc "chưa đủ người chấm"
 
-// đổi trường liên tiếp qua hash làm app.js mount trang chồng nhau — lượt mount cũ đang
-// chờ loadBase() sẽ tỉnh dậy SAU khi lượt mới đã dọn xong DOM và append root của mình vào.
-// Mỗi lượt mount lấy một số thứ tự; lượt cũ thấy mình lỗi thời thì tự bỏ, không dựng
-// DOM chồng lên lượt mới.
-let mountSeq = 0;
-
 export default async function (el, params, query) {
-  const myMount = ++mountSeq;
   try { await loadBase(); } catch { /* danh sách trống — picker vẫn gõ được, kết quả tự hiện trống */ }
-  if (myMount !== mountSeq) return; // đã có lượt mount mới hơn — bỏ, không append chồng lên
 
   let a = query.get('a') || state.me.home || null;
   let b = query.get('b') || null;

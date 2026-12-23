@@ -3,8 +3,8 @@
   "name": "chamdiemtruong",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
-  "workers_dev": true,
-  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": true },
+  "workers_dev": false,
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/auth/*", "/s/*"] },
   "d1_databases": [{ "binding": "DB", "database_name": "truong-ban-truong-toi", "database_id": "61587458-db84-4947-b2f9-f5c3cc19f400" }],
   "ratelimits": [
     { "name": "POST_LIMIT", "namespace_id": "8201", "simple": { "limit": 60, "period": 60 } },

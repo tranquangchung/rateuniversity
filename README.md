@@ -37,8 +37,8 @@ Worker (deploy trước):
 1. `npx wrangler login`
 2. `npx wrangler d1 create truong-ban-truong-toi`, chép `database_id` vào `wrangler.jsonc`
 3. `npx wrangler d1 execute DB --remote --file schema.sql` (chỉ chạy một lần)
-4. Google Cloud Console: tạo OAuth Client ID loại Web application, redirect URI `https://chamdiemtruong.pages.dev/auth/callback` (địa chỉ chính; địa chỉ workers.dev cũ chỉ còn tự chuyển hướng sang pages.dev, trừ `/api`); điền Client ID vào `vars.GOOGLE_CLIENT_ID` trong `wrangler.jsonc` (đây là giá trị công khai, không phải bí mật); chuyển màn hình consent sang "In production"
-5. `npx wrangler secret put GOOGLE_CLIENT_SECRET` — đây là bí mật duy nhất cần đặt; tuyệt đối không ghi giá trị vào code hay file cấu hình
+4. Google Cloud Console: tạo OAuth Client ID loại Web application, redirect URI `https://chamdiemtruong.pages.dev/auth/callback`; điền Client ID vào `vars.GOOGLE_CLIENT_ID` trong `wrangler.jsonc` (đây là giá trị công khai, không phải bí mật); chuyển màn hình consent sang "In production"
+5. `npx wrangler secret put GOOGLE_CLIENT_SECRET` (làm lại nếu xoá Worker rồi tạo mới) — đây là bí mật duy nhất cần đặt; tuyệt đối không ghi giá trị vào code hay file cấu hình
 6. `npx wrangler deploy`
 
 Chưa có Google Client ID vẫn deploy được: phần bình luận sẽ hiện "Bình luận sắp mở".

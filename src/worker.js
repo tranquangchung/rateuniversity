@@ -226,12 +226,16 @@ async function post(path, body, me, env) {
     aggCache = null;
     const note = text ? (await addPost(db, me, { school: id, text, score, now })).id : undefined;
     const a = await db.prepare('SELECT n,sum FROM school_agg WHERE school=?').bind(id).first();
-    // % người chấm khác đã cho thấp điểm hơn mình — câu nói vui sau khi chấm.
-    // Bỏ phiếu của mình khỏi tổng; phiếu của mình nằm đúng ô `score`, nên mọi ô thấp hơn đều là của người khác.
+    // % người chấm khác đã cho thấp/cao điểm hơn mình — câu nói vui sau khi chấm.
+    // Bỏ phiếu của mình khỏi tổng; phiếu của mình nằm đúng ô `score`, nên mọi ô thấp hơn
+    // đều là của người khác chấm thấp hơn, mọi ô cao hơn đều là người khác chấm cao hơn.
+    // Đồng điểm không nằm ở cả hai đầu — câu "khó tính hơn" phải dùng `above` thật,
+    // đừng lấy 100 − below vì sẽ gộp cả phiếu đồng điểm vào.
     const hh = await histogram(db, id);
     const total = hh.reduce((p, c) => p + c, 0);
     const below = total > 1 ? Math.round(hh.slice(0, score - 1).reduce((p, c) => p + c, 0) / (total - 1) * 100) : null;
-    return { avg: avg(a.sum, a.n), count: a.n, post: note, below };
+    const above = total > 1 ? Math.round(hh.slice(score).reduce((p, c) => p + c, 0) / (total - 1) * 100) : null;
+    return { avg: avg(a.sum, a.n), count: a.n, post: note, below, above };
   }
   if (path === '/battle/vote') {
     if (!['a', 'b'].includes(body.side)) throw new Fail(400, 'Bạn chọn một trong hai trường nhé.');
@@ -285,8 +289,6 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url), headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
     const isApi = url.pathname.startsWith('/api/'), isAuth = url.pathname.startsWith('/auth/');
-    // Địa chỉ cũ chuyển sang địa chỉ ngắn (trừ /api, để tab đang mở dở không lỗi). Trình duyệt tự giữ phần #/...
-    if (url.hostname === 'chamdiemtruong.weblab-vn.workers.dev' && !isApi && req.method === 'GET') return Response.redirect('https://chamdiemtruong.pages.dev' + url.pathname + url.search, 302);
     if (url.pathname.startsWith('/s/') && req.method === 'GET') return handleShare(url, env); // phần này ở src/share.js
     if (!isApi && !isAuth) return env.ASSETS.fetch(req);
     try {

@@ -193,6 +193,9 @@ export default async function mapPage(el) {
   const live = h('div', { class: 'p-map-live', 'aria-label': 'Chuyện đang diễn ra' });
   const left = h('div', { class: 'p-map-left' }, h('h1', { class: 'p-map-sr' }, 'Chấm điểm các trường trên bản đồ'), live, toolbar, legend, wrap);
   root.append(left, panel);
+  // Nghe NGAY khi dựng xong khung, trước mọi await tải bản đồ: người bấm nhanh (hoặc mạng chậm)
+  // chọn trường khi bản đồ chưa về thì sự kiện 'home' vẫn tới, cú bấm điểm xếp hàng không bị quên.
+  addEventListener('home', onHome);
   el.replaceChildren(root);
   // Thẻ chấm điểm + bảng live không phụ thuộc Leaflet hay vn-provinces.json —
   // vẽ ngay sau khi chèn DOM, trước lần vẽ đầu tiên. Để tới lúc bản đồ tải xong mới chạy,
@@ -201,7 +204,7 @@ export default async function mapPage(el) {
 
   if (!window.L) {
     wrap.append(h('div', { class: 'empty' }, 'Thiếu Leaflet — không vẽ được bản đồ, nhưng bạn vẫn chấm điểm được bên dưới.'));
-    document.addEventListener('keydown', onKey); addEventListener('home', onHome);
+    document.addEventListener('keydown', onKey);
     return () => { document.removeEventListener('keydown', onKey); removeEventListener('home', onHome); };
   }
 
@@ -546,7 +549,8 @@ export default async function mapPage(el) {
   // tay cho luồng này (người dùng còn có thể bấm "Để sau" hoặc chạm số).
   // Trường vừa lưu về mà có cú bấm điểm xếp hàng trong lúc chờ (homePending) thì
   // ghi luôn cú bấm đó — endAsk trước vì doRate từ chối khi hộp hỏi còn mở.
-  const onHome = e => {
+  function onHome(e) {
+    if (!root.isConnected) return; // đã rời trang khi bản đồ còn đang tải
     if (homePending && e.detail.id === homePickId) {
       homePending = false; homePickId = null;
       pickedInAsk = false;
@@ -557,7 +561,7 @@ export default async function mapPage(el) {
     }
     if (e.detail.id && pickedInAsk) { pickedInAsk = false; setCurrent(e.detail.id, false); return; }
     if (e.detail.id) choose(e.detail.id, true); else renderCur();
-  };
+  }
 
   function setCurrent(id, pan = true) {
     currentId = id;
@@ -783,7 +787,7 @@ export default async function mapPage(el) {
   /* ---------- khởi động trang ---------- */
   // renderCur + loadLive đã chạy ngay sau khi chèn DOM — ở đây chỉ vẽ bản đồ.
   drawSchools();
-  document.addEventListener('keydown', onKey); addEventListener('home', onHome);
+  document.addEventListener('keydown', onKey);
   map.invalidateSize();
   if (last && last.view && last.id === currentId) map.setView(...last.view, { animate: false });
   later(() => map.invalidateSize(), 80); // đợi font/layout settle
@@ -795,6 +799,8 @@ export default async function mapPage(el) {
     mqNarrow.removeEventListener('change', placeLegend);
     for (const t of timers) clearTimeout(t);
     timers.clear();
+    // đang phóng to dở mà rời trang: Leaflet còn hẹn giờ kết thúc hoạt ảnh trên bản đồ đã gỡ → báo lỗi
+    if (map) map._animatingZoom = false;
     try { map.remove(); } catch { /* bỏ qua */ }
     map = schoolLayer = null; // chốt chặn thứ hai: drawSchools/panTo đều kiểm tra !map
   };

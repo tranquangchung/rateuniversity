@@ -132,3 +132,5 @@
      cùng, đổi lấy trang không giật. */
 #app{min-height:calc(100dvh - 61px)}
 @media (max-width:919px){#app{min-height:574px}}
+/* Trang đang chờ dữ liệu (hộp còn rỗng) — hiện chữ thay vì để trắng trơn */
+#app:empty::before,#app>div:empty::before{content:'Đang tải trang…';display:block;padding:72px 16px;text-align:center;color:var(--muted)}

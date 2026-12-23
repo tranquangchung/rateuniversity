@@ -51,7 +51,8 @@ export default async function (el, params, query) {
     if (a) p.set('a', a);
     if (b) p.set('b', b);
     const qs = p.toString();
-    history.replaceState(null, '', `#/so-sanh${qs ? '?' + qs : ''}`);
+    // lượt vẽ cũ về muộn (đã rời trang) không được ghi đè địa chỉ của trang mới
+    if (el.isConnected) history.replaceState(null, '', `#/so-sanh${qs ? '?' + qs : ''}`);
     load();
   }
 

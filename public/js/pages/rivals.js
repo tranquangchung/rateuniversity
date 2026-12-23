@@ -32,7 +32,7 @@ export default async function (el, params, query) {
     listBox);
 
   function sync() {
-    if (cur) history.replaceState(null, '', `#/doi-thu?t=${encodeURIComponent(cur)}`);
+    if (cur && el.isConnected) history.replaceState(null, '', `#/doi-thu?t=${encodeURIComponent(cur)}`);
     load();
   }
 

@@ -614,7 +614,7 @@ export default async function (el, params, query) {
     // phần nào null thì bỏ qua — append(null) sẽ in chữ "null" vào trang
     for (const p of parts) if (p) bodyEl.append(p);
     restoreFocus(fk);
-    if (y) window.scrollTo(0, y);
+    if (y && root.isConnected) window.scrollTo(0, y);
   }
 
   async function load() {

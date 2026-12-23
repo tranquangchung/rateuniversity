@@ -36,7 +36,8 @@ export default async function (el, params, query) {
     const p = new URLSearchParams({ sort: sel.sort });
     for (const k of ['region', 'province', 'type', 'field']) if (sel[k]) p.set(k, sel[k]);
     if (q.trim()) p.set('q', q.trim());
-    history.replaceState(null, '', `#/xep-hang?${p}`);
+    // lượt vẽ cũ về muộn (đã rời trang) không được ghi đè địa chỉ của trang mới
+    if (el.isConnected) history.replaceState(null, '', `#/xep-hang?${p}`);
     // Nút "Lọc" (điện thoại) hiện số bộ lọc đang bật để biết có gì đang áp dụng
     const n = ['region', 'province', 'type', 'field'].filter(k => sel[k]).length;
     filterBtn.replaceChildren(h('span', {}, n ? `Lọc · ${n}` : 'Lọc'));
@@ -195,7 +196,7 @@ export default async function (el, params, query) {
   reload().then(() => {
     try {
       const y = sessionStorage.getItem(SCROLL_KEY);
-      if (y != null) { sessionStorage.removeItem(SCROLL_KEY); window.scrollTo(0, Number(y) || 0); }
+      if (y != null && el.isConnected) { sessionStorage.removeItem(SCROLL_KEY); window.scrollTo(0, Number(y) || 0); }
     } catch { /* sessionStorage không dùng được — cứ để trang ở đầu */ }
   });
 

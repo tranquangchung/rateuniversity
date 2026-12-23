@@ -53,6 +53,9 @@ async function signIn(req, env, url, sub, next, suggest = '') {
       q('DELETE FROM ratings WHERE person=?', G),
       q('DELETE FROM battle_votes WHERE person=?2 AND day IN(SELECT day FROM battle_votes WHERE person=?1)', X, G),
       q('UPDATE battle_votes SET person=?1 WHERE person=?2', X, G),
+      // Phiếu Cúp đi theo tài khoản; trận nào tài khoản đã bầu thì bỏ phiếu của khách để không tính hai lần.
+      q('DELETE FROM cc_vote WHERE person=?2 AND EXISTS(SELECT 1 FROM cc_vote x WHERE x.person=?1 AND x.week=cc_vote.week AND x.day=cc_vote.day AND x.idx=cc_vote.idx)', X, G),
+      q('UPDATE cc_vote SET person=?1 WHERE person=?2', X, G),
       q('UPDATE OR IGNORE bricks SET person=?1 WHERE person=?2', X, G),
       q('UPDATE persons SET home=COALESCE(home,?2) WHERE id=?1', X, me.home),
       q('DELETE FROM sessions WHERE person=?', G),

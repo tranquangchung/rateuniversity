@@ -428,3 +428,19 @@ test('cùng tuần mở từ thư mục khác — đội hình 32 trường gi�
   const s = await stGet(url);
   assert.deepEqual(s.roster, S1.roster, 'ai mở cũng ra cùng một kết quả bốc chọn trong tuần');
 });
+test('khách đã bầu rồi đăng nhập vào tài khoản có sẵn — phiếu đi theo, không tính hai lần', async () => {
+  const url = srv.url, s = await stGet(url), m0 = M(s, 0), m1 = M(s, 1);
+  const cu = await devLogin(url, 'gopphieu'); // tài khoản có sẵn, đã bầu trận 0 cho bên a
+  assert.equal((await vote(cu, s.today, 0, m0.a)).status, 200);
+  const khach = newClient(url); // máy khác, chưa đăng nhập: bầu trận 0 bên b và trận 1 bên b
+  assert.equal((await vote(khach, s.today, 0, m0.b)).status, 200);
+  assert.equal((await vote(khach, s.today, 1, m1.b)).status, 200);
+  assert.equal((await khach.get('/auth/dev?name=gopphieu')).status, 302);
+  const sau = await stGet(url, khach), a0 = M(sau, 0), a1 = M(sau, 1);
+  assert.equal(a0.mine, 'a', 'trận tài khoản đã bầu: giữ phiếu của tài khoản');
+  assert.equal(a0.av, 1); assert.equal(a0.bv, 0, 'phiếu của khách bị bỏ, không cộng đôi');
+  assert.equal(a1.mine, 'b', 'trận chỉ khách bầu: phiếu đi theo tài khoản');
+  assert.equal(a1.bv, 1);
+  const r = await vote(khach, s.today, 1, m1.a);
+  assert.equal(r.json.match.av, 1); assert.equal(r.json.match.bv, 0, 'bầu lại là đổi phiếu, không thêm phiếu');
+});

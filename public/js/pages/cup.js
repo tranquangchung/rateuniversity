@@ -9,7 +9,7 @@
 // mỗi trận là thẻ bấm bầu được ngay trên thẻ; sau khi bầu: cần kéo giật về phía mình,
 // số nhảy lên, logo bật nhẹ + câu blvd đổi theo tình thế; rủ bạn kéo phiếu qua liên kết
 // Facebook đọc được /s/cup/<A>/<B> (shareui.js).
-import { act, api, crest, fmt, h, hasLogo, loadBase, state, toast } from '../core.js';
+import { act, api, crest, fmt, h, loadBase, state, toast } from '../core.js';
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 const schoolOf = x => (typeof x === 'string' ? state.byId.get(x) : x) || null;
 // Tên rút gọn: bỏ tiền tố "Trường Đại học"/"Đại học", "Học viện" thành "HV" (title/aria giữ tên đủ).
@@ -91,10 +91,9 @@ export default async function (el, params, query) {
   const fullName = id => { const s = schoolOf(id); return s ? s.name : String(id); };
   const fmtDay = d => `${d.slice(8, 10)}/${d.slice(5, 7)}`;
   const motionOK = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // trường không logo: chấm màu trường (giống nhánh đấu máy tính); không rõ trường: dấu ?
-  const markOf = (s, cls) => s && !hasLogo(s)
-    ? h('span', { class: `crest ${cls}`, style: { background: s.color }, 'aria-hidden': 'true' })
-    : (s ? crest(s, cls) : h('span', { class: `crest ${cls} p-cup-unknown`, 'aria-hidden': 'true' }, '?'));
+  // trường không logo: vòng tròn chữ viết tắt (crest tự lo); không rõ trường: dấu ?
+  const markOf = (s, cls) => s ? crest(s, cls)
+    : h('span', { class: `crest ${cls} p-cup-unknown`, 'aria-hidden': 'true' }, '?');
   const focusKey = () => { const a = document.activeElement; return a && a.dataset ? a.dataset.fk : null; };
   function restoreFocus(fk) {
     if (!fk) return;
@@ -109,6 +108,8 @@ export default async function (el, params, query) {
   let clockOffset = 0;
   let prevLeftMs = null;
   const syncClock = () => { if (st && typeof st.now === 'number') clockOffset = st.now - Date.now(); };
+  // sang ngày mới các trận đổi hết — bỏ ghim thẻ chính của hôm trước
+  const nhanSt = moi => { if (st && st.today !== moi.today) heroIdx = null; st = moi; syncClock(); };
   const leftMs = () => (st ? Math.min(st.endsAt - (Date.now() + clockOffset), 86400e3) : 0);
   const leftText = () => {
     if (!st) return '';
@@ -124,15 +125,16 @@ export default async function (el, params, query) {
   const pairHas = (m, pair) => pair
     && ((m.a === pair[0] || m.a === pair[1]) && (m.b === pair[0] || m.b === pair[1]));
 
-  // "Nóng nhất" = trận sát nút nhất trong ngày, rồi trận đông phiếu nhất
+  // "Nóng nhất" = trận nhiều điểm nhất trong ngày (phiếu + bình luận), rồi trận sát nút hơn.
+  // Không xét sát nút trước: trận 0–0 chưa ai bầu sẽ luôn đứng đầu.
   function hotMatch() {
     const ts = st ? st.todays : [];
     if (!ts.length) return null;
     return ts.reduce((best, x) => {
+      const t = x.ap + x.bp, bt = best.ap + best.bp;
+      if (t !== bt) return t > bt ? x : best;
       const d = Math.abs(x.ap - x.bp), bd = Math.abs(best.ap - best.bp);
       if (d !== bd) return d < bd ? x : best;
-      const t = x.av + x.bv, bt = best.av + best.bv;
-      if (t !== bt) return t > bt ? x : best;
       return x.idx < best.idx ? x : best;
     }, ts[0]);
   }
@@ -151,7 +153,7 @@ export default async function (el, params, query) {
   }
   const heroKind = m => invM === m.idx || pairHas(m, invPair) ? 'Link rủ bầu'
     : (state.me && state.me.home && (m.a === state.me.home || m.b === state.me.home)) ? 'Trận của bạn'
-      : 'Nóng nhất';
+      : m.ap + m.bp === 0 ? 'Trận mở màn' : m.idx === hotMatch().idx ? 'Nóng nhất' : 'Đang bầu';
   // câu blvd đổi theo tình thế — chỉ hiện khi mình đã bầu
   const taunt = m => {
     if (!m.mine) return null;
@@ -166,6 +168,9 @@ export default async function (el, params, query) {
 
   async function doVote(m, side) {
     const id = side === 'a' ? m.a : m.b;
+    // giữ nguyên thẻ chính sau khi bầu — nhảy sang trận khác thì người bầu không thấy tỉ số vừa tăng
+    const cur = heroMatch();
+    if (cur) heroIdx = cur.idx;
     const r = await api('/cupc/vote', { day: st.today, idx: m.idx, school: id });
     const i = st.todays.findIndex(x => x.idx === m.idx);
     if (i >= 0) st.todays[i] = r.match;
@@ -367,7 +372,7 @@ export default async function (el, params, query) {
   // dải "Nóng nhất" khi thẻ chính không phải trận nóng nhất
   function hotStrip(hm) {
     const hot = hotMatch();
-    if (!hot || (hm && hm.idx === hot.idx)) return null;
+    if (!hot || hot.ap + hot.bp === 0 || (hm && hm.idx === hot.idx)) return null;
     return h('div', { class: 'p-cupc-hot' },
       h('span', { class: 'p-cupc-hottag' }, 'Nóng nhất'),
       h('span', { class: 'p-cupc-hotname' }, `${nameOf(hot.a)} ${fmt(hot.ap)}–${fmt(hot.bp)} ${nameOf(hot.b)}`),
@@ -614,7 +619,7 @@ export default async function (el, params, query) {
 
   async function load() {
     loadErr = null;
-    try { st = await api('/cupc'); syncClock(); } catch (err) { loadErr = err.message || 'Lỗi không rõ'; }
+    try { nhanSt(await api('/cupc')); } catch (err) { loadErr = err.message || 'Lỗi không rõ'; }
     render();
   }
 
@@ -630,11 +635,11 @@ export default async function (el, params, query) {
   }, 1000);
   const timer = setInterval(async () => {
     if (document.hidden || !st) return;
-    try { st = await api('/cupc'); syncClock(); render(); } catch { /* giữ số cũ, lần sau thử lại */ }
+    try { nhanSt(await api('/cupc')); render(); } catch { /* giữ số cũ, lần sau thử lại */ }
   }, 20000);
   const onVis = () => { if (!document.hidden && st) refreshNow(); };
   async function refreshNow() {
-    try { st = await api('/cupc'); syncClock(); render(); } catch { /* bỏ qua */ }
+    try { nhanSt(await api('/cupc')); render(); } catch { /* bỏ qua */ }
   }
   document.addEventListener('visibilitychange', onVis);
 

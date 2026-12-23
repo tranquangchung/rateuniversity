@@ -120,7 +120,8 @@ export async function debateBox(el, schoolId, opts = {}) {
     const home = me().home ? schoolOf(me().home) : null;
     const identity = home
       ? h('p', { class: 'small' }, 'Bài sẽ ghi bạn học ', h('strong', {}, home.name), '.')
-      : h('p', { class: 'small muted' }, 'Bạn chưa chọn trường nên bài sẽ không ghi trường. Muốn ghi thì bấm nút chọn trường ở đầu trang.');
+      : h('p', { class: 'small muted' }, 'Bạn chưa chọn trường nên bài sẽ không ghi trường. ',
+        h('button', { class: 'p-debate-edit', type: 'button', onclick: () => document.getElementById('home-btn').click() }, 'Chọn trường của bạn'));
 
     const targetRow = h('div', { class: 'stack' },
       h('span', { class: 'small muted' }, 'Trường bạn muốn nói tới (không bắt buộc)'),

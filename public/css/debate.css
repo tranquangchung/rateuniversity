@@ -1,0 +1,67 @@
+/* Tranh luận */
+.p-debate-compose{display:grid;gap:12px}
+.p-debate-counter{align-self:center}
+.p-debate-reminder{border-left:3px solid var(--line);padding-left:10px}
+.p-debate-tabs{gap:8px}
+.p-debate-post{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+.p-debate-head{gap:10px;align-items:flex-start}
+.p-debate-meta{gap:2px;min-width:0}
+.p-debate-meta-row{gap:8px;flex-wrap:wrap}
+.p-debate-topic{gap:6px;flex-wrap:nowrap;min-width:0}
+.p-debate-topic a{min-width:0;overflow-wrap:anywhere}
+.p-debate-text{white-space:pre-wrap;overflow-wrap:anywhere}
+/* Điện thoại: Thích/Không thích/Trả lời/Báo cáo gọn một hàng (vẫn cao ≥44px) */
+.p-debate-actrow{gap:6px;flex-wrap:wrap}
+.p-debate-actrow .btn{gap:4px;padding:8px 10px;font-size:.85rem;white-space:nowrap}
+/* Màn hẹp: chữ/pad gọn hơn để đủ 4 nút trong một hàng (min-height 44px giữ nguyên) */
+@media (max-width:480px){
+  .p-debate-actrow{gap:5px}
+  .p-debate-actrow .btn{gap:3px;padding:8px 7px;font-size:.78rem}
+}
+.p-debate-acts{gap:6px;flex:none}
+.p-debate-guest{background:var(--s0);color:var(--ink)} /* chữ tối trên nền xám nhạt, tương phản ≥4.5 */
+.p-debate-replies{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-left:10px;padding-left:14px;border-left:2px solid var(--grid)}
+.p-debate-replyform{border:1px dashed var(--line);border-radius:var(--r);padding:10px}
+.p-debate-more{width:100%}
+.p-debate-del{border-style:dashed}
+.p-debate-reply{background:var(--paper)}
+/* Đăng nhập / khách */
+.p-debate-authrow{gap:10px}
+.p-debate-devlink{align-self:flex-start;border-style:dashed}
+.p-debate-soon{color:var(--muted);font-style:italic}
+/* "Đăng với tên X · Sửa" — khối đổi biệt danh/đăng xuất cũ đã chuyển vào hộp "Sửa hồ sơ" */
+.p-debate-asrow{margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.p-debate-edit{background:none;border:none;color:var(--ink);text-decoration:underline;font:inherit;cursor:pointer;padding:0;min-height:auto}
+.p-debate-edit:hover{color:var(--red)}
+.p-debate-nick{background:var(--ink-soft);border-radius:4px;padding:0 6px}
+.p-debate-wschool a{color:var(--muted)}
+.p-debate-wschool a:hover{color:var(--ink)}
+/* HO_SO.md: ô viết thu gọn còn một dòng "Bạn nghĩ gì về trường?", bấm mới mở — danh sách bài đứng đầu như bảng tin */
+.p-debate-strip{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 18px;background:var(--paper);border:1px solid var(--line);border-radius:999px;font:inherit;color:var(--muted);text-align:left;cursor:pointer}
+.p-debate-strip:hover{border-color:var(--ink-soft)}
+.p-debate-strip-q{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-debate-strip-hint{margin-left:auto;white-space:nowrap}
+/* Màn hẹp: chữ hint gọn lại để câu hỏi "Bạn nghĩ gì về trường?" không bị cắt cụt */
+@media (max-width:480px){
+  .p-debate-strip{padding:8px 14px;gap:8px}
+  .p-debate-strip-q{font-size:.92rem}
+  .p-debate-strip-hint{font-size:.72rem}
+}
+.p-debate-compose-head{align-items:center;gap:8px}
+/* Trạng thái "đang chờ duyệt" trên bài đã bị báo cáo (bài vẫn hiện, không ẩn) */
+.p-debate-timerow{gap:8px;align-items:center;flex-wrap:wrap}
+.p-debate-pending{border:1px dashed var(--line);border-radius:999px;padding:1px 9px;color:var(--muted);font-size:.78rem;white-space:nowrap}
+/* Nhãn "Bạn đã báo cáo" cho đúng người đã báo cáo (viền chắc, khác nhãn rác nét đứt) */
+.p-debate-reported{border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--muted);font-size:.78rem;white-space:nowrap}
+/* Nút biểu tượng SVG (ngón cái, bong bóng trả lời) kèm số; menu "⋯" chứa Báo cáo/Xoá.
+   Không dùng emoji vì hệ thống không có font emoji sẽ hiện ô vuông — cùng nét với thanh .p-bar trong index.html */
+.p-debate-actrow .p-debate-icobtn{gap:5px;padding:8px 10px;min-width:44px;justify-content:center}
+.p-debate-icobtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.p-debate-icount{font-weight:700}
+.p-debate-morewrap{position:relative;flex:none}
+.p-debate-moremenu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;display:grid;gap:2px;min-width:180px;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 6px 18px rgba(42,31,107,.14);padding:6px}
+.p-debate-moremenu[hidden]{display:none}
+.p-debate-menuitem{background:none;border:none;font:inherit;color:var(--text);text-align:left;padding:9px 10px;border-radius:4px;cursor:pointer;min-height:44px}
+.p-debate-menuitem:hover:not(:disabled){background:var(--ink-soft)}
+.p-debate-menuitem:disabled{color:var(--muted);cursor:default}
+.p-debate-menuitem.p-debate-del{color:var(--red)}

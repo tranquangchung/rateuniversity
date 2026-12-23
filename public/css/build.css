@@ -1,0 +1,28 @@
+/* Xây trường */
+.p-build-now{gap:12px;align-items:center}
+.p-build-track{position:relative;height:26px;border:1px solid var(--line);border-radius:var(--r);background:var(--sheet);overflow:hidden}
+.p-build-fill{position:absolute;top:0;bottom:0;left:0;background:var(--ink);opacity:.12}
+.p-build-pct{position:relative;display:grid;place-items:center;height:100%;font-weight:800;color:var(--ink)}
+.p-build-svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+.p-build-ground{stroke:var(--line);stroke-width:2}
+/* Chưa xây: nét đứt mực tím. Đã xây: nét liền, tô mực nhạt. */
+.p-build-svg .bp{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;stroke-linejoin:round;stroke-linecap:round}
+.p-build-svg .bp-g.on .bp{stroke-dasharray:none;fill:var(--ink-soft)}
+.p-build-svg .bp-g.on .win{fill:var(--sheet)}
+.p-build-svg .bp-g.on .door{fill:var(--grid)}
+.p-build-svg .bp-g.on .flag{fill:var(--ink)}
+.p-build-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.p-build-step{border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;display:grid;gap:2px;color:var(--muted)}
+.p-build-step.done{border-color:var(--ink);background:var(--ink-soft);color:var(--ink);font-weight:600}
+.p-build-step.cur{border-color:var(--ink);border-style:dashed;color:var(--ink);font-weight:600}
+.p-build-streak{color:var(--ink);font-weight:600}
+.p-build-give{align-self:start}
+.p-build-board li{padding:8px 0;gap:10px}
+.p-build-rank{min-width:28px;font-weight:800;color:var(--muted)}
+.p-build-me{background:var(--ink-soft)}
+.p-build-unknown{background:var(--s0);color:var(--ink)}@media (max-width:560px){.p-build-board li{display:grid;grid-template-columns:auto 40px minmax(0,1fr) auto}.p-build-board li>.muted{grid-column:3/-1}}
+@media (max-width:560px){
+  .p-build-board>li.row{display:grid;grid-template-columns:20px 40px minmax(0,1fr) auto;gap:2px 10px}
+  .p-build-board>li>*{flex:none;width:auto;order:0;min-width:0}
+  .p-build-board>li>.muted{grid-column:3/-1}
+}

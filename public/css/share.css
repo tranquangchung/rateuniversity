@@ -1,0 +1,13 @@
+/* Nút chia sẻ theo trường: "Chia sẻ Facebook" + "Chia sẻ khác".
+   Màu Facebook riêng cho nút chính; các nút còn lại giữ kiểu .btn mặc định. */
+.p-share-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.p-share-fb{background:#1877f2;border-color:#1877f2;color:#fff}
+.p-share-fb:hover{background:#166fe5;border-color:#166fe5}
+/* Chữ trong nút không bao giờ gãy dòng, hai nút luôn cao bằng nhau.
+   Màn hẹp giảm lề trong và cho nút Facebook rộng hơn nút kia cho vừa một hàng;
+   giữ min-width mặc định (auto) — nếu thật sự không vừa, nút tự xuống hàng chứ không tràn chữ. */
+.p-share-row .btn{white-space:nowrap}
+@media (max-width:480px){
+  .p-share-row .btn{flex:1;padding:8px 8px}
+  .p-share-row .p-share-fb{flex-grow:1.35}
+}

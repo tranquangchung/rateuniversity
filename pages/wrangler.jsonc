@@ -1,0 +1,7 @@
+{
+  // Địa chỉ ngắn chamdiemtruong.pages.dev: giao diện tĩnh ở Pages, /api và /auth chuyển sang Worker "chamdiemtruong" (cùng CSDL).
+  "name": "chamdiemtruong",
+  "compatibility_date": "2026-12-01",
+  "pages_build_output_dir": "../public",
+  "services": [{ "binding": "APP", "service": "chamdiemtruong" }]
+}

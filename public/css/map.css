@@ -1,0 +1,209 @@
+/* Trang bản đồ (#/). Mọi selector bắt đầu bằng .p-map.
+   Desktop: 2 cột (bản đồ chiếm phần lớn, bảng chấm bên phải).
+   Điện thoại: bản đồ trên, bảng chấm ngay dưới — 10 nút điểm nằm trong màn hình đầu ở 390x844. */
+
+.p-map{max-width:1280px;margin:0 auto;padding:10px 10px 40px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:920px){
+  .p-map{grid-template-columns:minmax(0,1fr) 380px;gap:16px;padding:16px 16px 48px;align-items:start}
+}
+.p-map-left{min-width:0;display:grid;gap:10px}
+
+/* Tiêu đề trang (ẩn thị giác, dành cho màn hình đọc) */
+.p-map-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Thanh công cụ: chế độ tô màu + tìm trường */
+.p-map-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.p-map-seg{display:flex;gap:6px}
+.p-map-seg .btn{padding:8px 10px;font-size:.9rem}
+.p-map-search{flex:1;min-width:130px}
+
+/* Chú giải màu 1–10 */
+.p-map-legend{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+/* Nút "?" thu chú giải — mặc định ẩn, chỉ hiện trên điện thoại (khối ≤720px bên
+   dưới); desktop chú giải nằm ngay dưới toolbar. */
+.p-map-lgbtn{display:none}
+.p-map-lg{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;color:var(--muted)}
+.p-map-sw{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);display:inline-block;flex:none}
+
+/* Khung bản đồ — điện thoại CAO TỐI THIỂU 320px, khung nhìn fitAll lúc khởi
+   động thấy trọn đất nước. */
+.p-map-canvas{position:relative;height:clamp(320px,33vh,340px);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--sea)}
+@media (min-width:920px){
+  /* 298px = khung trang tính cả hàng "chuyện đang diễn ra" thêm trên đầu cột trái */
+  .p-map-canvas{height:calc(100vh - 298px);min-height:460px;max-height:860px}
+}
+.p-map-leaflet{position:absolute;inset:0;background:var(--sea);font-family:var(--body)}
+.p-map .leaflet-container{background:var(--sea)}
+
+/* Nút phóng to / thu nhỏ + nhảy nhanh, phủ trên bản đồ */
+.p-map-zoombox{position:absolute;top:10px;right:10px;z-index:1000;display:grid;gap:6px}
+.p-map-zoom{width:44px;padding:0;font-size:1.25rem;line-height:1}
+.p-map-jumps{position:absolute;left:10px;bottom:10px;z-index:1000;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 70px)}
+.p-map-jumpbtn{padding:6px 10px;font-size:.85rem}
+/* Chip gợi ý khi vuốt MỘT ngón trên bản đồ (chỉ cảm ứng) — "Dùng hai ngón để
+   di chuyển bản đồ"; pointer-events:none để không chặn chạm, tự ẩn sau ~2.2s (JS) */
+.p-map-2f{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);z-index:1100;background:rgba(23,28,40,.9);color:#fff;font-size:.78rem;line-height:1.2;padding:7px 13px;border-radius:999px;pointer-events:none;white-space:nowrap;box-shadow:0 2px 10px rgba(10,14,24,.35)}
+
+/* Ghi nguồn góc phải dưới */
+.p-map .leaflet-control-attribution{background:var(--paper);color:var(--muted);font-size:11px;padding:2px 8px;border-top:1px solid var(--grid);border-left:1px solid var(--grid)}
+
+/* Nhãn tỉnh / quần đảo (tooltip thường trực) */
+.p-map .p-map-tip{pointer-events:none;font-family:var(--body)}
+.p-map .p-map-provtip{background:none;border:0;box-shadow:none;padding:0;color:var(--muted);font-size:.7rem;font-weight:600}
+.p-map .p-map-provtip::before{display:none}
+.p-map .p-map-isatip{background:none;border:0;box-shadow:none;padding:0;color:var(--ink);font-size:.72rem;font-weight:800;line-height:1.2;white-space:normal;width:max-content;max-width:190px;text-align:left}
+/* Khung bản đồ hẹp (máy tính vừa, tablet): nhãn xuống 2 dòng cho khỏi tràn mép phải */
+@media (max-width:1150px){
+  .p-map .p-map-isatip{max-width:104px}
+}
+.p-map .p-map-isatip::before{display:none}
+/* divIcon rỗng làm mốc đặt nhãn quần đảo — hoàn toàn không dùng ảnh */
+.p-map-islept{background:transparent;border:0}
+@media (max-width:720px){
+  /* Điện thoại: nhãn quần đảo nhỏ hơn, xuống 2 dòng, đặt bên phải (direction:'right') */
+  .p-map .p-map-isatip{font-size:.62rem;max-width:104px}
+  /* Nút vùng phủ ĐÈ trong bản đồ như desktop, dồn sát đáy (bottom:30px nổi trên
+     dòng ghi nguồn). Nút rút gọn (font .68rem, padding 6px 5px, gap 3px, lề 8px) cho
+     trọn 5 nút trong MỘT hàng trên màn 360px (đo thực: scrollWidth 322 ≤ clientWidth
+     322), còn fitAll chừa lề dưới bằng đúng chiều cao hàng nút nên không cụm nào
+     bị nút che. Hàng vẫn cuộn ngang nếu màn quá hẹp (<360) — giữ scrollbar ẩn
+     làm fallback. */
+  .p-map-jumps{left:8px;right:8px;bottom:30px;max-width:none;gap:3px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .p-map-jumps::-webkit-scrollbar{display:none}
+  .p-map-jumpbtn{white-space:nowrap;flex:none;padding:6px 5px;font-size:.68rem;min-height:38px}
+  /* Chú giải thu vào nút "?" góc trái-trên bản đồ; bảng chú giải nổi trong
+     canvas, mặc định ẩn — có .lg-open (bấm "?") mới hiện, giải phóng chiều dọc */
+  .p-map-lgbtn{display:inline-flex;position:absolute;top:10px;left:10px;z-index:1000;width:40px;height:40px;justify-content:center;align-items:center;font-weight:800}
+  .p-map-canvas .p-map-legend{display:none}
+  .p-map-canvas.lg-open .p-map-legend{display:flex;position:absolute;top:58px;left:10px;z-index:1000;flex-direction:column;align-items:flex-start;gap:6px;max-width:min(280px,calc(100% - 20px));background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;box-shadow:0 6px 18px rgba(20,14,50,.18)}
+}
+.p-map .p-map-schooltip{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:none;padding:2px 8px;color:var(--ink);font-size:.8rem;font-weight:600}
+
+/* Chấm cụm nhiều trường */
+.p-map .p-map-cluster{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);font-weight:800;font-size:.72rem;letter-spacing:-.02em;border:2px solid var(--paper)}
+.p-map .leaflet-marker-icon.p-map-cluster{border:0}
+.p-map-count{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--paper)}
+
+/* Tên tỉnh chỉ hiện khi zoom ≥ 8 */
+.p-map .p-map-provtip{display:none}
+.p-map.p-map-z8 .p-map-provtip{display:block}
+
+/* Bảng chấm điểm */
+.p-map-panel{position:relative;display:grid;gap:10px;align-content:start}
+@media (min-width:920px){
+  .p-map-panel{position:sticky;top:84px;gap:12px}
+}
+.p-map-cur a{font-weight:700;color:var(--ink);text-decoration:none}
+.p-map-cur a:hover{text-decoration:underline}
+.p-map-scorebox{display:grid;justify-items:center;gap:2px;margin-left:auto;min-width:58px}
+
+.p-map-progress{display:grid;gap:4px}
+.p-map-bar{height:8px;background:var(--ink-soft);border-radius:99px;overflow:hidden}
+.p-map-barfill{height:100%;background:var(--ink);border-radius:99px;transition:width .3s ease}
+
+/* 10 nút điểm 1–10 */
+.p-map-scores{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.p-map-score{padding:6px 2px;min-height:48px}
+.p-map-score .mark{font-size:1.25rem;min-width:1.9em;height:1.9em}
+.p-map-score[aria-pressed=true]{background:var(--red-soft);border-color:var(--red)}
+
+/* Hoạt cảnh "đóng dấu" đỏ khoanh tròn khi vừa chấm */
+.p-map-stamp{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:30}
+.p-map-stamp .mark{font-size:3rem;border-width:3px;animation:p-map-stamp .7s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes p-map-stamp{
+  0%{transform:scale(2.6) rotate(-16deg);opacity:0}
+  30%{transform:scale(1) rotate(-4deg);opacity:1}
+  75%{transform:scale(1) rotate(-4deg);opacity:1}
+  100%{transform:scale(.96) rotate(-4deg) translateY(10px);opacity:0}
+}
+
+/* Bình luận tuỳ chọn, thu gọn mặc định */
+.p-map-comment summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:44px;display:flex;align-items:center}
+.p-map-comment textarea{margin-top:8px}
+
+/* Hoàn tác / Bỏ qua / Ngẫu nhiên: 3 cột bằng nhau — cao bằng nhau, chữ không xuống dòng */
+.p-map-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:stretch}
+.p-map-actions .btn{min-width:0;white-space:nowrap;padding:8px 4px}
+
+/* Bảng "chuyện đang diễn ra": điện thoại là hàng thẻ nằm ngang cuộn được,
+   desktop thành 4 cột đủ nhìn một phát. Thẻ dẫn đầu/bị chấm thấp bấm là chọn trường. */
+.p-map-live{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.p-map-live::-webkit-scrollbar{display:none}
+.p-map-livecard{flex:0 0 auto;width:min(225px,62vw);scroll-snap-align:start;display:grid;gap:3px;align-content:start;text-align:left;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;min-width:0;font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+@media (hover:hover){.p-map-livecard:hover{border-color:var(--ink)}}
+.p-map-livetag{font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-map-livebody{display:flex;align-items:center;gap:7px;min-width:0}
+.p-map-livebody .crest{width:26px;height:26px;font-size:.5rem}
+.p-map-livebody .crest.long{font-size:.38rem}
+.p-map-livebody .crest.logo{border-radius:6px}
+.p-map-livename{font-weight:700;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-map-livebody .mark{margin-left:auto;font-size:.95rem;min-width:1.75em;height:1.75em;border-width:2px}
+.p-map-livevs{font-size:.72rem;font-weight:700;color:var(--muted);flex:none}
+.p-map-livenum{font-size:1.25rem;font-weight:800;color:var(--ink);line-height:1}
+/* Chữ phụ trong thẻ live cho ôm tối đa 2 dòng thay vì cắt cụt bằng … một dòng;
+   câu trong map.js cũng rút ngắn cho vừa. */
+.p-map-livesub{font-size:.76rem;color:var(--muted);min-width:0;overflow:hidden;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+@media (min-width:920px){
+  .p-map-live{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+  .p-map-livecard{width:auto}
+}
+@media (max-width:720px){.p-map-zoombox{display:flex;flex-direction:row-reverse}}
+
+/* Hàng chấm một chạm trong hộp hỏi lần đầu */
+.p-map-quick{display:grid;gap:6px}
+.p-map-quickbtns{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.p-map-quickbtn{min-height:44px;padding:4px 0;font-size:.95rem;font-weight:700}
+/* Hàng một chạm khi chưa chọn trường — mờ đi nhưng vẫn bấm được (bấm số sẽ
+   hiện lời nhắc "Chọn trường trước đã" + đưa con trỏ tới ô "Gõ tên trường…", xem map.js). */
+.p-map-quickoff{opacity:.45}
+.p-map-quickhint{color:var(--red);font-weight:600}
+
+/* Máy dọc: hộp hỏi lần đầu thành tờ sheet dính đáy, nổi trên thanh tab —
+   chấm một chạm không phải cuộn; desktop vẫn để inline trong panel. */
+@media (max-width:919px){
+  .p-map-ask{position:fixed;left:0;right:0;bottom:0;z-index:1250;gap:10px;padding:14px 14px 12px;
+    background:var(--sheet);border-top:1px solid var(--line);border-radius:14px 14px 0 0;
+    box-shadow:0 -12px 30px rgba(20,14,50,.20)}
+  .p-map-ask h2{font-size:1.1rem}
+  /* Danh sách gợi ý trường nổi trên sheet: gọn lại để không tràn xuống sau thanh tab */
+  .p-map-ask .picker-list{max-height:min(200px,34vh)}
+}
+@media (max-width:720px){.p-map-ask{padding-bottom:calc(var(--bar-h) + 12px)}}
+
+.p-map-cur a.p-map-profile{font-weight:400;text-decoration:underline}
+
+.p-map-body{display:grid;gap:10px;align-content:start}
+.p-map-ramp{display:inline-flex;border-radius:99px;overflow:hidden}
+.p-map-ramp i{width:10px;height:12px}
+.p-map .p-map-lg .p-map-cluster{width:20px;height:20px;border:0;font-size:.65rem}
+.p-map-done:not([hidden])+h2{display:none}
+.p-map-body>h2{min-height:46px;display:flex;align-items:center}
+.p-map-done{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 0 12px;background:var(--ink-soft);border-radius:var(--r);font-weight:600;flex-wrap:wrap;white-space:normal;min-height:46px}
+@media (max-width:720px){.p-map-search .picker-list{left:auto;width:min(360px,calc(100vw - 20px))}}
+/* Lớp bảo hiểm thứ hai cho mẹo bàn phím — thiết bị lai (màn cảm ứng + bàn phím)
+   có thể thoát điều kiện render phía JS; pointer:coarse kèm hover:none bắt trọn màn chạm. */
+@media (hover:none),(pointer:coarse){.p-map-keys{display:none}}
+/* Chiều cao cố định: đổi trường thì lưới điểm đứng yên, ngón tay không bấm trượt */
+.p-map-cur{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+/* Lời mời cho khách chưa chọn trường trải trọn bề rộng curRow (lưới
+   3 cột) — nếu không, lời mời + nút "Ngẫu nhiên" bị nhét lọt vào cột 40px của huy hiệu.
+   Câu "chưa có trường nào trong dữ liệu" cũng trải trọn như vậy. */
+.p-map-invite{grid-column:1/-1}
+.p-map-cur>.empty{grid-column:1/-1}
+.p-map-name{height:4.05em;display:flex;align-items:center;line-height:1.35}
+.p-map-name a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.p-map-meta{grid-column:1/-1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Panel hẹp ở desktop — white-space:nowrap cộng clamp 2 dòng ở trên cắt cụt
+   cả câu "Đã chấm …" lẫn câu nói vui giữa chừng. Cho hàng được xuống dòng: span nào
+   thiếu chỗ thì rơi xuống dòng riêng, chữ ôm trọn câu, không cắt gì cả. */
+.p-map-done>span{min-width:0;white-space:normal}
+.p-map-done .btn{flex:none;margin-left:auto}
+/* Màn ≤720px: cho dòng "Đã chấm … Hoàn tác" được xuống hàng — chữ co trong
+   khung, nút Hoàn tác rơi xuống dòng riêng khi thiếu chỗ thay vì bị đẩy tràn mép phải. */
+@media (max-width:720px){
+  .p-map-done{flex-wrap:wrap;white-space:normal;padding:8px 12px}
+  .p-map-done .btn{margin-left:auto}
+}
+.p-map-actions .btn{font-size:.86rem}
+@media (max-width:720px){.p-map-more{display:none}}
+@media (min-width:600px) and (max-width:919px){.p-map-canvas{height:max(320px,46vh)}}

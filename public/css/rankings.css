@@ -1,0 +1,73 @@
+/* Bảng xếp hạng — public/js/pages/rankings.js */
+.p-rankings .p-rank-filters{align-items:stretch}
+.p-rankings .p-rank-filters .input{width:auto;flex:1;min-width:140px}
+/* Nhóm 4 ô lọc: màn rộng display:contents nên chúng nằm thẳng hàng như chưa được bọc
+   (selector .p-rank-filters select vẫn khớp); màn hẹp JS chuyển nhóm vào hộp "Bộ lọc". */
+.p-rank-selbox{display:contents}
+/* Nút "Lọc": desktop ẩn (4 ô luôn hiện), ≤720px hiện cạnh ô tìm kiếm */
+.p-rankings .p-rank-filterbtn{display:none;flex:none}
+.p-rankings .p-rank-tabs{flex-wrap:wrap}
+.p-rankings .p-rank-row{display:grid;grid-template-columns:2.4em 40px minmax(0,1fr) auto;grid-template-areas:"pos crest name side";gap:4px 10px;align-items:center;padding:9px 2px}
+.p-rankings .p-rank-pos{grid-area:pos;font-weight:800;color:var(--ink);text-align:right}
+.p-rankings .p-rank-row .crest{grid-area:crest}
+.p-rankings .p-rank-name{grid-area:name;min-width:0;display:grid;gap:1px}
+.p-rankings .p-rank-name a{text-decoration:none;font-weight:600}
+.p-rankings .p-rank-name a:hover{text-decoration:underline}
+.p-rankings .p-rank-side{grid-area:side;display:flex;align-items:center;gap:12px}
+@media (max-width:520px){
+  .p-rankings .p-rank-row{grid-template-columns:1.5em 40px minmax(0,1fr) auto}
+  .p-rankings .p-rank-side{flex-direction:column-reverse;gap:2px}
+}
+.p-rankings .p-rank-meta{display:grid;text-align:right}
+
+/* Bục 3 trường đầu (hạng 2 – 1 – 3, giữa cao nhất) — điểm nhấn của trang,
+   nhìn là hiểu ngay không cần đọc giải thích. Card.link cùng kiểu khung chung của web. */
+.p-rank-podium{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:8px;align-items:end}
+.p-rank-pod{display:grid;justify-items:center;gap:2px;padding:10px 8px 12px;text-align:center;
+  background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);color:inherit;text-decoration:none}
+.p-rank-pod:hover{border-color:var(--ink)}
+.p-rank-pod .crest{width:34px;height:34px;font-size:.5rem}
+.p-rank-podnum{display:grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;margin-bottom:2px;
+  border:2px solid var(--line);color:var(--muted);font-weight:800;font-size:.8rem}
+.p-rank-podname{max-width:100%;font-weight:700;color:var(--ink);font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-rank-pod .mark{font-size:.95rem;min-width:1.8em;height:1.8em;margin-top:3px}
+.p-rank-pod.p1{background:var(--ink-soft);border-color:var(--ink);padding-top:14px;padding-bottom:16px}
+.p-rank-pod.p1 .crest{width:44px;height:44px;font-size:.56rem}
+.p-rank-pod.p1 .p-rank-podname{font-size:1rem}
+.p-rank-pod.p1 .p-rank-podnum{background:var(--ink);border-color:var(--ink);color:#fff}
+.p-rank-pod.p2 .p-rank-podnum{border-color:var(--ink);color:var(--ink)}
+@media (max-width:520px){
+  .p-rank-podium{gap:6px}
+  .p-rank-pod{padding:8px 5px 10px}
+  .p-rank-pod .crest{width:30px;height:30px;font-size:.44rem}
+  .p-rank-pod.p1 .crest{width:38px;height:38px;font-size:.5rem}
+  .p-rank-podname,.p-rank-pod.p1 .p-rank-podname{font-size:.8rem}
+  .p-rank-pod .muted{font-size:.72rem}
+  .p-rank-pod .mark{font-size:.85rem;min-width:1.7em;height:1.7em}
+}
+@media (max-width:720px){.p-rankings .p-rank-side{align-items:flex-end}
+  .p-rankings .p-rank-filterbtn{display:inline-flex}
+  /* Sắp xếp: một hàng nút cuộn ngang (thiết kế mẫu), không xếp chồng 3 hàng */
+  .p-rankings .p-rank-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.p-rankings .p-rank-tabs::-webkit-scrollbar{display:none}.p-rankings .p-rank-tabs .btn{white-space:nowrap;flex:none}}
+
+/* Điện thoại phải thấy ≥6 trường ngay màn đầu.
+   Hàng cao 91px + 316px chrome đầu trang → chỉ thấy 4–5 thẻ
+   (thanh app che dưới 59px). Nén cả hai đầu: khoảng trắng và chiều cao hàng. */
+@media (max-width:720px){
+  .p-rankings.page{padding-top:8px;gap:10px}
+  .p-rankings .sheet{padding:8px 12px}
+}
+@media (max-width:520px){
+  .p-rankings .p-rank-row{padding:5px 2px;gap:4px 8px}
+  .p-rankings .p-rank-name{gap:0}
+  .p-rankings .p-rank-name a{font-size:.95rem;line-height:1.25}
+  .p-rankings .p-rank-name .muted,.p-rankings .p-rank-side .muted{font-size:.8rem;line-height:1.2}
+  .p-rankings .p-rank-side .mark{font-size:.95rem;min-width:1.9em;height:1.9em}
+}
+
+/* Hộp "Bộ lọc" của nút Lọc (điện thoại, dựng động trong rankings.js) — cùng kiểu hộp chung */
+#rank-fdlg{border:1px solid var(--line);border-radius:var(--r);padding:20px;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;color:var(--text);background:var(--sheet)}
+#rank-fdlg[open]{display:grid;gap:12px;align-content:start}
+#rank-fdlg::backdrop{background:transparent;background:color-mix(in srgb,var(--ink) 38%,transparent)}
+#rank-fdlg h2{margin:0;font-size:1.05rem}
+#rank-fdlg .stack{gap:8px}

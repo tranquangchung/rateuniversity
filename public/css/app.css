@@ -1,0 +1,134 @@
+/* Trường Bạn Trường Tôi — khung ứng dụng: thanh trên, điều hướng, hộp thoại "Trường tôi". */
+.topbar{position:sticky;top:0;z-index:1200;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 14px;background:var(--sheet);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
+.brand:hover{text-decoration:underline}
+.nav{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;border-radius:var(--r);color:var(--muted);text-decoration:none;font-weight:600;white-space:nowrap}
+.nav a:hover{color:var(--ink);background:var(--ink-soft)}
+.nav a[aria-current=page]{color:var(--ink);background:var(--ink-soft)}
+/* Menu "Thêm" gom So sánh + Yêu chê + Xây trường để menu máy tính vừa một hàng.
+   Summary trông như một .nav a; pop absolute bên dưới, không kéo dãn hàng. */
+.nav-more{position:relative;display:inline-flex}
+.nav-more>summary{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:6px 10px;border-radius:var(--r);color:var(--muted);font-weight:600;white-space:nowrap;cursor:pointer;list-style:none}
+.nav-more>summary::-webkit-details-marker{display:none}
+.nav-more>summary::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.nav-more>summary:hover,.nav-more.on>summary{color:var(--ink);background:var(--ink-soft)}
+.nav-more[open]>summary::after{transform:rotate(225deg) translateY(-2px)}
+.nav-more-pop{position:absolute;top:calc(100% + 2px);left:0;z-index:1300;display:grid;gap:2px;min-width:172px;padding:6px;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 10px 26px rgba(20,14,50,.18)}
+.nav-more-pop a{min-height:38px;padding:6px 10px}
+.top-actions{display:flex;gap:8px;margin-left:auto}
+.top-actions .btn{white-space:nowrap}
+.home-btn{max-width:230px;overflow:hidden;text-overflow:ellipsis;display:block}
+/* Nút gộp mobile: chỉ hiện ở ≤720px (khối dưới), máy tính ẩn hẳn */
+#top-quick{display:none;align-items:center;gap:6px;max-width:min(46vw,190px);overflow:hidden}
+#top-quick .crest{width:22px;height:22px;font-size:.6rem;flex:none}
+#top-quick .tq-short{flex:none;color:var(--muted)}
+/* Chữ "Tôi" cho màn hẹp: mặc định ẩn, màn ≤480px thay vào chỗ biệt danh */
+#top-quick .tq-me{display:none}
+/* Icon trong nút Chia sẻ: máy tính chỉ hiện chữ, điện thoại nhỏ thay chữ bằng icon */
+#share-btn svg{display:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:480px){#share-btn svg{display:block}}
+
+/* Nút tên khi đã đăng nhập: ảnh đại diện nhỏ + biệt danh, bấm sang trang "Tôi".
+   Tên dài cắt bằng dấu ba chấm; chặn cứng chiều rộng để không vỡ đầu trang ở 360px. */
+#login-link.p-topname{display:inline-flex;align-items:center;gap:6px;max-width:min(220px,42vw);overflow:hidden}
+.p-topname .crest{width:26px;height:26px;font-size:.66rem;flex:none}
+.p-topnick{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Ảnh đại diện chữ cái (chưa chọn trường / chưa đăng nhập): chữ tối trên nền xám nhạt —
+   cùng cặp màu với .p-debate-guest để tương phản ≥4.5 ở mọi nơi dùng. */
+.p-avatar{background:var(--s0);color:var(--ink)}
+
+/* Hộp thoại chọn "Trường tôi" */
+#home-dialog{border:1px solid var(--line);border-radius:var(--r);padding:20px;width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 48px);color:var(--text);background:var(--sheet)}
+#home-dialog[open]{display:grid;gap:12px;align-content:start}
+#home-dialog::backdrop{background:transparent;background:color-mix(in srgb,var(--ink) 38%,transparent)}
+/* Nút ✕ đóng hộp ở góc trên phải — ô vuông 44px cho đầu ngón tay, nét vẽ như icon thanh dưới */
+#home-dialog .p-dlg-x{min-width:44px;padding:8px}
+#home-dialog .p-dlg-x svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Hộp nhanh của nút gọn #top-quick (≤720px): cùng kiểu hộp chọn trường */
+#quick-dialog{border:1px solid var(--line);border-radius:var(--r);padding:20px;width:min(400px,calc(100vw - 32px));max-height:calc(100vh - 48px);color:var(--text);background:var(--sheet)}
+#quick-dialog[open]{display:grid;gap:12px;align-content:start}
+#quick-dialog::backdrop{background:transparent;background:color-mix(in srgb,var(--ink) 38%,transparent)}
+#quick-dialog h2{margin:0;font-size:1.05rem}
+
+/* Hộp hồ sơ (lần đầu "Chào bạn!" / "Sửa hồ sơ") — dựng động trong profile.js */
+#profile-dialog{border:1px solid var(--line);border-radius:var(--r);padding:20px;width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;color:var(--text);background:var(--sheet)}
+#profile-dialog[open]{display:grid;gap:12px;align-content:start}
+#profile-dialog::backdrop{background:transparent;background:color-mix(in srgb,var(--ink) 38%,transparent)}
+#profile-dialog h2{margin:0;font-size:1.05rem}
+/* Nhãn trường trong hộp hồ sơ: viết hoa giãn cách kiểu biểu mẫu thật */
+.p-field-label{text-transform:uppercase;letter-spacing:.07em;font-size:.7rem;font-weight:600;color:var(--muted)}
+/* Xem trước hồ sơ: thẻ lớn nằm trên cùng, nền đổi theo màu trường, đổi ngay khi gõ */
+.p-profile-preview{gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--paper);transition:background .2s}
+.p-profile-prevtext{gap:2px;min-width:0}
+.p-profile-prevtext strong{overflow-wrap:anywhere;font-size:1.25rem;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.p-profile-err{color:var(--red);margin:0}
+
+/* Điện thoại: đầu trang CHỈ MỘT DÒNG — menu 7 mục chuyển xuống thanh tab
+   dưới (.p-bar), còn lại gom gọn: không wrapping, tên rút gọn, biệt danh cắt bằng dấu ba chấm. */
+@media (max-width:720px){
+  .topbar{flex-wrap:nowrap;padding:8px 10px;gap:8px}
+  .nav{display:none}
+  .brand{font-size:.92rem}
+  /* Đăng nhập + Chọn trường gộp vào nút gọn #top-quick — brand được đầy đủ tên web.
+     (Kèm .p-topname vì selector id+class đó mạnh hơn id trần trong khối media này.) */
+  #login-link,#login-link.p-topname,#home-btn{display:none}
+  #top-quick{display:inline-flex}
+  .hb-pre{display:none}
+}
+@media (max-width:480px){
+  .topbar{padding:6px 8px;gap:6px}
+  .brand{font-size:.84rem}
+  .top-actions{gap:5px;flex-wrap:nowrap;justify-content:flex-end;min-width:0}
+  .top-actions .btn{padding:6px 7px;font-size:.78rem}
+  .share-txt{display:none}
+  #share-btn{padding:6px 10px}
+  /* Màn hẹp chỉ hiện ảnh đại diện + chữ "Tôi" — biệt danh dài không bị cắt cụt */
+  #top-quick .p-topnick,#top-quick .tq-short{display:none}
+  #top-quick .tq-me{display:inline}
+}
+
+
+.foot{max-width:1120px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:.8rem;text-align:center;text-wrap:balance}
+/* Điện thoại: menu trên ẩn đi (đã ở khối ≤720px phía trên),
+   thay bằng thanh tab dưới kiểu app thật: 5 mục chính + nút "Thêm" mở hộp còn lại. */
+.p-bar{display:none}
+@media (max-width:720px){
+  :root{--bar-h:58px}
+  /* Chừa chỗ cho thanh tab: không trang nào bị nút cuối trang che */
+  body{padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom,0px))}
+  .p-bar{position:fixed;left:0;right:0;bottom:0;z-index:1300;display:grid;grid-template-columns:repeat(6,1fr);
+    background:var(--sheet);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);
+    box-shadow:0 -2px 12px rgba(42,31,107,.10)}
+  .p-bar a,.p-bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:var(--bar-h);padding:6px 2px;border:0;background:none;font:inherit;font-size:.64rem;font-weight:600;
+    color:var(--muted);text-decoration:none;cursor:pointer}
+  .p-bar svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .p-bar a[aria-current=page]{color:var(--ink);background:var(--ink-soft)}
+  .p-bar a[aria-current=page] svg{stroke-width:2.2}
+}
+@media (min-width:481px){.hb-more{display:none}}
+@media (max-width:720px){.topbar{position:static}}
+@media (max-width:389px){.top-actions .btn{padding:6px 5px}}
+/* Máy tính bảng: menu xuống hàng riêng, không giấu mục nào */
+@media (min-width:721px){.nav{flex-wrap:wrap;overflow:visible}}
+@media (min-width:721px) and (max-width:1180px){.nav{order:3;flex-basis:100%}}
+
+/* Hộp "Thêm" của thanh tab dưới (điện thoại): các mục chưa lên thanh chính */
+#more-dialog{border:1px solid var(--line);border-radius:var(--r);padding:20px;width:min(400px,calc(100vw - 32px));color:var(--text);background:var(--sheet)}
+#more-dialog[open]{display:grid;gap:12px;align-content:start}
+#more-dialog::backdrop{background:transparent;background:color-mix(in srgb,var(--ink) 38%,transparent)}
+#more-dialog h2{margin:0;font-size:1.05rem}
+#more-dialog .row .btn{flex:1;min-width:140px}
+
+/* Giữ CLS < 0.1: trang bản đồ điền thẻ chấm điểm + bảng live sau khi DOM đã vẽ nên
+   footer dễ bị đẩy xuống (layout shift). Chừa chiều cao tối thiểu cho vùng nội dung
+   để footer đứng yên ngay từ lần vẽ đầu:
+   - Máy tính: #app cao tối thiểu 100dvh trừ thanh đầu 61px → footer nằm dưới màn hình
+     lúc tải trang, không bao giờ bị "nhìn thấy" khi dịch chuyển.
+   - ≤919px: nội dung trang bản đồ ≈574px (bản đồ 320 + thẻ chấm bên dưới) — đặt đúng
+     bằng cao đó, footer ghim một chỗ; trang ngắn hơn thì thừa chút khoảng trắng dưới
+     cùng, đổi lấy trang không giật. */
+#app{min-height:calc(100dvh - 61px)}
+@media (max-width:919px){#app{min-height:574px}}

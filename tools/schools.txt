@@ -1,0 +1,215 @@
+# id|short|tên|tỉnh (34 tỉnh mới)|loại c/t|ngành
+hust|HUST|Đại học Bách khoa Hà Nội|Hà Nội|c|ky-thuat
+neu|NEU|Đại học Kinh tế Quốc dân|Hà Nội|c|kinh-te
+ftu|FTU|Trường Đại học Ngoại thương|Hà Nội|c|kinh-te
+hmu|HMU|Trường Đại học Y Hà Nội|Hà Nội|c|y-duoc
+hup|HUP|Trường Đại học Dược Hà Nội|Hà Nội|c|y-duoc
+huph|HUPH|Trường Đại học Y tế công cộng|Hà Nội|c|y-duoc
+hlu|HLU|Trường Đại học Luật Hà Nội|Hà Nội|c|luat-xa-hoi
+hnue|HNUE|Trường Đại học Sư phạm Hà Nội|Hà Nội|c|su-pham
+uet|UET|Trường Đại học Công nghệ, ĐHQG Hà Nội|Hà Nội|c|ky-thuat
+hus|HUS|Trường Đại học Khoa học Tự nhiên, ĐHQG Hà Nội|Hà Nội|c|ky-thuat
+ussh-hn|USSH|Trường Đại học Khoa học Xã hội và Nhân văn, ĐHQG Hà Nội|Hà Nội|c|luat-xa-hoi
+ulis|ULIS|Trường Đại học Ngoại ngữ, ĐHQG Hà Nội|Hà Nội|c|luat-xa-hoi
+ueb|UEB|Trường Đại học Kinh tế, ĐHQG Hà Nội|Hà Nội|c|kinh-te
+ued-hn|UEd|Trường Đại học Giáo dục, ĐHQG Hà Nội|Hà Nội|c|su-pham
+ump-hn|UMP|Trường Đại học Y Dược, ĐHQG Hà Nội|Hà Nội|c|y-duoc
+ul-hn|VNU-UL|Trường Đại học Luật, ĐHQG Hà Nội|Hà Nội|c|luat-xa-hoi
+vju|VJU|Trường Đại học Việt Nhật, ĐHQG Hà Nội|Hà Nội|c|da-nganh
+hanu|HANU|Trường Đại học Hà Nội|Hà Nội|c|luat-xa-hoi
+tmu|TMU|Trường Đại học Thương mại|Hà Nội|c|kinh-te
+tlu|TLU|Trường Đại học Thủy lợi|Hà Nội|c|ky-thuat
+utc|UTC|Trường Đại học Giao thông Vận tải|Hà Nội|c|ky-thuat
+utt|UTT|Trường Đại học Công nghệ Giao thông Vận tải|Hà Nội|c|ky-thuat
+huce|HUCE|Trường Đại học Xây dựng Hà Nội|Hà Nội|c|ky-thuat
+hau|HAU|Trường Đại học Kiến trúc Hà Nội|Hà Nội|c|ky-thuat
+humg|HUMG|Trường Đại học Mỏ - Địa chất|Hà Nội|c|ky-thuat
+haui|HaUI|Đại học Công nghiệp Hà Nội|Hà Nội|c|ky-thuat
+epu|EPU|Trường Đại học Điện lực|Hà Nội|c|ky-thuat
+hunre|HUNRE|Trường Đại học Tài nguyên và Môi trường Hà Nội|Hà Nội|c|ky-thuat
+uneti|UNETI|Trường Đại học Kinh tế - Kỹ thuật Công nghiệp|Hà Nội|c|da-nganh
+hou|HOU|Trường Đại học Mở Hà Nội|Hà Nội|c|da-nganh
+ulsa|ULSA|Trường Đại học Lao động - Xã hội|Hà Nội|c|luat-xa-hoi
+dhcd|TUU|Trường Đại học Công đoàn|Hà Nội|c|luat-xa-hoi
+huc|HUC|Trường Đại học Văn hóa Hà Nội|Hà Nội|c|nghe-thuat
+hnmu|HNMU|Trường Đại học Thủ đô Hà Nội|Hà Nội|c|su-pham
+vnuf|VNUF|Trường Đại học Lâm nghiệp|Hà Nội|c|nong-lam
+spnttw|NUAE|Trường Đại học Sư phạm Nghệ thuật Trung ương|Hà Nội|c|nghe-thuat
+vnufa|VNUFA|Trường Đại học Mỹ thuật Việt Nam|Hà Nội|c|nghe-thuat
+uiad|UIAD|Trường Đại học Mỹ thuật Công nghiệp|Hà Nội|c|nghe-thuat
+skda|SKĐA|Trường Đại học Sân khấu - Điện ảnh Hà Nội|Hà Nội|c|nghe-thuat
+tdtt-hn|HUPES|Trường Đại học Sư phạm Thể dục Thể thao Hà Nội|Hà Nội|c|su-pham
+viu|VIU|Trường Đại học Công nghiệp Việt - Hung|Hà Nội|c|ky-thuat
+vnua|VNUA|Học viện Nông nghiệp Việt Nam|Hà Nội|c|nong-lam
+ptit|PTIT|Học viện Công nghệ Bưu chính Viễn thông|Hà Nội|c|ky-thuat
+kma|KMA|Học viện Kỹ thuật Mật mã|Hà Nội|c|ky-thuat
+aof|AOF|Học viện Tài chính|Hà Nội|c|kinh-te
+bav|BAV|Học viện Ngân hàng|Hà Nội|c|kinh-te
+apd|APD|Học viện Chính sách và Phát triển|Hà Nội|c|kinh-te
+dav|DAV|Học viện Ngoại giao|Hà Nội|c|luat-xa-hoi
+ajc|AJC|Học viện Báo chí và Tuyên truyền|Hà Nội|c|luat-xa-hoi
+hvpn|VWA|Học viện Phụ nữ Việt Nam|Hà Nội|c|luat-xa-hoi
+vya|VYA|Học viện Thanh thiếu niên Việt Nam|Hà Nội|c|luat-xa-hoi
+niem|NAEM|Học viện Quản lý Giáo dục|Hà Nội|c|su-pham
+apag|APAG|Học viện Hành chính và Quản trị công|Hà Nội|c|luat-xa-hoi
+yhct|VUTM|Học viện Y Dược học cổ truyền Việt Nam|Hà Nội|c|y-duoc
+vnam|VNAM|Học viện Âm nhạc Quốc gia Việt Nam|Hà Nội|c|nghe-thuat
+mta|MTA|Học viện Kỹ thuật Quân sự|Hà Nội|c|quan-su-cong-an
+hvqy|VMMU|Học viện Quân y|Hà Nội|c|quan-su-cong-an
+hvhc|HVHC|Học viện Hậu cần|Hà Nội|c|quan-su-cong-an
+hvbp|HVBP|Học viện Biên phòng|Hà Nội|c|quan-su-cong-an
+hvan|HVANND|Học viện An ninh nhân dân|Hà Nội|c|quan-su-cong-an
+hvcs|HVCSND|Học viện Cảnh sát nhân dân|Hà Nội|c|quan-su-cong-an
+pccc|PCCC|Học viện Phòng cháy, chữa cháy và Cứu nạn, cứu hộ|Hà Nội|c|quan-su-cong-an
+usth|USTH|Trường Đại học Khoa học và Công nghệ Hà Nội|Hà Nội|c|ky-thuat
+fpt|FPTU|Trường Đại học FPT|Hà Nội|t|ky-thuat
+phenikaa|PKA|Đại học Phenikaa|Hà Nội|t|da-nganh
+thanglong|TLU-T|Trường Đại học Thăng Long|Hà Nội|t|da-nganh
+vinuni|VinUni|Trường Đại học VinUni|Hà Nội|t|da-nganh
+hubt|HUBT|Trường Đại học Kinh doanh và Công nghệ Hà Nội|Hà Nội|t|da-nganh
+dainam|DNU|Trường Đại học Đại Nam|Hà Nội|t|da-nganh
+phuongdong|PDU|Trường Đại học Phương Đông|Hà Nội|t|da-nganh
+cmcu|CMCU|Trường Đại học CMC|Hà Nội|t|ky-thuat
+hoabinh|HBU|Trường Đại học Hòa Bình|Hà Nội|t|da-nganh
+dongdo|DDU|Trường Đại học Đông Đô|Hà Nội|t|da-nganh
+nguyentrai|NTU-HN|Trường Đại học Nguyễn Trãi|Hà Nội|t|da-nganh
+thanhdo|TDD|Trường Đại học Thành Đô|Hà Nội|t|da-nganh
+hpu2|HPU2|Trường Đại học Sư phạm Hà Nội 2|Phú Thọ|c|su-pham
+hvu|HVU|Trường Đại học Hùng Vương|Phú Thọ|c|da-nganh
+vui|VUI|Trường Đại học Công nghiệp Việt Trì|Phú Thọ|c|ky-thuat
+tnut|TNUT|Trường Đại học Kỹ thuật Công nghiệp, ĐH Thái Nguyên|Thái Nguyên|c|ky-thuat
+tnue|TNUE|Trường Đại học Sư phạm, ĐH Thái Nguyên|Thái Nguyên|c|su-pham
+tump|TUMP|Trường Đại học Y Dược, ĐH Thái Nguyên|Thái Nguyên|c|y-duoc
+tuaf|TUAF|Trường Đại học Nông Lâm, ĐH Thái Nguyên|Thái Nguyên|c|nong-lam
+tueba|TUEBA|Trường Đại học Kinh tế và Quản trị Kinh doanh, ĐH Thái Nguyên|Thái Nguyên|c|kinh-te
+ictu|ICTU|Trường Đại học Công nghệ Thông tin và Truyền thông, ĐH Thái Nguyên|Thái Nguyên|c|ky-thuat
+tnus|TNUS|Trường Đại học Khoa học, ĐH Thái Nguyên|Thái Nguyên|c|da-nganh
+utb|UTB|Trường Đại học Tây Bắc|Sơn La|c|da-nganh
+tantrao|TTU-TQ|Trường Đại học Tân Trào|Tuyên Quang|c|da-nganh
+qui|QUI|Trường Đại học Công nghiệp Quảng Ninh|Quảng Ninh|c|ky-thuat
+uhl|UHL|Trường Đại học Hạ Long|Quảng Ninh|c|da-nganh
+vmu|VMU|Trường Đại học Hàng hải Việt Nam|Hải Phòng|c|ky-thuat
+dhhp|DHHP|Trường Đại học Hải Phòng|Hải Phòng|c|da-nganh
+hpmu|HPMU|Trường Đại học Y Dược Hải Phòng|Hải Phòng|c|y-duoc
+hpu|HPU|Trường Đại học Quản lý và Công nghệ Hải Phòng|Hải Phòng|t|da-nganh
+hmtu|HMTU|Trường Đại học Kỹ thuật Y tế Hải Dương|Hải Phòng|c|y-duoc
+saodo|SDU|Trường Đại học Sao Đỏ|Hải Phòng|c|ky-thuat
+utehy|UTEHY|Trường Đại học Công nghệ Kỹ thuật Hưng Yên|Hưng Yên|c|ky-thuat|Trường Đại học Sư phạm Kỹ thuật Hưng Yên
+tbump|TBUMP|Trường Đại học Y Dược Thái Bình|Hưng Yên|c|y-duoc
+tbu|TBU|Trường Đại học Thái Bình|Hưng Yên|c|da-nganh
+ndun|NDUN|Trường Đại học Điều dưỡng Nam Định|Ninh Bình|c|y-duoc
+nute|NUTE|Trường Đại học Công nghệ Kỹ thuật Ninh Bình|Ninh Bình|c|ky-thuat|Trường Đại học Sư phạm Kỹ thuật Nam Định
+hluv|HLUV|Trường Đại học Hoa Lư|Ninh Bình|c|da-nganh
+bafu|BAFU|Trường Đại học Nông - Lâm Bắc Giang|Bắc Ninh|c|nong-lam
+hdu|HDU|Trường Đại học Hồng Đức|Thanh Hóa|c|da-nganh
+dvtdt|DVTDT|Trường Đại học Văn hóa, Thể thao và Du lịch Thanh Hóa|Thanh Hóa|c|nghe-thuat
+vinhuni|VinhU|Trường Đại học Vinh|Nghệ An|c|da-nganh
+vmu-na|VMU-NA|Trường Đại học Y khoa Vinh|Nghệ An|c|y-duoc
+vute|VUTE|Trường Đại học Công nghệ Kỹ thuật Vinh|Nghệ An|c|ky-thuat|Trường Đại học Sư phạm Kỹ thuật Vinh
+htu|HTU|Trường Đại học Hà Tĩnh|Hà Tĩnh|c|da-nganh
+qbu|QBU|Trường Đại học Quảng Bình|Quảng Trị|c|da-nganh
+hueuni-sp|HUEd|Trường Đại học Sư phạm, ĐH Huế|Huế|c|su-pham
+hueuni-kh|HUSC|Trường Đại học Khoa học, ĐH Huế|Huế|c|da-nganh
+huemed|HUMP|Trường Đại học Y Dược, ĐH Huế|Huế|c|y-duoc
+hce|HCE|Trường Đại học Kinh tế, ĐH Huế|Huế|c|kinh-te
+huaf|HUAF|Trường Đại học Nông Lâm, ĐH Huế|Huế|c|nong-lam
+hufl|HUFL|Trường Đại học Ngoại ngữ, ĐH Huế|Huế|c|luat-xa-hoi
+hul|HUL|Trường Đại học Luật, ĐH Huế|Huế|c|luat-xa-hoi
+hufa|HUFA|Trường Đại học Nghệ thuật, ĐH Huế|Huế|c|nghe-thuat
+phuxuan|PXU|Trường Đại học Phú Xuân|Huế|t|da-nganh
+dut|DUT|Trường Đại học Bách khoa, ĐH Đà Nẵng|Đà Nẵng|c|ky-thuat
+due|DUE|Trường Đại học Kinh tế, ĐH Đà Nẵng|Đà Nẵng|c|kinh-te
+udn-ued|UED|Trường Đại học Sư phạm, ĐH Đà Nẵng|Đà Nẵng|c|su-pham
+ufls|UFLS|Trường Đại học Ngoại ngữ, ĐH Đà Nẵng|Đà Nẵng|c|luat-xa-hoi
+ute-dn|UTE-DN|Trường Đại học Sư phạm Kỹ thuật, ĐH Đà Nẵng|Đà Nẵng|c|ky-thuat
+vku|VKU|Trường Đại học Công nghệ Thông tin và Truyền thông Việt - Hàn|Đà Nẵng|c|ky-thuat
+dtu|DTU|Đại học Duy Tân|Đà Nẵng|t|da-nganh
+dau|DAU|Trường Đại học Kiến trúc Đà Nẵng|Đà Nẵng|t|ky-thuat
+donga|UDA|Trường Đại học Đông Á|Đà Nẵng|t|da-nganh
+dhktyd|DUMTP|Trường Đại học Kỹ thuật Y - Dược Đà Nẵng|Đà Nẵng|c|y-duoc
+tdtt-dn|DSU|Trường Đại học Thể dục Thể thao Đà Nẵng|Đà Nẵng|c|su-pham
+qnamuni|QNU-QN|Trường Đại học Quảng Nam|Đà Nẵng|c|da-nganh
+pdu|PĐU|Trường Đại học Phạm Văn Đồng|Quảng Ngãi|c|da-nganh
+qnu|QNU|Trường Đại học Quy Nhơn|Gia Lai|c|da-nganh
+quangtrung|QTU|Trường Đại học Quang Trung|Gia Lai|t|da-nganh
+ttn|TNU|Trường Đại học Tây Nguyên|Đắk Lắk|c|da-nganh
+bmtu|BMTU|Trường Đại học Y Dược Buôn Ma Thuột|Đắk Lắk|t|y-duoc
+pyu|PYU|Trường Đại học Phú Yên|Đắk Lắk|c|da-nganh
+muce|MUCE|Trường Đại học Xây dựng Miền Trung|Đắk Lắk|c|ky-thuat
+ntu|NTU|Trường Đại học Nha Trang|Khánh Hòa|c|da-nganh
+ukh|UKH|Trường Đại học Khánh Hòa|Khánh Hòa|c|da-nganh
+tbd|TBD|Trường Đại học Thái Bình Dương|Khánh Hòa|t|da-nganh
+hvhq|HVHQ|Học viện Hải quân|Khánh Hòa|c|quan-su-cong-an
+dlu|DLU|Trường Đại học Đà Lạt|Lâm Đồng|c|da-nganh
+yersin|YDU|Trường Đại học Yersin Đà Lạt|Lâm Đồng|t|da-nganh
+hvlq|HVLQ|Học viện Lục quân|Lâm Đồng|c|quan-su-cong-an
+phanthiet|UPT|Trường Đại học Phan Thiết|Lâm Đồng|t|da-nganh
+hcmut|HCMUT|Trường Đại học Bách khoa, ĐHQG TP.HCM|TP. Hồ Chí Minh|c|ky-thuat
+hcmus|HCMUS|Trường Đại học Khoa học Tự nhiên, ĐHQG TP.HCM|TP. Hồ Chí Minh|c|ky-thuat
+hcmussh|USSH-HCM|Trường Đại học Khoa học Xã hội và Nhân văn, ĐHQG TP.HCM|TP. Hồ Chí Minh|c|luat-xa-hoi
+uit|UIT|Trường Đại học Công nghệ Thông tin, ĐHQG TP.HCM|TP. Hồ Chí Minh|c|ky-thuat
+hcmiu|HCMIU|Trường Đại học Quốc tế, ĐHQG TP.HCM|TP. Hồ Chí Minh|c|da-nganh
+uel|UEL|Trường Đại học Kinh tế - Luật, ĐHQG TP.HCM|TP. Hồ Chí Minh|c|kinh-te
+ueh|UEH|Đại học Kinh tế TP. Hồ Chí Minh|TP. Hồ Chí Minh|c|kinh-te
+umphcm|UMP-HCM|Đại học Y Dược TP. Hồ Chí Minh|TP. Hồ Chí Minh|c|y-duoc
+pnt|PNTU|Trường Đại học Y khoa Phạm Ngọc Thạch|TP. Hồ Chí Minh|c|y-duoc
+hcmue|HCMUE|Trường Đại học Sư phạm TP. Hồ Chí Minh|TP. Hồ Chí Minh|c|su-pham
+hcmute|HCMUTE|Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh|TP. Hồ Chí Minh|c|ky-thuat|Trường Đại học Sư phạm Kỹ thuật TP. Hồ Chí Minh
+hcmuaf|NLU|Trường Đại học Nông Lâm TP. Hồ Chí Minh|TP. Hồ Chí Minh|c|nong-lam
+ulaw|ULAW|Trường Đại học Luật TP. Hồ Chí Minh|TP. Hồ Chí Minh|c|luat-xa-hoi
+uah|UAH|Trường Đại học Kiến trúc TP. Hồ Chí Minh|TP. Hồ Chí Minh|c|ky-thuat
+hub|HUB|Trường Đại học Ngân hàng TP. Hồ Chí Minh|TP. Hồ Chí Minh|c|kinh-te
+ufm|UFM|Trường Đại học Tài chính - Marketing|TP. Hồ Chí Minh|c|kinh-te
+iuh|IUH|Trường Đại học Công nghiệp TP. Hồ Chí Minh|TP. Hồ Chí Minh|c|ky-thuat
+huit|HUIT|Trường Đại học Công Thương TP. Hồ Chí Minh|TP. Hồ Chí Minh|c|da-nganh
+uth|UTH|Trường Đại học Giao thông Vận tải TP. Hồ Chí Minh|TP. Hồ Chí Minh|c|ky-thuat
+hcmunre|HCMUNRE|Trường Đại học Tài nguyên và Môi trường TP. Hồ Chí Minh|TP. Hồ Chí Minh|c|ky-thuat
+ou|OU|Trường Đại học Mở TP. Hồ Chí Minh|TP. Hồ Chí Minh|c|da-nganh
+sgu|SGU|Trường Đại học Sài Gòn|TP. Hồ Chí Minh|c|da-nganh
+hcmuc|HCMUC|Trường Đại học Văn hóa TP. Hồ Chí Minh|TP. Hồ Chí Minh|c|nghe-thuat
+hcmufa|HCMUFA|Trường Đại học Mỹ thuật TP. Hồ Chí Minh|TP. Hồ Chí Minh|c|nghe-thuat
+nhacvien|HCMCONS|Nhạc viện TP. Hồ Chí Minh|TP. Hồ Chí Minh|c|nghe-thuat
+vaa|VAA|Học viện Hàng không Việt Nam|TP. Hồ Chí Minh|c|ky-thuat
+tdtu|TDTU|Trường Đại học Tôn Đức Thắng|TP. Hồ Chí Minh|c|da-nganh
+hutech|HUTECH|Trường Đại học Công nghệ TP. Hồ Chí Minh|TP. Hồ Chí Minh|t|da-nganh
+vanlang|VLU|Trường Đại học Văn Lang|TP. Hồ Chí Minh|t|da-nganh
+hoasen|HSU|Trường Đại học Hoa Sen|TP. Hồ Chí Minh|t|da-nganh
+nttu|NTTU|Trường Đại học Nguyễn Tất Thành|TP. Hồ Chí Minh|t|da-nganh
+hiu|HIU|Trường Đại học Quốc tế Hồng Bàng|TP. Hồ Chí Minh|t|da-nganh
+uef|UEF|Trường Đại học Kinh tế - Tài chính TP. Hồ Chí Minh|TP. Hồ Chí Minh|t|kinh-te
+huflit|HUFLIT|Trường Đại học Ngoại ngữ - Tin học TP. Hồ Chí Minh|TP. Hồ Chí Minh|t|da-nganh
+stu|STU|Trường Đại học Công nghệ Sài Gòn|TP. Hồ Chí Minh|t|ky-thuat
+siu|SIU|Trường Đại học Quốc tế Sài Gòn|TP. Hồ Chí Minh|t|da-nganh
+vhu|VHU|Trường Đại học Văn Hiến|TP. Hồ Chí Minh|t|da-nganh
+giadinh|GDU|Trường Đại học Gia Định|TP. Hồ Chí Minh|t|da-nganh
+hungvuong-hcm|DHV|Trường Đại học Hùng Vương TP. Hồ Chí Minh|TP. Hồ Chí Minh|t|da-nganh
+rmit|RMIT|Đại học RMIT Việt Nam|TP. Hồ Chí Minh|t|da-nganh
+fulbright|FUV|Trường Đại học Fulbright Việt Nam|TP. Hồ Chí Minh|t|da-nganh
+annd|ĐHANND|Trường Đại học An ninh nhân dân|TP. Hồ Chí Minh|c|quan-su-cong-an
+csnd|ĐHCSND|Trường Đại học Cảnh sát nhân dân|TP. Hồ Chí Minh|c|quan-su-cong-an
+tdmu|TDMU|Trường Đại học Thủ Dầu Một|TP. Hồ Chí Minh|c|da-nganh
+vgu|VGU|Trường Đại học Việt Đức|TP. Hồ Chí Minh|c|ky-thuat
+eiu|EIU|Trường Đại học Quốc tế Miền Đông|TP. Hồ Chí Minh|t|da-nganh
+bdu|BDU|Trường Đại học Bình Dương|TP. Hồ Chí Minh|t|da-nganh
+bvu|BVU|Trường Đại học Bà Rịa - Vũng Tàu|TP. Hồ Chí Minh|t|da-nganh
+pvu|PVU|Trường Đại học Dầu khí Việt Nam|TP. Hồ Chí Minh|c|ky-thuat
+lhu|LHU|Trường Đại học Lạc Hồng|Đồng Nai|t|da-nganh
+dnpu|DNPU|Trường Đại học Đồng Nai|Đồng Nai|c|su-pham
+dntu|DNTU|Trường Đại học Công nghệ Đồng Nai|Đồng Nai|t|da-nganh
+mit-dn|MIT|Trường Đại học Công nghệ Miền Đông|Đồng Nai|t|da-nganh
+tantao|TTU|Trường Đại học Tân Tạo|Tây Ninh|t|da-nganh
+dla|DLA|Trường Đại học Kinh tế Công nghiệp Long An|Tây Ninh|t|da-nganh
+ctu|CTU|Đại học Cần Thơ|Cần Thơ|c|da-nganh
+ctump|CTUMP|Trường Đại học Y Dược Cần Thơ|Cần Thơ|c|y-duoc
+ctut|CTUT|Trường Đại học Kỹ thuật - Công nghệ Cần Thơ|Cần Thơ|c|ky-thuat
+tdu|TDU|Trường Đại học Tây Đô|Cần Thơ|t|da-nganh
+nctu|DNC|Trường Đại học Nam Cần Thơ|Cần Thơ|t|da-nganh
+tvu|TVU|Đại học Trà Vinh|Vĩnh Long|c|da-nganh
+vlute|VLUTE|Trường Đại học Công nghệ Kỹ thuật Vĩnh Long|Vĩnh Long|c|ky-thuat|Trường Đại học Sư phạm Kỹ thuật Vĩnh Long
+mtu|MTU|Trường Đại học Xây dựng Miền Tây|Vĩnh Long|c|ky-thuat
+cuulong|MKU|Trường Đại học Cửu Long|Vĩnh Long|t|da-nganh
+dthu|DThU|Trường Đại học Đồng Tháp|Đồng Tháp|c|su-pham
+tgu|TGU|Trường Đại học Tiền Giang|Đồng Tháp|c|da-nganh
+agu|AGU|Trường Đại học An Giang, ĐHQG TP.HCM|An Giang|c|da-nganh
+kgu|KGU|Trường Đại học Kiên Giang|An Giang|c|da-nganh
+blu|BLU|Trường Đại học Bạc Liêu|Cà Mau|c|da-nganh

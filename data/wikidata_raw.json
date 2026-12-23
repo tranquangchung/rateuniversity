@@ -1,0 +1,3953 @@
+{
+  "head" : {
+    "vars" : [ "s", "vi", "en", "c", "short", "inc" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q302448"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vietnam Aviation Academy"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Học viện Hàng không Việt Nam"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-07-17T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q368923"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saigon University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Sài Gòn"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q610220"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "FPT University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học FPT"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-01-01T00:00:00Z"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.527277777 21.013666666)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q661322"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hong Bang University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Quốc tế Hồng Bàng"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q717262"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vinh medical university"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Y khoa Vinh"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-01-01T00:00:00Z"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.699 18.6861)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q835285"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vietnamese-German University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Việt - Đức"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-01-01T00:00:00Z"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.614444444 11.107222222)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q877269"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ho Chi Minh City Fine Arts University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Mỹ thuật Thành phố Hồ Chí Minh"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1913-01-01T00:00:00Z"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.694 10.8029)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q943759"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vietnam National University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Đại học Quốc gia Thành phố Hồ Chí Minh"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1995-01-27T00:00:00Z"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.695 10.7828)"
+      },
+      "short" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "VNUHCM"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q945839"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "University of Da Nang"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Đại học Đà Nẵng"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-04-04T00:00:00Z"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(108.219435 16.070939)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1002930"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hoa Sen University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Hoa Sen"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.692518853 10.770453646)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1076729"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vietnam National University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Đại học Quốc gia Hà Nội"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.7968 20.99177)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1906-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1310048"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hue University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Đại học Huế"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(107.579719444 16.458494444)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1957-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1457082"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tôn Đức Thắng University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Tôn Đức Thắng"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.699166666 10.731944444)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1997-09-24T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2406422"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quang Binh University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Quảng Bình"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.604 17.4858)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2496369"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Institut de la Francophonie pour l'Informatique"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Viện Tin học Pháp ngữ"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.847718 21.003122)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1995-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2562140"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "University of Economics, Ho Chi Minh City"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Đại học Kinh tế Thành phố Hồ Chí Minh"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.694 10.784)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2707502"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quảng Nam University"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2740474"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nha Trang University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Nha Trang"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(109.2 12.2703)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1959-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3037890"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ho Chi Minh City Architecture University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Kiến trúc Thành phố Hồ Chí Minh"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.694 10.7821)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-01-01T00:00:00Z"
+      },
+      "short" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "HCMUARC"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3075696"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hanoi University of Science and Technology"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Đại học Bách khoa Hà Nội"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.84305556 21.00638889)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1956-10-15T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3101701"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ho Chi Minh City University of Technology"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Bách khoa, Đại học Quốc gia Thành phố Hồ Chí Minh"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.659189 10.772973)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1957-06-29T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3177493"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dalat University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Đà Lạt"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(108.44285833 11.95563889)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1957-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3815307"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hanoi College of Fine Arts"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Mỹ thuật Việt Nam"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.842789 21.022136)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1925-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4130078"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Le Quy Don Technical University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Học viện Kỹ thuật Quân sự"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.786 21.0483)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1966-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4750013"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "An Giang University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học An Giang"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.431 10.3718)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4856328"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Banking University of Ho Chi Minh City"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Ngân hàng Thành phố Hồ Chí Minh"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.763 10.8584)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5029090"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Can Tho University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Cần Thơ"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.768 10.0323)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1966-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5065626"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cetana PSB International College-English Business Tourism Hospitality"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "PSB College - Trường Cao Đẳng quốc tế PSB"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.695 10.7294)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5146680"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "VNU University of Economics and Business"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Kinh tế, Đại học Quốc gia Hà Nội"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5207273"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Da Nang University of Economics"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Kinh tế Đà Nẵng"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(108.23916667 16.04777778)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5207275"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Da Nang University of Architecture"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Kiến trúc Đà Nẵng"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-11-27T00:00:00Z"
+      },
+      "short" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "DAU"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5207276"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Da Nang University of Science and Technology"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Bách khoa, Đại học Đà Nẵng"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5317667"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Duy Tan University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Duy Tân"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(108.21 16.0601)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5357466"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Electric Power University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Điện lực"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.785 21.0468)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5468340"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Foreign Trade University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Ngoại thương"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.805 21.023)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5638944"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hai Phong University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Hải Phòng"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.688 20.8398)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1968-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5649320"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vietnam National Academy of Music"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Học viện Âm nhạc Quốc gia Việt Nam"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.826 21.0228)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1956-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5649327"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hanoi University Of Public Health"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Y tế công cộng"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5649329"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hanoi National University of Education"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Sư phạm Hà Nội"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1951-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5649335"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hanoi University of Agriculture"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Học viện Nông nghiệp Việt Nam"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.9386515 21.0045995)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1956-10-12T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5649339"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Đại học quó̂c gia Hà Nội."
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Hà Nội"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.781794444 21.039230555)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1904-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5873959"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ho Chi Minh City International University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Quốc tế, Đại học Quốc gia Thành phố Hồ Chí Minh"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.802 10.8777)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829082"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Thai Nguyen University of Technology"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Kỹ thuật Công nghiệp, Đại học Thái Nguyên"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829084"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hai Duong Medical Technical University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Kỹ thuật Y tế Hải Dương"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829090"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vietnam National University of Forestry"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Lâm nghiệp Việt Nam"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1964-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829092"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lac Hong University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Lạc Hồng"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1997-01-01T00:00:00Z"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.8023 10.9545)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829093"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hanoi University of Mining and Geology"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Mỏ - Địa chất"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1966-08-08T00:00:00Z"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.7738 21.0734)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829094"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ho Chi Minh City Open University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Mở Thành phố Hồ Chí Minh"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1990-01-01T00:00:00Z"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.692222222 10.761111111)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829104"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nguyen Tat Thanh University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Nguyễn Tất Thành"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.72113 10.662223)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829111"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Phu Yen University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Đại học Phú Yên"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2007-01-01T00:00:00Z"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(109.300392 13.103097)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829112"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "University of Phuong Dong"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Phương Đông (Việt Nam)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829114"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pham Van Dong University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Phạm Văn Đồng"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829117"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quang Nam University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Quảng Nam"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829118"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bac Ha International University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Quốc tế Bắc Hà"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2007-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829119"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "The Saigon International University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Quốc tế Sài Gòn"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2007-01-01T00:00:00Z"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.772 10.8451)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829125"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Thai Nguyen University of Education"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Sư phạm, Đại học Thái Nguyên"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829126"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Danang University of Education"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Sư phạm, Đại học Đà Nẵng"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829127"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hue University of Education"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Sư phạm Huế"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829128"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hanoi Pedagogical University N°2"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Sư phạm Hà Nội 2"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-08-14T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829131"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ho Chi Minh City University of Technology and Engineering"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Sư phạm Kỹ thuật Thành phố Hồ Chí Minh"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1962-10-05T00:00:00Z"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.7717 10.8499)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829131"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ho Chi Minh City University of Technology and Engineering"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Sư phạm Kỹ thuật Thành phố Hồ Chí Minh"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1962-10-05T00:00:00Z"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.7717 10.8499)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829131"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ho Chi Minh City University of Technology and Engineering"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Sư phạm Kỹ thuật Thành phố Hồ Chí Minh"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1962-10-05T00:00:00Z"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.771509 10.851222)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829131"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ho Chi Minh City University of Technology and Engineering"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Sư phạm Kỹ thuật Thành phố Hồ Chí Minh"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1962-10-05T00:00:00Z"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.771509 10.851222)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829134"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hanoi University of Education and Sport"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Sư phạm Thể dục Thể thao Hà Nội"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-05-05T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5873976"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nong Lam University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Nông Lâm Thành phố Hồ Chí Minh"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.7917 10.8713)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1955-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5873981"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ho Chi Minh City University of Culture"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Văn hóa Thành phố Hồ Chí Minh"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.731 10.8058)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5873989"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ho Chi Minh City University of Foreign Languages and Information Technology"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Ngoại ngữ Tin học Thành phố Hồ Chí Minh"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-10-26T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5873997"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ho Chi Minh City University of Science"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Thành phố Hồ Chí Minh"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.681388888 10.762777777)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1942-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5873999"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vietnam National University Ho Chi Minh City, University of Social Sciences and Humanities (VNUHCM-USSH)"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Khoa học Xã hội và Nhân văn, Đại học Quốc gia Thành phố Hồ Chí Minh"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.703838895 10.787807007)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1955-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5874003"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ho Chi Minh City University of Law"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Luật Thành phố Hồ Chí Minh"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.705675196 10.767570648)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6131246"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hanoi Architectural University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Kiến trúc Hà Nội"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.78977 20.98067)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1969-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6134439"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "University of Civil Engineering of Vietnam"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Xây dựng"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1966-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6972380"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "National Economics University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Kinh tế Quốc dân"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.844814 20.999722)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1956-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7277005"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "RMIT University Vietnam"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Đại học RMIT Việt Nam"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.66666667 10.75)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2000-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7277005"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "RMIT University Vietnam"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Đại học RMIT Việt Nam"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.66666667 10.75)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7400087"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saigon Technology University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Công nghệ Sài Gòn"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.677 10.7388)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1997-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7579810"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sports and Physical Gymnastics University II"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Thể dục thể thao Thành phố Hồ Chí Minh"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.795277777 10.878730555)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7713573"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "The American University of Vietnam"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7895548"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Industrial University of Ho Chi Minh City"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Công nghiệp Thành phố Hồ Chí Minh"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.824 10.9384)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1956-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7895616"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "University of Languages and International Studies"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Ngoại ngữ, Đại học Quốc gia Hà Nội"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.781677777 21.039333333)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1955-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829053"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hung Vuong University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Hùng Vương"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829057"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Thai Nguyen University of Sciences"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Khoa học, Đại học Thái Nguyên"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829064"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "University of Social Sciences and Humanities, VNU Hanoi"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Khoa học Xã hội và Nhân văn, Đại học Quốc gia Hà Nội"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1995-09-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829073"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ho Chi Minh City University of Economics and Law"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Kinh tế - Luật"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-03-24T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829075"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Long An University of Economics and Industry"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Kinh tế Công nghiệp Long An"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2007-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7896405"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "University of Technology and Engineering"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Công nghệ Kỹ thuật Hưng Yên"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.31239 20.938317)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7913402"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Van Hien University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Văn Hiến"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.685 10.8037)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1997-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7913477"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Van Lang University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Dân lập Văn Lang"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.693 10.7634)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1995-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7913787"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Van Xuan University of Technology"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Công nghệ Vạn Xuân"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.717 18.7894)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7928523"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vietnam Maritime University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Hàng hải Việt Nam"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.695632 20.837335)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7928533"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vietnam Naval Academy"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Học viện Hải quân (Việt Nam)"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(109.207 12.2151)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1955-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7928650"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vietnamese military academies"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Danh sách các trường đại học, cao đẳng quân sự Việt Nam"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7973360"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Thuyloi University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Thủy lợi"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.824519 21.007381)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10489198"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ho Chi Minh University of Education"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Sư phạm Thành phố Hồ Chí Minh"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.682194444 10.761583333)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10761706"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pontifical College St.Pius X"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Giáo hoàng Học viện Thánh Piô X Đà Lạt"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1958-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10771879"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ho Chi Minh National Academy of Politics"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Học viện Chính trị Quốc gia Hồ Chí Minh"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1949-01-01T00:00:00Z"
+      },
+      "short" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "HCMA"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10771881"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Posts and Telecommunications Institute of Technology"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Học viện Công nghệ Bưu chính Viễn thông"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.78708 20.981)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1953-09-17T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10771885"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Academy of Public Administration and Governance"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Học viện hành chính quốc gia"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.811530286 21.026250822)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1959-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10771888"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Military Science Academy"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Học viện Khoa học Quân sự"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10771894"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Banking Academy of Vietnam"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Học viện Ngân hàng (Việt Nam)"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.8286961 21.008848364)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1961-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10771907"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vietnam University of Traditional Medicine"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Học viện Y dược học cổ truyền Việt Nam"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10805714"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Campus of the University of Da Nang in Kon Tum"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Phân hiệu Đại học Đà Nẵng tại Kon Tum"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2007-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q108737605"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vinh Long University of Technology and Engineering"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Công nghệ Kỹ thuật Vĩnh Long"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.96217 10.25007)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-02-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q109435303"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Danang University of Medicine and Pharmacy Technology"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Kỹ thuật Y Dược Đà Nẵng"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123425613"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lang Son College of Education"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Cao đẳng Sư phạm Lạng Sơn"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.748373 21.8430068)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1961-11-19T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123724532"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tan Trao University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Tân Trào"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.170472 21.835566)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125164592"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vietnam–Japan Institute of Technology"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Viện Công nghệ Việt – Nhật"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q134695487"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "MIT University Vietnam"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Công nghệ Miền Đông"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(107.160833333 10.944444444)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-11-11T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q142373062"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "SocialLife Research Institute"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Viện Nghiên cứu Đời sống Xã hội"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829135"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ho Chi Minh City University of Physical Education and Sports"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Sư phạm Thể dục Thể thao Thành phố Hồ Chí Minh"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.66004 10.752887)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829136"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Thanh Tay University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Thành Tây"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829137"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Thanh Do University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Thành Đô"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829138"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Thai Binh University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Thái Bình"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829139"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Thai Binh Duong University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Thái Bình Dương"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829144"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Da Nang University of Physical Education and Sports"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Thể dục Thể thao Đà Nẵng"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829145"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Thu Dau Mot University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Thủ Dầu Một"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829149"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tra Vinh University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Trà Vinh"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.347 9.922)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829151"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "University of Tran Dai Nghia"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Trần Đại Nghĩa"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-05-12T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829152"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "University of Finance - Marketing"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Tài chính - Marketing"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829155"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tân Tạo University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Tân Tạo"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.455 10.8003)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829156"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tay Bac University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Tây Bắc"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829162"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Thanh Hoa University of Culture, Sports and Tourism"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Văn hóa, Thể thao và Du lịch Thanh Hóa"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829163"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Military University of Culture and Arts"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Văn hóa - Nghệ thuật Quân đội"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829166"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mientrung University Of Civil Engineering"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Xây dựng miền Trung"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-02-14T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829169"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Thai Nguyen University of Medicine and Pharmacy"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Y Dược, Đại học Thái Nguyên"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829181"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dong Do University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Đông Đô"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829182"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dai Nam University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Đại Nam"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10832799"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Minh Đức University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Viện Đại học Minh Đức"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10832802"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Viện Đại học Vạn Hạnh"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Viện Đại học Vạn Hạnh"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10841229"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Thai Nguyen University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Đại học Thái Nguyên"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14655485"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vietnamese-Japanese Foreign Language-Technology College"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Cao đẳng Ngoại ngữ - Công nghệ Việt Nhật"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16480294"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "The Army Academy"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Học viện Lục quân"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16480474"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vietnam-Korea University of Information and Communications"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Cao đẳng Công nghệ thông tin Hữu nghị Việt - Hàn"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16480503"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Telecommunications University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Sĩ quan Thông tin"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16480583"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tay Nguyen University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Tây Nguyên"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(108.023966 12.651425)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1977-11-11T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16480704"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Trade Union University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Công đoàn"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16480995"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Viet-Hung Industrial University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Công nghiệp Việt-Hung"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1977-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16481063"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Phu Xuan University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Phú Xuân"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(107.592367724 16.464591858)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16481176"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nghe An University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Kinh tế Nghệ An"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16892082"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hanoi University of Industry"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Công nghiệp Hà Nội"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.735 21.0541)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1898-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16944333"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hanoi University of Pharmacy"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Dược Hà Nội"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.858077456 21.0215712)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1961-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17073291"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "MICA Institute"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18461615"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hanoi University of Natural Resources and Environment"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Đại học Tài nguyên và Môi trường Hà Nội"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.762444444 21.046333333)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19645950"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "History of Trà Vinh University"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.347 9.922)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19892791"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "International School of Business"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Viện Đào tạo quốc tế (UEH)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20025751"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "University of Transport Technology"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Công nghệ Giao thông Vận tải"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10828441"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Can Tho University of Technology"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trung tâm Đại học Tại chức Cần Thơ"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10828782"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hanoi College of Technology and Commerce"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Cao đẳng Bách nghệ Tây Hà"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2007-11-13T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10828807"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "University of Khanh Hoa"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Khánh Hòa"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10828883"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Armored and Tank Officer School (Vietnam)"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Sĩ quan Tăng-Thiết giáp"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1965-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829017"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hồng Đức University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại Học Hồng Đức"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1997-09-24T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829018"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ba Ria - Vung Tau University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Bà Rịa - Vũng Tàu"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829021"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bac Lieu University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Bạc Liêu"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.70987 9.293204)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829025"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quang Ninh University of Industry"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Công nghiệp Quảng Ninh"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.814874 21.01958)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829028"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "VNU University of Engineering and Technology"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2004-01-01T00:00:00Z"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.7820758 21.0382361)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829032"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dong Nai Technology University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Công nghệ Đồng Nai"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829035"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hai Phong University of Management and Technology"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Quản lý và Công nghệ Hải Phòng"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1997-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829037"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yersin University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Yersin Đà Lạt"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829040"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "PetroVietnam University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Dầu khí Việt Nam"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829041"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "University of Transport and Communications"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Giao thông Vận tải"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829043"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ho Chi Minh City University of Transportation"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-01-01T00:00:00Z"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.7165 10.8046)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829049"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hanoi University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Hà Nội"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1959-01-01T00:00:00Z"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.7952 20.9897)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829051"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ha Tinh University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Hà Tĩnh"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20026260"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "People's Police University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Cảnh sát Nhân dân"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20026261"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "University of Fire Fighting and Prevention"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Phòng cháy chữa cháy"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20026262"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vietnam Japan University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Việt - Nhật"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.7625 21.03291667)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20026263"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Can Tho University of Medicine and Pharmacy"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Y Dược Cần Thơ"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-12-25T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20984308"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vinh University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Vinh"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.695888888 18.658861111)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24884974"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dong Nai University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Đồng Nai"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.8615 10.9595)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24902367"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vietnam National University, Hanoi – International School"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Quốc tế, Đại học Quốc gia Hà Nội"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30263747"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dong Thap University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Đồng Tháp"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.642929 10.420858)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30263747"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dong Thap University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Đồng Tháp"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.642929 10.420858)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43896632"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vietnam Military Medical University"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.788493 20.966975)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1948-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q50309576"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hanoi Pedagogical University 2"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61128838"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mien Tay Construction University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Xây dựng Miền Tây"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65172352"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kien Giang University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Kiên Giang"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q86012406"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vietnam People's Security University"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học An ninh nhân dân"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q86012411"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "VinUni"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học VinUni"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.9436 20.9893)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-01-01T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q101000030"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dong Nai University of Technology"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.868713237 10.984579637)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q101000053"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Haiphong Private University"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.687879208 20.838647375)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q101000061"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hanoi University of Industrial Fine Arts"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q101000113"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ho Chi Minh City University of Fine Art"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q101000130"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ho Chi Minhh City University of Transport"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q105335883"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "VNU University of Medicine and Pharmacy"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Y Dược, Đại học Quốc gia Hà Nội"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.781566 21.040301)"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10771896"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Học viện Quân Y"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.7884374 20.966828598)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1949-03-10T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10771903"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Học viện Quốc phòng Việt Nam"
+      },
+      "c" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(105.801825284 21.047038994)"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-02-21T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10828884"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Sĩ quan không quân"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829016"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại Học Công Nghiệp Việt Trì"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829147"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Tiền Giang"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10829159"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Tổng hợp Hà Nội"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10832798"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Viện Đại học Huế"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10841198"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Đại chủng viện Sao Biển"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10841199"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Đại chủng viện Thánh Giuse Hà Nội"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10841200"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Đại chủng viện Thánh Giuse Sài Gòn"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10841203"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Đại chủng viện Thánh Giuse Xuân Lộc"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10841206"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Đại chủng viện Xuân Bích Huế"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16481353"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Trường Đại học Mỹ thuật Công nghiệp"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25417473"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Học viện An ninh Nhân dân"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65172277"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Học viện Múa Việt Nam"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1959-10-25T00:00:00Z"
+      }
+    }, {
+      "s" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q122143828"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Học viện Chính trị Công an nhân dân"
+      },
+      "inc" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1971-10-29T00:00:00Z"
+      }
+    } ]
+  }
+}

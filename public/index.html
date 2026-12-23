@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trường Bạn Trường Tôi — chấm điểm đại học trên bản đồ</title>
+  <meta name="description" content="Chấm 214 trường đại học Việt Nam từ 1 đến 10 ngay trên bản đồ.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Trường Bạn Trường Tôi">
+  <meta property="og:description" content="Chấm 214 trường đại học Việt Nam từ 1 đến 10 ngay trên bản đồ.">
+  <meta property="og:url" content="https://chamdiemtruong.pages.dev/">
+  <meta property="og:image" content="https://chamdiemtruong.pages.dev/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/map.css">
+  <link rel="stylesheet" href="/css/rankings.css">
+  <link rel="stylesheet" href="/css/school.css">
+  <link rel="stylesheet" href="/css/compare.css">
+  <link rel="stylesheet" href="/css/rivals.css">
+  <link rel="stylesheet" href="/css/mystats.css">
+  <link rel="stylesheet" href="/css/battle.css">
+  <link rel="stylesheet" href="/css/cup.css">
+  <link rel="stylesheet" href="/css/debate.css">
+  <link rel="stylesheet" href="/css/build.css">
+  <link rel="stylesheet" href="/css/share.css">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <script src="/vendor/leaflet/leaflet.js" defer></script>
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/" title="Trường Bạn Trường Tôi">Trường Bạn Trường Tôi</a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a href="#/">Bản đồ</a>
+      <a href="#/xep-hang">Xếp hạng</a>
+      <a href="#/dau-truong">Đấu trường</a>
+      <a href="#/cup">Cúp</a>
+      <a href="#/tranh-luan">Tranh luận</a>
+      <!-- gom So sánh + Yêu chê + Xây trường vào "Thêm" để menu một hàng ngay cả ở 1366px -->
+      <details class="nav-more" id="nav-more">
+        <summary>Thêm</summary>
+        <div class="nav-more-pop">
+          <a href="#/so-sanh" title="So sánh hai trường">So sánh</a>
+          <a href="#/doi-thu" title="Ai yêu, ai ghét trường bạn?">Yêu chê</a>
+          <a href="#/xay-truong">Xây trường</a>
+        </div>
+      </details>
+      <a href="#/toi">Tôi</a>
+    </nav>
+    <div class="top-actions">
+      <a id="login-link" class="btn" href="#/tranh-luan" hidden>Đăng nhập</a>
+      <button id="home-btn" class="btn home-btn" type="button" aria-haspopup="dialog">Trường tôi: …</button>
+      <!-- Điện thoại (≤720px): gộp Đăng nhập + Chọn trường thành một nút gọn mở hộp nhanh,
+           nhường chỗ cho brand hiện đủ "Trường Bạn Trường Tôi". Hai nút trên ẩn đi khi hẹp. -->
+      <button id="top-quick" class="btn" type="button" aria-haspopup="dialog">Tài khoản</button>
+      <button id="share-btn" class="btn" type="button" aria-label="Chia sẻ" title="Chia sẻ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg><span class="share-txt">Chia sẻ</span></button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="foot">Web vui độc lập, không thuộc trường nào. Điểm do người dùng chấm, mỗi trình duyệt tính một điểm cho mỗi trường. Đăng nhập chỉ để viết bài. Web không lưu email; tên hiển thị do bạn tự đặt. Logo thuộc về các trường, chỉ dùng để nhận biết.</footer>
+
+  <dialog id="home-dialog" aria-labelledby="home-dialog-title">
+    <div class="row">
+      <h2 id="home-dialog-title">Chọn “Trường tôi”</h2>
+      <span class="grow"></span>
+      <button id="home-x" class="btn p-dlg-x" type="button" aria-label="Đóng" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button>
+    </div>
+    <p class="muted small">Trường bạn đang học hoặc từng học. Điểm bạn chấm sẽ được tính là ý kiến của người trường này.</p>
+    <div id="home-picker"></div>
+    <div class="row">
+      <button id="home-clear" class="btn" type="button">Bỏ chọn</button>
+      <span class="grow"></span>
+      <button id="home-close" class="btn primary" type="button">Xong</button>
+    </div>
+  </dialog>
+
+  <!-- Hộp nhanh của nút #top-quick (điện thoại): chọn trường + đăng nhập/hồ sơ trong một chỗ -->
+  <dialog id="quick-dialog" aria-labelledby="quick-dialog-title">
+    <h2 id="quick-dialog-title">Bạn và trường của bạn</h2>
+    <div class="row">
+      <button id="quick-home" class="btn grow" type="button">Chọn trường của bạn</button>
+    </div>
+    <div class="row">
+      <a id="quick-profile" class="btn grow" href="#/toi" hidden>Hồ sơ của bạn</a>
+    </div>
+    <div class="row">
+      <span class="grow"></span>
+      <button id="quick-close" class="btn primary" type="button">Đóng</button>
+    </div>
+  </dialog>
+
+  <!-- Thanh tab dưới cùng cho điện thoại: 5 mục chính + "Thêm".
+       Icon vẽ tay cùng nét 1.8, cùng kích thước 24×24. -->
+  <nav class="p-bar" aria-label="Điều hướng nhanh">
+    <a href="#/" title="Bản đồ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-4.2-6-7.6-6-10.5a6 6 0 1 1 12 0C18 13.4 16 16.8 12 21z"/><circle cx="12" cy="10.3" r="2.2"/></svg>Bản đồ</a>
+    <a href="#/xep-hang" title="Xếp hạng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6"/><path d="M12 20V6"/><path d="M17 20v-9"/></svg>Xếp hạng</a>
+    <a href="#/cup" title="Cúp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a2 2 0 0 0 2 4h1"/><path d="M16 6h3a2 2 0 0 1-2 4h-1"/><path d="M12 13v4"/><path d="M8.5 20h7"/></svg>Cúp</a>
+    <a href="#/tranh-luan" title="Tranh luận"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8 9h8"/><path d="M8 12h5"/></svg>Tranh luận</a>
+    <a href="#/toi" title="Tôi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>Tôi</a>
+    <button id="bar-more" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>Thêm</button>
+  </nav>
+
+  <dialog id="more-dialog" aria-labelledby="more-dialog-title">
+    <h2 id="more-dialog-title">Thêm</h2>
+    <p class="muted small">Những góc khác của web.</p>
+    <div class="row">
+      <a class="btn" href="#/dau-truong">Đấu trường</a>
+      <a class="btn" href="#/xay-truong">Xây trường</a>
+    </div>
+    <!-- So sánh + Yêu chê phải với tới được từ menu, không chôn trên trang trường -->
+    <div class="row">
+      <a class="btn" href="#/so-sanh">So sánh hai trường</a>
+      <a class="btn" href="#/doi-thu">Yêu chê giữa các trường</a>
+    </div>
+    <div class="row">
+      <span class="grow"></span>
+      <button id="more-close" class="btn primary" type="button">Đóng</button>
+    </div>
+  </dialog>
+</body>
+</html>

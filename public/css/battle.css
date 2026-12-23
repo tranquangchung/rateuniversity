@@ -1,0 +1,21 @@
+/* Đấu trường hôm nay */
+.p-battle-clock{min-height:44px;gap:8px}
+.p-battle-count{font-weight:800;color:var(--ink);font-size:1.25rem}
+.p-battle-duel{display:grid;gap:12px;grid-template-columns:1fr auto 1fr;align-items:stretch}
+.p-battle-side{display:grid;gap:10px;align-content:start;min-width:0}
+.p-battle-chosen{border:2px solid var(--ink);padding:19px;background:var(--sheet)}
+.p-battle-id{display:flex;gap:12px;align-items:center;min-width:0}
+.p-battle-names{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.p-battle-vs{align-self:center;font-weight:800;color:var(--muted)}
+.p-battle-vote{width:100%}
+.p-battle-bar{position:relative;height:28px;border:1px solid var(--ink);border-radius:var(--r);background:var(--sheet);overflow:hidden}
+.p-battle-fill{position:absolute;top:0;bottom:0;left:0;background:var(--ink-soft)}
+.p-battle-pct{position:relative;display:grid;place-items:center;height:100%;font-weight:800;color:var(--ink)}
+.p-battle-unknown{background:var(--s0);color:var(--ink)}
+.p-battle-hist-row{display:flex;gap:10px;align-items:center;padding:8px 0}
+.p-battle-hist-date{min-width:76px}
+.p-battle-hist-win{color:var(--ink);font-weight:600}
+@media (max-width:640px){
+  .p-battle-duel{grid-template-columns:1fr}
+  .p-battle-vs{justify-self:center}
+}

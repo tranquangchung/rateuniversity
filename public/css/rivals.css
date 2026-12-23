@@ -1,0 +1,25 @@
+/* Ai yêu, ai ghét trường bạn? (trang đối thủ) — public/js/pages/rivals.js */
+.p-rivals .p-riv-current{font-size:1.05rem}
+/* Hàng chia sẻ nằm ngay dưới dòng "Đang xem" — thẳng hàng trái với
+   tiêu đề cho tự nhiên (trong lời mời gộp vẫn giữ căn giữa theo share.css) */
+.p-rivals .p-riv-current+.p-share-row{justify-content:flex-start}
+.p-rivals .p-riv-row{display:flex;align-items:center;gap:10px;padding:8px 2px;flex-wrap:wrap}
+.p-rivals .p-riv-name{flex:1;min-width:140px}
+.p-rivals .p-riv-name a{text-decoration:none;font-weight:600}
+.p-rivals .p-riv-name a:hover{text-decoration:underline}
+.p-rivals .p-riv-side{display:flex;align-items:center;gap:10px}
+.p-rivals .p-riv-pair{display:flex;gap:16px;flex-wrap:wrap}
+.p-rivals .p-riv-pair-cell{display:inline-flex;align-items:center;gap:6px}
+.p-rivals .cols{align-items:start}
+/* Dưới 10 lượt chấm — điểm tô mờ, số lượt hiện in đậm để thấy độ mỏng của mẫu */
+.p-rivals .mark.weak{opacity:.45;filter:grayscale(.6)}
+.p-rivals .p-riv-count{font-weight:700}
+.p-rivals .p-riv-weak{flex-basis:100%}
+/* Khung "chưa có dữ liệu" gộp — một khung duy nhất kèm nút rủ bạn chấm */
+.p-rivals .p-riv-nodata{text-align:center;gap:10px;padding:28px 20px}
+.p-rivals .p-riv-nodata-row{justify-content:center;gap:10px;flex-wrap:wrap}
+/* Chưa chọn trường — 4 nút logo trường nhiều lượt chấm, bấm một chạm là xem */
+.p-rivals .p-riv-quick{text-align:center;gap:10px;padding:22px 16px}
+.p-rivals .p-riv-quick-row{justify-content:center;gap:10px;flex-wrap:wrap}
+.p-rivals .p-riv-quick-btn{gap:7px;padding:8px 14px;font-size:.9rem}
+.p-rivals .p-riv-quick-btn .crest{width:26px;height:26px}

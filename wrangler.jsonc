@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chamdiemtruong",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": true },
+  "d1_databases": [{ "binding": "DB", "database_name": "truong-ban-truong-toi", "database_id": "61587458-db84-4947-b2f9-f5c3cc19f400" }],
+  "ratelimits": [
+    { "name": "POST_LIMIT", "namespace_id": "8201", "simple": { "limit": 60, "period": 60 } },
+    { "name": "NEW_LIMIT", "namespace_id": "8202", "simple": { "limit": 20, "period": 60 } }
+  ],
+  "vars": { "GOOGLE_CLIENT_ID": "219490617951-pf0rg84kim88dva1m707vaalkifiqf46.apps.googleusercontent.com" }
+}

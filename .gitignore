@@ -1,0 +1,13 @@
+node_modules/
+.tools/
+.wrangler/
+.dev.vars*
+__pycache__/
+
+# Ghi chú và công cụ chỉ dùng trên máy làm việc
+.claude/
+claude_qwen.sh
+docs/*
+!docs/SPEC.md
+!docs/CUP.md
+!docs/LOGO.md

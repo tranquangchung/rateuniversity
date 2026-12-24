@@ -7,6 +7,8 @@
 const offTeam = (t, byId) => ({
   school: t && typeof t.school === 'string' && byId.has(t.school) ? t.school : null,
   name: String((t && t.name) || ''),
+  // đội ngoài danh sách 214 trường: tên file logo trong public/logos/ (doi-*.webp)
+  ...(t && /^doi-[a-z]+$/.test(t.logo) ? { logo: t.logo } : {}),
 });
 const intOrNull = x => (Number.isInteger(x) && x >= 0 && x <= 99) ? x : null;
 const safeId = (x, p) => { const s = String(x); return /^\d+$/.test(s) ? p + s : s; };

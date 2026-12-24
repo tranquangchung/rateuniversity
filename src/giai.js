@@ -28,14 +28,14 @@ const hasResult = (m, mode, now) => mode === 'vote'
   ? (m.closeAt != null && now >= m.closeAt) // bầu chọn: hết giờ đóng là có kết quả (nhiều phiếu thắng, bằng là hoà)
   : (m.winner != null || m.sa != null);
 const winnerOf = (sa, sb) => sa > sb ? 'a' : sb > sa ? 'b' : 'h';
-//locked = có kết quả thật mà người xem chưa đoán (và không phải chủ giải, không bật mo=1): giấu hết sa/sb/winner/note/src/va/vb.
+// Kết quả có rồi thì ai cũng thấy ngay; chỉ trận chưa có kết quả mới nhận phiếu.
 // tham số a/b là SỐ PHIẾU đội a/b (khớp key của counts trong voteInfo), ra ngoài đặt tên va/vb
-function matchView(m, { a: va = 0, b: vb = 0, mine = null, locked = false } = {}) {
-  if (locked) return { id: m.id, a: m.a, b: m.b, round: m.round, closeAt: m.closeAt, mine: null,
-    va: null, vb: null, sa: null, sb: null, winner: null, note: null, src: null, locked: true };
+function matchView(m, { a: va = 0, b: vb = 0, mine = null } = {}) {
   return { id: m.id, a: m.a, b: m.b, round: m.round, closeAt: m.closeAt, mine,
-    va, vb, sa: m.sa ?? null, sb: m.sb ?? null, winner: m.winner ?? null, note: m.note ?? null, src: m.src ?? null, locked: false };
+    va, vb, sa: m.sa ?? null, sb: m.sb ?? null, winner: m.winner ?? null, note: m.note ?? null, src: m.src ?? null };
 }
+// Các trận chung kết đã có tỉ số/đội thắng — danh sách hiện thẳng kết quả (tối đa 4: loạt chung kết nhiều ván).
+const finalsOf = ms => ms.filter(m => (m.winner != null || m.sa != null) && (ms.length === 1 || /^chung kết/i.test(m.round || ''))).slice(0, 4).map(m => matchView(m));
 const teamCount = ms => new Set(ms.flatMap(m => [keyOf(m.a), keyOf(m.b)])).size;
 
 // Phiếu + phiếu của mình cho một loạt id trận (id là TEXT — số và chuỗi lẫn lộn được).
@@ -61,7 +61,8 @@ const effMatch = (m, mode, now, c) => (mode === 'vote' && m.closeAt != null && n
 // ---- GET /api/giai?sport= ----
 // Mỗi mục thêm (docs/GIAI_DAU.md, phản hồi LEAD điểm 6+9):
 //  - guessed: số trận người xem đã đoán (chỉ khi có Cookie người xem; khách chưa có Cookie thì thiếu)
-//  - one: giải đúng 1 trận kèm matchView của trận đó — danh sách đoán ngay tại chỗ, không vào trang riêng.
+//  - one: giải đúng 1 trận kèm matchView của trận đó — chưa có kết quả thì đoán ngay tại chỗ.
+//  - finals: các trận chung kết đã có kết quả, để danh sách hiện luôn.
 // Thứ tự trả về: giải "Theo báo chí" trước (mới nhất trước), rồi tới giải sinh viên tự tạo.
 export async function giaiList(db, me, env, q) {
   const now = nowOf(env), sport = q.get('sport');
@@ -98,27 +99,26 @@ export async function giaiList(db, me, env, q) {
   const allIds = packs.flatMap(p => p.ids);
   const { counts, mine } = allIds.length ? await voteInfo(db, me, allIds) : { counts: new Map(), mine: new Map() };
   for (const p of packs) {
+    if (p.mode !== 'vote') p.item.finals = finalsOf(p.ms);
     if (me) p.item.guessed = p.ids.filter(id => mine.has(id)).length;
     if (p.ids.length === 1) { // giải 1 trận: kèm matchView để danh sách hiện nút đoán ngay
       const m = p.ms[0], c = counts.get(m.id) || { a: 0, b: 0 };
-      const locked = hasResult(m, p.mode, now) && !mine.get(m.id);
-      p.item.one = matchView(effMatch(m, p.mode, now, c), { ...c, mine: mine.get(m.id) || null, locked });
+      p.item.one = matchView(effMatch(m, p.mode, now, c), { ...c, mine: mine.get(m.id) || null });
     }
   }
   list.sort((a, b) => (b.official - a.official) || b.year - a.year || String(a.id).localeCompare(String(b.id)));
   return { list };
 }
 
-// ---- GET /api/giai/:id?mo=1 ----
-export async function giaiDetail(db, me, env, id, mo) {
-  const now = nowOf(env), revealAll = mo === '1';
+// ---- GET /api/giai/:id ----
+export async function giaiDetail(db, me, env, id) {
+  const now = nowOf(env);
   const off = offById.get(id);
   if (off) {
     const { counts, mine } = await voteInfo(db, me, off.matches.map(m => m.id));
     const matches = off.matches.map(m => {
       const c = counts.get(m.id) || { a: 0, b: 0 };
-      const locked = hasResult(m, off.mode, now) && !revealAll && !mine.get(m.id);
-      return matchView(effMatch(m, off.mode, now, c), { ...c, mine: mine.get(m.id) || null, locked });
+      return matchView(effMatch(m, off.mode, now, c), { ...c, mine: mine.get(m.id) || null });
     });
     return { giai: { id: off.id, name: off.name, sport: off.sport, year: off.year, mode: off.mode, by: null, official: true,
       teams: teamCount(off.matches), matches: off.matches.length, done: off.matches.filter(m => hasResult(m, off.mode, now)).length },
@@ -133,8 +133,7 @@ export async function giaiDetail(db, me, env, id, mo) {
   const { counts, mine } = await voteInfo(db, me, ms.map(m => m.id));
   const matches = ms.map(m => {
     const c = counts.get(m.id) || { a: 0, b: 0 };
-    const locked = hasResult(m, g.mode, now) && !revealAll && !isOwner && !mine.get(m.id);
-    return matchView(effMatch(m, g.mode, now, c), { ...c, mine: mine.get(m.id) || null, locked });
+    return matchView(effMatch(m, g.mode, now, c), { ...c, mine: mine.get(m.id) || null });
   });
   return { giai: { id: g.id, name: g.name, sport: g.sport, year: g.year, mode: g.mode, by: { nick: dispNick(g.nick) }, official: false,
     teams: teamCount(ms), matches: ms.length, done: ms.filter(m => hasResult(m, g.mode, now)).length },
@@ -256,7 +255,6 @@ export async function giaiDoan(db, me, env, body) {
     m = rowToMatch(row); mode = row.mode; tranKey = String(row.id);
   } else if (typeof t === 'string' && t) throw new Fail(404, 'Không tìm thấy trận này.'); // id trận lạ (giải có sẵn không có, DB không có)
   else throw new Fail(400, 'Trận chưa hợp lệ.');
-  const prev = await db.prepare('SELECT side FROM gd_vote WHERE tran=? AND person=?').bind(tranKey, me.id).first();
   const closed = m.closeAt != null && now >= m.closeAt;
   const upsert = side => db.prepare('INSERT INTO gd_vote(tran,person,side,at) VALUES(?,?,?,?) ON CONFLICT(tran,person) DO UPDATE SET side=excluded.side,at=excluded.at').bind(tranKey, me.id, side, now);
   if (mode === 'vote') {
@@ -264,12 +262,7 @@ export async function giaiDoan(db, me, env, body) {
     if (closed) throw new Fail(400, 'Trận này đã hết giờ, không bầu được nữa.');
     await upsert(body.side).run();
   } else if (m.winner != null || m.sa != null) {
-    // đã có kết quả thật: được đoán MỘT lần để mở kết quả; đoán xong không đổi được nữa.
-    // Hai requests cùng người đoán cùng lúc: ON CONFLICT DO NOTHING — người thua nhận 400, không sập 500.
-    const lockMsg = 'Trận này đã có kết quả và bạn đã đoán rồi, không đổi được nữa.';
-    if (prev) throw new Fail(400, lockMsg);
-    const ins = await db.prepare('INSERT INTO gd_vote(tran,person,side,at) VALUES(?,?,?,?) ON CONFLICT(tran,person) DO NOTHING').bind(tranKey, me.id, body.side, now).run();
-    if (!ins.meta?.changes) throw new Fail(400, lockMsg);
+    throw new Fail(400, 'Trận này đã có kết quả rồi, không đoán nữa.');
   } else {
     if (closed) throw new Fail(400, 'Trận này đã hết giờ, không đoán được nữa.');
     await upsert(body.side).run(); // chưa đóng: được đổi ý thoải mái

@@ -13,7 +13,8 @@
     },
     "b": {
      "school": null,
-     "name": "Đại học Huế"
+     "name": "Đại học Huế",
+     "logo": "doi-hue"
     },
     "round": "Chung kết",
     "date": "2023-03-26",
@@ -32,7 +33,8 @@
     },
     "b": {
      "school": null,
-     "name": "Đại học Huế"
+     "name": "Đại học Huế",
+     "logo": "doi-hue"
     },
     "round": "Tứ kết",
     "date": null,
@@ -47,11 +49,13 @@
     "id": "tnsv-2023-bk",
     "a": {
      "school": null,
-     "name": "Trường ĐH Sư phạm TDTT TP.HCM"
+     "name": "Trường ĐH Sư phạm TDTT TP.HCM",
+     "logo": "doi-upes"
     },
     "b": {
      "school": null,
-     "name": "Đại học Huế"
+     "name": "Đại học Huế",
+     "logo": "doi-hue"
     },
     "round": "Bán kết",
     "date": null,
@@ -74,7 +78,8 @@
     "id": "tnsv-2024-ck",
     "a": {
      "school": null,
-     "name": "Trường ĐH Sư phạm TDTT TP.HCM"
+     "name": "Trường ĐH Sư phạm TDTT TP.HCM",
+     "logo": "doi-upes"
     },
     "b": {
      "school": "tlu",
@@ -93,7 +98,8 @@
     "id": "tnsv-2024-tk-vh",
     "a": {
      "school": null,
-     "name": "Trường ĐH Sư phạm TDTT TP.HCM"
+     "name": "Trường ĐH Sư phạm TDTT TP.HCM",
+     "logo": "doi-upes"
     },
     "b": {
      "school": "vhu",
@@ -131,7 +137,8 @@
     "id": "tnsv-2024-bk-sp",
     "a": {
      "school": null,
-     "name": "Trường ĐH Sư phạm TDTT TP.HCM"
+     "name": "Trường ĐH Sư phạm TDTT TP.HCM",
+     "logo": "doi-upes"
     },
     "b": {
      "school": "dntu",
@@ -177,7 +184,8 @@
     "id": "bdnam-tq-2025-ck",
     "a": {
      "school": null,
-     "name": "Đại học Huế"
+     "name": "Đại học Huế",
+     "logo": "doi-hue"
     },
     "b": {
      "school": "tdtt-hn",
@@ -204,11 +212,13 @@
     "id": "bdsv-tq-2026-ck",
     "a": {
      "school": null,
-     "name": "Đại học Huế"
+     "name": "Đại học Huế",
+     "logo": "doi-hue"
     },
     "b": {
      "school": null,
-     "name": "Trường Đại học Thể dục Thể thao TP.HCM"
+     "name": "Trường Đại học Thể dục Thể thao TP.HCM",
+     "logo": "doi-ush"
     },
     "round": "Chung kết",
     "date": "2026-10-30",
@@ -342,7 +352,8 @@
     "id": "nucbq-2025-nam",
     "a": {
      "school": null,
-     "name": "Đại học Đà Nẵng"
+     "name": "Đại học Đà Nẵng",
+     "logo": "doi-udn"
     },
     "b": {
      "school": "utc",
@@ -361,7 +372,8 @@
     "id": "nucbq-2025-nu",
     "a": {
      "school": null,
-     "name": "Đại học Đà Nẵng"
+     "name": "Đại học Đà Nẵng",
+     "logo": "doi-udn"
     },
     "b": {
      "school": "tdtu",
@@ -736,7 +748,8 @@
     },
     "b": {
      "school": null,
-     "name": "Trường ĐH Life (Campuchia)"
+     "name": "Trường ĐH Life (Campuchia)",
+     "logo": "doi-life"
     },
     "round": "Bán kết",
     "date": null,
@@ -774,7 +787,8 @@
     },
     "b": {
      "school": null,
-     "name": "Trường ĐH Life (Campuchia)"
+     "name": "Trường ĐH Life (Campuchia)",
+     "logo": "doi-life"
     },
     "round": "Tranh hạng ba",
     "date": null,
@@ -801,7 +815,8 @@
     },
     "b": {
      "school": null,
-     "name": "Trường Đại học Quốc gia Malaysia"
+     "name": "Trường Đại học Quốc gia Malaysia",
+     "logo": "doi-ukm"
     },
     "round": "Chung kết",
     "date": "2026-04-05",
@@ -854,7 +869,7 @@
      "name": "Trường Đại học Lạc Hồng (LH CATUS 2)"
     },
     "b": {
-     "school": null,
+     "school": "dut",
      "name": "ĐH Bách khoa Đà Nẵng (BK-SPIRIT)"
     },
     "round": "Chung kết",
@@ -901,7 +916,8 @@
     },
     "b": {
      "school": null,
-     "name": "Trường Sĩ quan chỉ huy kỹ thuật thông tin (SQ PLV)"
+     "name": "Trường Sĩ quan chỉ huy kỹ thuật thông tin (SQ PLV)",
+     "logo": "doi-tcu"
     },
     "round": "Tứ kết",
     "date": "2011-05-15",
@@ -1026,7 +1042,7 @@
    {
     "id": "robocon-2007-ck",
     "a": {
-     "school": null,
+     "school": "dut",
      "name": "Đại học Bách Khoa Đà Nẵng (BKDN)"
     },
     "b": {

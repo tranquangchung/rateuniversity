@@ -66,7 +66,6 @@
 /* "Bạn đã đoán x/y trận" trên thẻ giải (LEAD điểm 9) */
 .p-giai-mine{margin:0;font-weight:700;color:var(--ink)}
 .p-giai-votes{font-size:.95rem;font-weight:600}
-.p-giai-tran.locked{border-style:dashed}
 .p-giai-cta{display:grid;gap:8px}
 .p-giai-q{font-weight:700;color:var(--ink)}
 .p-giai-guess-btns{display:flex;gap:8px}
@@ -74,6 +73,8 @@
 .p-giai-vote.on{background:var(--ink-soft);border-color:var(--ink);color:var(--ink)}
 .p-giai-hint{margin:0}
 .p-giai-closed{margin:0;font-weight:600}
+.p-giai-kq{margin:0;display:grid;gap:2px;overflow-wrap:anywhere}
+.p-giai-kq b{color:var(--ok)}
 .p-giai-verdict{margin:0;font-weight:700;padding:8px 12px;border-radius:var(--r)}
 .p-giai-verdict.ok{background:#e7f4ee;color:var(--ok)}
 .p-giai-verdict.bad{background:var(--red-soft);color:var(--red)}
@@ -89,7 +90,7 @@
 .p-giai-form .row>.input{flex:1;min-width:120px}
 .p-giai-stats{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .p-giai-stats p{margin:0;font-weight:700;color:var(--ink)}
-.p-giai-foot{display:flex;justify-content:flex-end}
+.p-giai-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 
 /* Trang tạo giải */
 .p-giai-label,.p-giai-field{display:grid;gap:6px;font-weight:600;font-size:.9rem;color:var(--ink)}

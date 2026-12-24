@@ -1,7 +1,6 @@
 // TRANG GIẢI SINH VIÊN (docs/GIAI_DAU.md) — #/giai danh sách, #/giai/<id> xem + đoán,
 // #/giai/tao tạo giải. Nói chuyện thẳng với máy chủ src/giai.js qua api() ở core.js.
-// Trận có kết quả mà mình chưa đoán: máy chủ trả locked:true giấu tỉ số — UI hỏi
-// "Bạn đoán ai thắng?", đoán xong mới lật; nút "Xem luôn kết quả" (?mo=1) là bỏ lượt đoán.
+// Trận có kết quả rồi thì hiện luôn tỉ số; chỉ trận chưa có kết quả mới có nút đoán.
 // Bài học #59/#61: không bao giờ khoá nút mà nhánh async không mở lại được — mọi nút
 // đi qua act(), tiếp tục việc sau await đều kiểm tra alive + root.isConnected.
 import { act, api, crest, fmt, h, loadBase, schoolPicker, state, toast } from '../core.js';
@@ -44,7 +43,11 @@ const crestOf = t => {
   const s = t.school ? state.byId.get(t.school) : null;
   if (s) return crest(s);
   const txt = initialsOf(t.name);
-  return h('span', { class: 'crest p-giai-initials' + (txt.length > 5 ? ' long' : ''), 'aria-hidden': 'true' }, txt);
+  const letters = h('span', { class: 'crest p-giai-initials' + (txt.length > 5 ? ' long' : ''), 'aria-hidden': 'true' }, txt);
+  if (!t.logo) return letters;
+  const box = h('span', { class: 'crest logo', 'aria-hidden': 'true' }); // đội ngoài danh sách trường nhưng có logo riêng
+  box.append(h('img', { src: `/logos/${t.logo}.webp`, alt: '', loading: 'lazy', width: 128, height: 128, onerror: () => box.replaceWith(letters) }));
+  return box;
 };
 // Gộp môn theo slug đã chuẩn hoá (LEAD điểm 5): bỏ dấu, hoa thường, khoảng trắng —
 // "Bóng đá" người dùng tự gõ trùng slug với "bong-da".
@@ -115,7 +118,7 @@ async function listView(el, query) {
       h('div', { class: 'p-giai-head-top' },
         h('h1', {}, 'Giải sinh viên'),
         h('a', { class: 'btn primary', href: '#/giai/tao' }, '+ Tạo giải')),
-      h('p', { class: 'p-giai-intro muted small' }, 'Đoán kết quả các giải đấu sinh viên — bầu chọn hoặc theo báo chí.')),
+      h('p', { class: 'p-giai-intro muted small' }, 'Kết quả các giải sinh viên. Trận nào chưa có kết quả thì bạn đoán được.')),
     h('nav', { class: 'p-giai-chips', 'aria-label': 'Lọc theo môn' }),
     h('div', { class: 'p-giai-list' }, h('div', { class: 'sheet empty' }, h('p', {}, 'Đang tải danh sách giải…'))));
   el.append(root);
@@ -148,9 +151,20 @@ async function listView(el, query) {
     }),
   }, shortOf(side === 'a' ? g.one.a : g.one.b));
 
+  // Kết quả chung kết hiện thẳng trên thẻ: "Chung kết  A 1–2 B (luân lưu 4–5)", đội thắng in đậm.
+  function resultLine(m) {
+    const team = s => h(m.winner === s ? 'b' : 'span', {}, shortOf(s === 'a' ? m.a : m.b));
+    const pk = pkText(m), byPk = /luân lưu/i.test(m.note || '');
+    const row = m.sa != null
+      ? [team('a'), h('span', { class: 'num' }, ` ${m.sa}–${m.sb} `), team('b'), pk ? ` (luân lưu ${pk})` : byPk ? ' (luân lưu)' : '']
+      : m.winner === 'b' ? [team('b'), ' thắng ', team('a')] : [team('a'), ' thắng ', team('b')];
+    return h('p', { class: 'p-giai-kq' }, h('span', { class: 'muted small' }, m.round || 'Kết quả'), h('span', {}, ...row));
+  }
+
   function oneCell(g) {
     const m = g.one;
     if (!m) return null;
+    if (g.mode !== 'vote' && m.winner != null && !m.mine) return null; // dòng kết quả ở trên đã nói đủ
     const closed = m.closeAt != null && Date.now() >= new Date(m.closeAt).getTime();
     const name = side => shortOf(side === 'a' ? m.a : m.b);
     if (m.mine) { // đã đoán: nói RÕ đúng/sai + kết quả, màu như trang chi tiết (LEAD lần 2 điểm 3)
@@ -166,7 +180,7 @@ async function listView(el, query) {
       return h('p', { class: 'p-giai-mine small' },
         m.winner === 'a' ? `Hết giờ — ${name('a')} thắng.`
           : m.winner === 'b' ? `Hết giờ — ${name('b')} thắng.`
-            : m.winner === 'h' ? 'Hết giờ — hoà theo phiếu.' : 'Đã đóng phiếu — chờ kết quả.');
+            : m.winner === 'h' ? (m.va + m.vb ? 'Hết giờ — hoà theo phiếu.' : 'Hết giờ — chưa ai bầu.') : 'Đã đóng phiếu — chờ kết quả.');
     }
     // giải 1 trận đoán ngay được (LEAD lần 1 điểm 9) — bỏ câu dẫn cho thẻ gọn (lần 2 điểm 6)
     return h('div', { class: 'row p-giai-guess-btns' }, voteListBtn(g, 'a'), voteListBtn(g, 'b'));
@@ -177,20 +191,22 @@ async function listView(el, query) {
   function card(g) {
     const slim = !!g.official;
     const guessed = g.guessed || 0;
-    const btnLabel = g.matches > 0 && guessed >= g.matches ? 'Xem lại'
-      : guessed > 0 ? `Đoán tiếp ${guessed}/${g.matches}` : 'Vào đoán';
     const done = g.matches > 0 && g.done >= g.matches;
+    const finals = g.finals || [];
+    const btnLabel = done ? (finals.length ? 'Chi tiết' : 'Xem kết quả')
+      : guessed >= g.matches - g.done ? 'Xem lại' : guessed > 0 ? 'Đoán tiếp' : 'Vào đoán';
     return h('article', { class: 'sheet p-giai-card' + (slim ? ' slim' : '') },
       h('div', { class: 'p-giai-card-top' },
         h('a', { class: 'p-giai-name', href: `#/giai/${g.id}` }, g.name),
         slim ? null : h('span', { class: 'p-giai-state ' + (done ? 'done' : 'open') }, done ? 'Đã xong' : 'Đang mở')),
       h('p', { class: 'muted small p-giai-meta' },
         sportLabel(g.sport), ` · ${g.year}`, slim ? ` · ${fmt(g.matches)} trận` : ` · ${fmt(g.teams)} đội · ${g.done}/${g.matches} trận có kết quả`),
+      ...finals.map(resultLine),
       oneCell(g),
       h('div', { class: 'p-giai-card-bot' },
         slim ? null : h('span', { class: 'p-giai-mode' + (g.mode === 'that' && g.official ? ' real' : '') }, modeLabel(g)),
         slim ? null : h('span', { class: 'muted small p-giai-by' }, `Do ${g.by ? g.by.nick : '?'} tạo, chưa kiểm chứng`),
-        slim && g.matches === 1 && !guessed ? null : h('a', { class: 'btn small', href: `#/giai/${g.id}` }, btnLabel)));
+        slim && g.matches === 1 && !guessed && !done ? null : h('a', { class: 'btn small', href: `#/giai/${g.id}` }, btnLabel)));
   }
 
   // LEAD điểm 6 (lần 1): giải "Theo báo chí" đứng trước (mới nhất trước — máy chủ đã xếp),
@@ -252,7 +268,6 @@ function shareBtn(giai) {
 
 async function detailView(el, id) {
   let alive = true;
-  let mo = false;             // đã bấm "Xem luôn kết quả" (GET ?mo=1) — bỏ lượt đoán
   let data = null;            // {giai, matches, isOwner}
   const busy = new Set();     // id trận đang gửi phiếu — chống bấm nhanh gửi đôi
   const reported = new Set(); // đã báo cáo giải này trong phiên
@@ -264,7 +279,7 @@ async function detailView(el, id) {
   el.append(root);
 
   const giai = () => data.giai;
-  async function load() { data = await api(`/giai/${encodeURIComponent(id)}${mo ? '?mo=1' : ''}`); }
+  async function load() { data = await api(`/giai/${encodeURIComponent(id)}`); }
 
   async function refresh() {
     try { await load(); } catch (err) {
@@ -298,7 +313,7 @@ async function detailView(el, id) {
   // Dưới tỉ số: "Luân lưu 4–5" đúng thứ tự hai đội nếu note có số (note ghi tỉ số theo
   // bên thắng — đội b thắng thì đảo lại); không có số thì "Thắng luân lưu" (LEAD điểm 3).
   function pkLine(m) {
-    if (m.locked || !m.note || (m.sa == null && m.winner == null)) return null;
+    if (!m.note || (m.sa == null && m.winner == null)) return null;
     const pk = pkText(m);
     if (pk) return h('span', { class: 'p-giai-pk' }, `Luân lưu ${pk}`);
     return /luân lưu/i.test(m.note) ? h('span', { class: 'p-giai-pk' }, 'Thắng luân lưu') : null;
@@ -340,8 +355,6 @@ async function detailView(el, id) {
           : m.winner === 'h' ? `Trận này hoà — bạn đoán ${mineName} nên chưa trúng.`
             : `Bạn đoán ${mineName} — sai rồi, ${m.winner === 'a' ? shortOf(m.a) : shortOf(m.b)} ${resultText(m)}.`,
         pct == null ? '' : ` ${pct}% người cũng đoán đúng.`));
-    } else {
-      out.push(h('p', { class: 'p-giai-verdict draw' }, 'Bạn chọn xem trước kết quả — lượt này không tính đoán.'));
     }
     if (m.note) out.push(h('p', { class: 'p-giai-note small muted' }, m.note));
     const src = srcLink(m.src);
@@ -373,7 +386,7 @@ async function detailView(el, id) {
               note: note.value.trim() || undefined, src: src.value.trim() || undefined,
             });
             if (!alive || !root || !root.isConnected) return;
-            toast('Đã lưu kết quả — mọi người đoán được rồi đây.');
+            toast('Đã lưu kết quả.');
             await refresh();
           }) }, 'Lưu kết quả'))));
       btn.textContent = '✕ Đóng';
@@ -385,46 +398,36 @@ async function detailView(el, id) {
     // đã có tỉ số; hoặc đã biết đội thắng mà chưa có tỉ số (báo chí chỉ ghi bên thắng —
     // giải bầu chọn hết giờ cũng vào nhánh đóng phiếu bên dưới, isOpen chặn ở đây).
     const hasResult = m.sa != null || (m.winner != null && isOpen(m));
-    const card = h('article', { class: 'sheet p-giai-tran' + (m.locked ? ' locked' : '') });
+    const card = h('article', { class: 'sheet p-giai-tran' });
     // đã lật mà chưa có tỉ số (báo chí chỉ ghi bên thắng): ô tỉ số để trống,
     // đội thắng được đánh dấu "Thắng" — không hiện "null" hay "? – ?" (LEAD điểm 3).
-    const score = m.locked
-      ? h('span', { class: 'p-giai-score num muted', 'aria-label': 'Đoán xong mới hiện tỉ số' }, '? – ?')
-      : m.sa != null
+    const score = m.sa != null
         ? h('span', { class: 'p-giai-score num', 'aria-label': `Tỉ số ${m.sa} đến ${m.sb}` }, `${m.sa} – ${m.sb}`)
         : hasResult
           ? h('span', { class: 'p-giai-score muted', 'aria-label': 'Chưa có tỉ số — chỉ biết đội thắng' })
           : h('span', { class: 'p-giai-score p-giai-votes num muted', 'aria-label': `${fmt(m.va)} phiếu tới ${fmt(m.vb)} phiếu` }, m.va + m.vb ? `${fmt(m.va)}–${fmt(m.vb)}` : 'vs');
-    const votesOnly = m.sa == null && !m.winner && !m.locked && m.va + m.vb > 0;
+    const votesOnly = m.sa == null && !m.winner && m.va + m.vb > 0;
     const scoreCell = h('span', { class: 'p-giai-scorecell' }, score, votesOnly ? h('span', { class: 'p-giai-pk' }, 'phiếu') : pkLine(m));
     card.append(h('div', { class: 'p-giai-top' }, teamRow(m, 'a'), scoreCell, teamRow(m, 'b')));
     const cta = h('div', { class: 'p-giai-cta' });
-    if (m.locked) {
-      // có kết quả thật mà mình chưa đoán: hỏi đoán, đoán xong mới lật tỉ số.
-      // giải bầu chọn đã hết giờ đóng thì không đoán/bầu được nữa — chỉ được xem kết quả.
-      const closedVote = giai().mode === 'vote' && !isOpen(m);
-      cta.append(
-        h('p', { class: 'p-giai-q' },
-          closedVote ? 'Trận này đã chốt kết quả theo phiếu.' : 'Trận này đã có kết quả. Bạn đoán ai thắng?'),
-        ...(closedVote ? [] : [h('div', { class: 'row p-giai-guess-btns' }, voteBtn(m, 'a'), voteBtn(m, 'b'))]),
-        h('button', { class: 'btn small', type: 'button', onclick: act(async () => { mo = true; await refresh(); }) }, 'Xem luôn kết quả'));
-    } else if (hasResult) {
+    if (hasResult) {
       cta.append(...verdictArea(m));
     } else if (!isOpen(m)) {
       // hết giờ đóng: giải bầu chọn thì bên nhiều phiếu thắng; giải thật thì chờ nhập kết quả
       cta.append(h('p', { class: 'p-giai-closed muted small' },
         m.winner === 'a' ? `Hết giờ — ${shortOf(m.a)} thắng theo phiếu.`
           : m.winner === 'b' ? `Hết giờ — ${shortOf(m.b)} thắng theo phiếu.`
-            : m.winner === 'h' ? 'Hết giờ — hoà theo phiếu.'
-              : 'Đã đóng phiếu — chờ kết quả.'),
-        m.mine ? h('p', { class: 'p-giai-hint muted small' }, `Phiếu của bạn: ${shortOf(m.mine === 'a' ? m.a : m.b)}.`) : null);
+            : m.winner === 'h' ? (m.va + m.vb ? 'Hết giờ — hoà theo phiếu.' : 'Hết giờ — chưa ai bầu.')
+              : 'Đã đóng phiếu — chờ kết quả.'));
+      // append() của trình duyệt in null thành chữ (#67) nên chỉ thêm khi có phiếu
+      if (m.mine) cta.append(h('p', { class: 'p-giai-hint muted small' }, `Phiếu của bạn: ${shortOf(m.mine === 'a' ? m.a : m.b)}.`));
     } else {
       // chưa có kết quả, chưa hết giờ: bấm chọn đội, đổi được tới giờ đóng
       cta.append(
         h('div', { class: 'row p-giai-guess-btns' }, voteBtn(m, 'a'), voteBtn(m, 'b')),
         h('p', { class: 'p-giai-hint muted small' },
-          m.mine ? 'Đổi phiếu được tới giờ đóng.' : 'Bạn đoán ai thắng?',
-          ' · ', fmtClose(m.closeAt), ` · ${fmt(m.va + m.vb)} phiếu`));
+          !m.mine ? 'Bạn đoán ai thắng?' : m.closeAt ? 'Đổi phiếu được tới giờ đóng' : giai().mode === 'vote' ? 'Đổi phiếu lúc nào cũng được' : 'Đổi phiếu được tới khi có kết quả',
+          m.closeAt ? ` · ${fmtClose(m.closeAt)}` : '', ` · ${fmt(m.va + m.vb)} phiếu`)); // không đặt giờ đóng thì không ghi giờ (#66)
     }
     card.append(cta);
     if (data.isOwner && !hasResult) card.append(ownerResultForm(m));
@@ -505,19 +508,16 @@ async function detailView(el, id) {
     if (guessed.length) {
       const right = guessed.filter(m => m.winner === m.mine).length;
       body.append(h('section', { class: 'sheet p-giai-stats' },
-        h('p', {}, `Bạn đoán đúng ${right}/${guessed.length} trận.`),
-        shareBtn(gd)));
+        h('p', {}, `Bạn đoán đúng ${right}/${guessed.length} trận.`)));
     }
-    if (!data.isOwner) {
-      // báo cáo như bài tranh luận: 3 lượt là ẩn đi (máy chủ lo)
-      body.append(h('div', { class: 'p-giai-foot' },
-        h('button', { class: 'btn small', type: 'button', disabled: reported.has(id) || null, onclick: act(async () => {
+    // báo cáo như bài tranh luận: 3 lượt là ẩn đi (máy chủ lo)
+    body.append(h('div', { class: 'p-giai-foot' }, shareBtn(gd),
+      data.isOwner ? null : h('button', { class: 'btn small', type: 'button', disabled: reported.has(id) || null, onclick: act(async () => {
           await api(`/giai/${encodeURIComponent(id)}/baocao`, {});
           reported.add(id);
           if (alive && root && root.isConnected) render();
           toast('Đã ghi nhận báo cáo của bạn. Cảm ơn!');
         }) }, reported.has(id) ? 'Đã báo cáo' : 'Báo cáo giải')));
-    }
     if (old) old.replaceWith(root); else el.append(root);
   }
 

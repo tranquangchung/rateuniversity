@@ -143,7 +143,7 @@ async function get(path, q, me, env, url) {
   if (path === '/cupc') return cupcState(db, me, env); // Cúp cộng đồng (docs/CUP.md)
   if (path === '/giai') return giaiList(db, me, env, q); // Giải sinh viên (docs/GIAI_DAU.md)
   const gd = path.match(/^\/giai\/([A-Za-z0-9-]{1,80})$/);
-  if (gd) return giaiDetail(db, me, env, gd[1], q.get('mo'));
+  if (gd) return giaiDetail(db, me, env, gd[1]);
   if (path === '/posts') return listPosts(db, me, q);
   if (path === '/compare') {
     const a = need(q.get('a')), b = need(q.get('b')), m = await agg(db);

@@ -47,7 +47,7 @@ test('tạo giải: trả đúng hợp đồng (Giải + trận) cho cả hai ch
   assert.equal(d.giai.mode, 'that');
   assert.deepEqual(d.giai.by, { nick: 'Sinh viên giấu tên' }, 'chưa đặt biệt danh thì hiện giấu tên');
   assert.equal(d.giai.teams, 2); assert.equal(d.giai.matches, 1); assert.equal(d.giai.done, 0);
-  assert.deepEqual(Object.keys(d.matches[0]).sort(), ['a', 'b', 'closeAt', 'id', 'locked', 'mine', 'note', 'round', 'sa', 'sb', 'src', 'va', 'vb', 'winner']);
+  assert.deepEqual(Object.keys(d.matches[0]).sort(), ['a', 'b', 'closeAt', 'id', 'mine', 'note', 'round', 'sa', 'sb', 'src', 'va', 'vb', 'winner']);
   const v = await create(u, { name: 'Giải bầu chọn đồng đội', mode: 'vote' });
   assert.equal(v.giai.mode, 'vote');
 });
@@ -124,50 +124,39 @@ test('chi tiết giải: isOwner đúng người tạo, giải lạ 404', async 
   const other = await devLogin(url, 'nguoixem');
   assert.equal((await det(u, g.giai.id)).json.isOwner, true);
   assert.equal((await det(other, g.giai.id)).json.isOwner, false);
-  assert.equal((await det(other, g.giai.id, '?mo=1')).status, 200);
+  assert.equal((await det(other, g.giai.id)).status, 200);
   for (const id of ['999999', 'khongcohaidau', '1abc']) assert.equal((await det(other, id)).status, 404, id + ' phải 404');
 });
 
-test('giấu kết quả: người chưa đoán thấy locked, không lộ sa/sb/winner/note/src/va/vb; mo=1 và chủ giải thấy hết', async () => {
+test('có kết quả thì ai cũng thấy ngay (chi tiết + danh sách); trận chưa có thì không', async () => {
   const u = await devLogin(url, 'taoketqua');
-  const g = await create(u, { name: 'Giải có kết quả', matches: [mkTran(0, 1), mkTran(2, 3)] });
+  const g = await create(u, { name: 'Giải có kết quả', matches: [mkTran(0, 1, { round: 'Chung kết' }), mkTran(2, 3)] });
+  const guest = newClient(url);
+  const item = async () => (await guest.get('/api/giai')).json.list.find(x => x.id === g.giai.id);
+  assert.deepEqual((await item()).finals, [], 'chưa có kết quả thì danh sách chưa hiện gì');
   const k = await u.post(`/api/giai/${g.giai.id}/ketqua`, { tran: g.matches[0].id, sa: 3, sb: 1, note: 'Diễn biến hay', src: 'https://vnexpress.net/chung-ket' });
   assert.equal(k.status, 200, 'nhập kết quả: ' + JSON.stringify(k.json));
-  const guest = newClient(url);
-  const d = (await det(guest, g.giai.id)).json;
-  const m1 = d.matches[0], m2 = d.matches[1];
-  assert.equal(m1.locked, true, 'trận có kết quả phải locked với người chưa đoán');
-  for (const key of ['sa', 'sb', 'winner', 'note', 'src', 'va', 'vb']) assert.equal(m1[key], null, key + ' phải bị giấu');
-  assert.equal(m2.locked, false); assert.equal(m2.winner, null);
-  const dm = (await det(guest, g.giai.id, '?mo=1')).json.matches[0];
-  assert.equal(dm.locked, false);
-  assert.deepEqual([dm.sa, dm.sb, dm.winner], [3, 1, 'a']);
-  assert.equal(dm.src, 'https://vnexpress.net/chung-ket'); assert.equal(dm.note, 'Diễn biến hay');
-  const du = (await det(u, g.giai.id)).json;
-  assert.equal(du.isOwner, true);
-  assert.equal(du.matches[0].locked, false, 'chủ giải luôn thấy kết quả');
+  const [m1, m2] = (await det(guest, g.giai.id)).json.matches;
+  assert.deepEqual([m1.sa, m1.sb, m1.winner, m1.note, m1.src], [3, 1, 'a', 'Diễn biến hay', 'https://vnexpress.net/chung-ket']);
+  assert.deepEqual([m2.sa, m2.sb, m2.winner], [null, null, null]);
+  assert.deepEqual((await item()).finals.map(m => [m.round, m.sa, m.sb, m.winner]), [['Chung kết', 3, 1, 'a']]);
 });
 
-test('đoán trận có kết quả: đoán mở kết quả, đoán lại bị chặn; phiếu đếm cho % đoán đúng', async () => {
+test('trận đã có kết quả không nhận đoán (kể cả 20 người cùng lúc); phiếu đoán trước đó vẫn giữ', async () => {
   const u = await devLogin(url, 'doanchung');
   const g = await create(u, { name: 'Giải đoán kết quả' });
-  const t1 = g.matches[0].id;
+  const t1 = g.matches[0].id, som = newClient(url);
+  assert.equal((await som.post('/api/giai/doan', { tran: t1, side: 'a' })).status, 200, 'chưa có kết quả thì đoán được');
+  assert.equal((await som.post('/api/giai/doan', { tran: t1, side: 'b' })).status, 200, 'và đổi ý được');
   await u.post(`/api/giai/${g.giai.id}/ketqua`, { tran: t1, sa: 2, sb: 0, src: 'https://plo.vn/a' });
-  const g1 = newClient(url), g2 = newClient(url);
-  const r1 = await g1.post('/api/giai/doan', { tran: t1, side: 'a' });
-  assert.equal(r1.status, 200, 'đoán trận có kết quả phải mở được: ' + JSON.stringify(r1.json));
-  assert.equal(r1.json.locked, false);
-  assert.deepEqual([r1.json.sa, r1.json.sb, r1.json.winner, r1.json.mine], [2, 0, 'a', 'a']);
-  assert.equal((await g1.post('/api/giai/doan', { tran: t1, side: 'b' })).status, 400, 'không cho đổi đoán sau khi có kết quả');
-  assert.equal((await g2.post('/api/giai/doan', { tran: t1, side: 'b' })).status, 200);
-  const d1 = (await det(g1, g.giai.id)).json.matches[0];
-  assert.equal(d1.locked, false);
-  assert.deepEqual([d1.va, d1.vb, d1.mine], [1, 1, 'a'], 'phiếu hai chiều để tính % đoán đúng');
-  const d2 = (await det(g2, g.giai.id)).json.matches[0];
-  assert.deepEqual([d2.va, d2.vb, d2.mine], [1, 1, 'b']);
-  assert.equal((await g1.post('/api/giai/doan', { tran: t1, side: 'c' })).status, 400, 'side lạ phải chặn');
-  assert.equal((await g1.post('/api/giai/doan', { tran: 'khongcotran', side: 'a' })).status, 404);
-  assert.equal((await g1.post('/api/giai/doan', { tran: null, side: 'a' })).status, 400);
+  assert.equal((await som.post('/api/giai/doan', { tran: t1, side: 'a' })).status, 400, 'có kết quả rồi không đổi được');
+  const rs = await Promise.all(Array.from({ length: 20 }, (_, i) => newClient(url).post('/api/giai/doan', { tran: t1, side: i % 2 ? 'a' : 'b' })));
+  for (const r of rs) assert.equal(r.status, 400, JSON.stringify(r.json));
+  const d = (await det(som, g.giai.id)).json.matches[0];
+  assert.deepEqual([d.va, d.vb, d.mine, d.winner], [0, 1, 'b', 'a']);
+  assert.equal((await som.post('/api/giai/doan', { tran: t1, side: 'c' })).status, 400, 'side lạ phải chặn');
+  assert.equal((await som.post('/api/giai/doan', { tran: 'khongcotran', side: 'a' })).status, 404);
+  assert.equal((await som.post('/api/giai/doan', { tran: null, side: 'a' })).status, 400);
 });
 
 let voteG = null;
@@ -197,16 +186,15 @@ test('hết giờ đóng (đồng hồ nhảy +2h): hết phiếu; nhiều phi�
   const g3 = newClient(url);
   assert.equal((await g3.post('/api/giai/doan', { tran: m1.id, side: 'a' })).status, 400, 'hết giờ không bầu được');
   const d = (await det(g3, voteG.giai.id)).json;
-  assert.equal(d.matches[0].locked, true, 'trận đã đóng phải khoá với người chưa bầu');
-  assert.equal(d.matches[1].locked, false, 'trận closeAt null không khoá');
-  const dm = (await det(g3, voteG.giai.id, '?mo=1')).json.matches;
+  const dm = d.matches;
+  assert.equal(dm[1].winner, null, 'trận closeAt null chưa có kết quả');
   assert.equal(dm[0].winner, 'b', '0-1 sau đóng: bên nhiều phiếu thắng');
   assert.deepEqual([dm[0].va, dm[0].vb], [0, 1]);
   assert.equal(dm[2].winner, 'h', '1-1 sau đóng: bằng phiếu là hoà');
   const ch = await g3.post('/api/giai/doan', { tran: m2.id, side: 'a' });
   assert.equal(ch.status, 200, 'closeAt null vẫn bầu đổi được sau 2 giờ');
   assert.equal(ch.json.mine, 'a');
-  const d2 = (await det(g3, voteG.giai.id, '?mo=1')).json.matches[1];
+  const d2 = (await det(g3, voteG.giai.id)).json.matches[1];
   assert.deepEqual([d2.va, d2.vb], [1, 1]);
 });
 
@@ -287,11 +275,11 @@ test('gộp tài khoản: phiếu đoán của khách đi theo tài khoản, kh�
   assert.equal((await khach.post('/api/giai/doan', { tran: m2.id, side: 'b' })).status, 200);
   const r = await khach.get('/auth/dev?name=goptest');
   assert.equal(r.status, 302, 'khách đăng nhập vào tài khoản cùng tên phải gộp');
-  const d = (await det(khach, g.giai.id, '?mo=1')).json;
+  const d = (await det(khach, g.giai.id)).json;
   assert.deepEqual([d.matches[0].va, d.matches[0].vb], [1, 0], 'trận tài khoản đã bầu thì bỏ phiếu trùng của khách');
   assert.deepEqual([d.matches[1].va, d.matches[1].vb, d.matches[1].mine], [0, 1, 'b'], 'phiếu khách chuyển về tài khoản');
   await khach.post('/api/giai/doan', { tran: m2.id, side: 'a' });
-  const d2 = (await det(khach, g.giai.id, '?mo=1')).json.matches[1];
+  const d2 = (await det(khach, g.giai.id)).json.matches[1];
   assert.deepEqual([d2.va, d2.vb, d2.mine], [1, 0, 'a'], 'đổi phiếu sau gộp không nhân đôi');
 });
 
@@ -308,29 +296,22 @@ test('xoá giải: chủ xoá được — giải, trận, phiếu biến mất;
   if (OFFICIAL.length) assert.equal((await u.post(`/api/giai/${OFFICIAL[0].id}/xoa`, {})).status, 403, 'giải có sẵn không xoá được');
 });
 
-test('giải có sẵn (nếu data/giai.json có): official, by=null, id chuỗi, đoán mở khoá', async () => {
-  if (!OFFICIAL.length) return; // %208 chưa nạp dữ liệu
-  const guest = newClient(url);
-  const d = (await det(guest, OFFICIAL[0].id)).json;
-  assert.equal(d.giai.official, true);
-  assert.equal(d.giai.by, null);
-  assert.equal(typeof d.giai.id, 'string');
-  assert.equal(d.isOwner, false);
-  for (const m of d.matches) assert.equal(typeof m.id, 'string', 'id trận có sẵn phải là chuỗi');
-  const m0 = d.matches.find(m => m.locked) || d.matches[0];
-  const r1 = await guest.post('/api/giai/doan', { tran: m0.id, side: 'a' });
-  assert.equal(r1.status, 200, 'đoán giải có sẵn: ' + JSON.stringify(r1.json));
-  const r2 = await guest.post('/api/giai/doan', { tran: m0.id, side: 'b' });
-  if (m0.locked) {
-    assert.equal(r1.json.locked, false, 'đoán trận đã có kết quả phải mở khoá');
-    assert.equal(r2.status, 400, 'trận đã có kết quả: đoán xong không đổi được');
-    assert.ok(['a', 'b', 'h'].includes(r1.json.winner), 'kết quả mở ra phải có người thắng');
-  } else {
-    assert.equal(r2.status, 200, 'trận chưa có kết quả: đổi phiếu tự do');
+test('giải có sẵn: official, by=null, id chuỗi; hiện luôn kết quả + nguồn, không nhận đoán', async () => {
+  if (!OFFICIAL.length) return;
+  const guest = newClient(url), list = (await guest.get('/api/giai')).json.list;
+  for (const o of OFFICIAL) {
+    const d = (await det(guest, o.id)).json;
+    assert.deepEqual([d.giai.official, d.giai.by, typeof d.giai.id, d.isOwner], [true, null, 'string', false]);
+    for (const m of d.matches) {
+      const goc = o.matches.find(x => x.id === m.id);
+      assert.deepEqual([m.winner, m.sa, m.sb], [goc.winner, goc.sa ?? null, goc.sb ?? null], m.id);
+      assert.match(m.src, /^https:/, m.id);
+    }
+    for (const m of list.find(x => x.id === o.id).finals) assert.ok(m.winner, 'danh sách phải có đội thắng: ' + m.id);
   }
+  assert.equal((await guest.post('/api/giai/doan', { tran: OFFICIAL[0].matches[0].id, side: 'a' })).status, 400);
 });
 
-// ---- soát an toàn/độ bền 24/12 (%209): dữ liệu hỏng, trùng id, đoán đồng loạt ----
 test('chuẩn hoá data/giai.json hỏng (unit): bỏ mục hỏng, không sập, id không bao giờ là chuỗi số thuần', () => {
   const schools = new Map([['tlu', { id: 'tlu' }], ['vanlang', { id: 'vanlang' }]]);
   const out = normalizeOfficial([
@@ -372,49 +353,18 @@ test('chuẩn hoá data/giai.json hỏng (unit): bỏ mục hỏng, không sập
   assert.deepEqual(normalizeOfficial(undefined, schools), []);
 });
 
-test('20 người đoán đồng loạt trận đã có kết quả: tất cả mở khoá, phiếu đếm đủ, không lỗi máy chủ', async () => {
-  const u = await devLogin(url, 'dongthoi20');
-  const g = await create(u, { name: 'Giải đoán đồng loạt' });
-  const t = g.matches[0].id;
-  await u.post(`/api/giai/${g.giai.id}/ketqua`, { tran: t, sa: 2, sb: 1, src: 'https://plo.vn/dong-thoi' });
-  const people = Array.from({ length: 20 }, () => newClient(url));
-  const rs = await Promise.all(people.map((c, i) => c.post('/api/giai/doan', { tran: t, side: i % 2 ? 'a' : 'b' })));
-  for (const [i, r] of rs.entries()) assert.ok(r.status === 200, `người ${i}: phải 200, nhận ${r.status} ${JSON.stringify(r.json)}`);
-  const va = rs.filter(r => r.json.mine === 'a').length, vb = rs.filter(r => r.json.mine === 'b').length;
-  assert.deepEqual([va, vb], [10, 10], 'mỗi chiều 10 phiếu');
-  const d = (await det(people[0], g.giai.id, '?mo=1')).json.matches[0];
-  assert.deepEqual([d.va, d.vb, d.winner], [10, 10, 'a'], 'đếm phiếu sau 20 request song song');
-});
-
-test('cùng một người đoán 5 lần song song trận đã có kết quả: đúng một lần mở, còn lại 400, không 500', async () => {
-  const u = await devLogin(url, 'motnguoirace');
-  const g = await create(u, { name: 'Giải race đoán', matches: [mkTran(0, 1), mkTran(2, 3)] });
-  const [t1, t2] = g.matches;
-  await u.post(`/api/giai/${g.giai.id}/ketqua`, { tran: t1.id, sa: 1, sb: 2, src: 'https://plo.vn/race' });
-  const race = newClient(url);
-  await race.post('/api/giai/doan', { tran: t2.id, side: 'a' }); // làm quen cookie để 5 request sau cùng một người
-  const rs = await Promise.all(Array.from({ length: 5 }, () => race.post('/api/giai/doan', { tran: t1.id, side: 'a' })));
-  for (const r of rs) assert.ok(r.status < 500, 'không được 5xx: ' + r.status + ' ' + JSON.stringify(r.json));
-  assert.equal(rs.filter(r => r.status === 200).length, 1, 'đúng một request mở khoá');
-  assert.equal(rs.filter(r => r.status === 400).length, 4, 'bốn request còn lại phải 400');
-  const d = (await det(race, g.giai.id)).json.matches[0];
-  assert.equal(d.locked, false); assert.deepEqual([d.va, d.vb], [1, 0]);
-});
-
-test('trận giải có sẵn đoán sau khi đã lật kết quả (mo=1 trước đó) vẫn không đoán lại được', async () => {
-  if (!OFFICIAL.length) return;
-  const guest = newClient(url);
-  const d = (await det(guest, OFFICIAL[0].id)).json;
-  const m0 = d.matches.find(m => m.locked);
-  if (!m0) return; // giải có sẵn chưa có trận nào khoá — bỏ qua
-  const r1 = await guest.post('/api/giai/doan', { tran: m0.id, side: 'a' });
-  assert.equal(r1.status, 200, 'đoán mở khoá: ' + JSON.stringify(r1.json));
-  assert.equal((await guest.post('/api/giai/doan', { tran: m0.id, side: 'b' })).status, 400, 'đoán lại sau khi lật bị chặn');
-  assert.equal((await guest.post('/api/giai/doan', { tran: m0.id, side: 'a' })).status, 400, 'chọn lại cùng đội cũng bị chặn');
-});
 test('giải có sẵn: đội thắng không dồn về một bên, tỉ số khớp người thắng', async () => {
   const ms = GIAI_JSON.flatMap(g => g.matches);
   const left = ms.filter(m => m.winner === 'a').length / ms.length;
   assert.ok(left > 0.35 && left < 0.65, `đội thắng nằm bên trái ${Math.round(left * 100)}% số trận`);
   for (const m of ms) if (m.sa != null && m.sa !== m.sb) assert.equal(m.winner, m.sa > m.sb ? 'a' : 'b', m.id);
+});
+
+test('giải có sẵn: đội ngoài danh sách trường có logo thì file phải có thật', async () => {
+  const { access } = await import('node:fs/promises');
+  const teams = OFFICIAL.flatMap(g => g.matches.flatMap(m => [m.a, m.b])).filter(t => t.logo);
+  assert.ok(teams.length > 0);
+  for (const t of teams) await access(new URL(`../public/logos/${t.logo}.webp`, import.meta.url));
+  const d = (await det(newClient(url), 'bdsv-tq-2026')).json.matches[0];
+  assert.deepEqual([d.a.logo, d.b.logo], ['doi-hue', 'doi-ush']);
 });

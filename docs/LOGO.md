@@ -22,3 +22,8 @@ Không lấy từ trang tổng hợp logo, không tự vẽ, không dùng AI t�
 3. Ghi nguồn vào `logos` trong `data/logos.json` (hoặc bỏ id khỏi `thieu`).
 
 Hàm `crest()` trong core.js vẽ logo: nền trắng, viền mảnh; không có logo hoặc tải lỗi thì quay về vòng tròn chữ cái đầu. Ảnh luôn có `loading=lazy` kèm width/height để không nhảy bố cục; `alt` rỗng vì tên trường nằm ngay cạnh.
+## Đội trong Giải sinh viên không thuộc 214 trường
+File `public/logos/doi-<tên>.webp`, gắn bằng trường `logo` của đội trong `data/giai.json`. Đều lấy từ trang chủ chính thức ngày 2026-12-24:
+- `doi-hue` hueuni.edu.vn · `doi-udn` udn.vn · `doi-ush` ush.edu.vn (ĐH TDTT TP.HCM) · `doi-upes` upes.edu.vn (ĐH Sư phạm TDTT TP.HCM)
+- `doi-tcu` tcu.edu.vn (Trường Sĩ quan Thông tin cũ) · `doi-ukm` ukm.my · `doi-life` lifeun.edu.kh
+- Chưa có: FPT Polytechnic (trang chủ chặn máy đọc tự động); "ĐH Lào" và "ĐH Malaysia" 2025 (bài báo không ghi rõ trường nào).

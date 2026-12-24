@@ -79,3 +79,33 @@ CREATE TABLE IF NOT EXISTS cc_result(week TEXT NOT NULL, day TEXT NOT NULL, idx 
   winner TEXT NOT NULL CHECK(winner IN('a','b','d')), reason TEXT NOT NULL CHECK(reason IN('pts','comments','seed','draw')),
   PRIMARY KEY(week,day,idx)) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS cc_champion(week TEXT PRIMARY KEY, school TEXT NOT NULL, runner_up TEXT NOT NULL, at INTEGER NOT NULL) WITHOUT ROWID;
+-- ---- Giải sinh viên (docs/GIAI_DAU.md) — bảng mới gd_*, không đụng bảng cũ; chi tiết ở migrations/giai_dau.sql ----
+CREATE TABLE IF NOT EXISTS gd_giai(
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  person INTEGER NOT NULL,
+  name TEXT NOT NULL,
+  sport TEXT NOT NULL,
+  year INTEGER NOT NULL,
+  mode TEXT NOT NULL CHECK(mode IN('that','vote')),
+  created INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS gd_giai_person ON gd_giai(person,created);
+CREATE TABLE IF NOT EXISTS gd_tran(
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  giai INTEGER NOT NULL,
+  a_school TEXT, a_name TEXT NOT NULL,
+  b_school TEXT, b_name TEXT NOT NULL,
+  round TEXT NOT NULL,
+  close_at INTEGER,
+  sa INTEGER, sb INTEGER,
+  note TEXT, src TEXT,
+  winner TEXT CHECK(winner IN('a','b','h')),
+  created INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS gd_tran_giai ON gd_tran(giai,id);
+CREATE TABLE IF NOT EXISTS gd_vote(
+  tran TEXT NOT NULL, person INTEGER NOT NULL,
+  side TEXT NOT NULL CHECK(side IN('a','b')), at INTEGER NOT NULL,
+  PRIMARY KEY(tran,person)) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS gd_vote_person ON gd_vote(person);
+CREATE TABLE IF NOT EXISTS gd_report(
+  giai INTEGER NOT NULL, person INTEGER NOT NULL, at INTEGER NOT NULL,
+  PRIMARY KEY(giai,person)) WITHOUT ROWID;

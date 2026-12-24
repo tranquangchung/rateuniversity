@@ -1,0 +1,134 @@
+/* TRANG GIẢI SINH VIÊN (docs/GIAI_DAU.md) — công tắc Cúp|Giải, danh sách giải,
+   thẻ trận (đoán/khoá/lật tỉ số), form chủ giải, form tạo giải. Theo hệ thiết kế
+   base.css: giấy ô ly, mực tím, bút đỏ. Màn 360px là chân Ái-dần — mọi hàng
+   flex đều cho xuống dòng, ô nhập min-width:0. */
+
+/* Công tắc "Cúp tuần này | Giải sinh viên" — dùng ở cả trang Cúp lẫn trang Giải */
+.p-giai-switch{display:flex;gap:4px;background:var(--ink-soft);border:1px solid var(--line);border-radius:var(--r);padding:4px;width:max-content;max-width:100%}
+.p-giai-switch a{padding:8px 14px;border-radius:calc(var(--r) - 4px);font-weight:600;font-size:.9rem;text-decoration:none;color:var(--muted);white-space:nowrap}
+.p-giai-switch a.on{background:var(--sheet);color:var(--ink);box-shadow:0 1px 3px rgba(42,31,107,.15)}
+@media (hover:hover){.p-giai-switch a:hover{color:var(--ink)}}
+
+.p-giai-head{display:grid;gap:6px} /* nút "+ Tạo giải" không dính sát dòng mô tả (LEAD điểm 7) */
+.p-giai-head-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.p-giai-head-top h1{flex:1;min-width:0}
+.p-giai-head-top .btn{flex:none}
+.p-giai-head h1{font-size:1.6rem;margin:0}
+.p-giai-back{font-size:.9rem;font-weight:600;text-decoration:none;color:var(--muted);width:max-content}
+@media (hover:hover){.p-giai-back:hover{color:var(--ink)}}
+
+/* Danh sách giải */
+.p-giai-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.p-giai-chip{flex:none;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);font-size:.9rem;font-weight:600;color:var(--muted);text-decoration:none}
+.p-giai-chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+@media (hover:hover){.p-giai-chip:hover{border-color:var(--ink);color:var(--ink)}}
+.p-giai-chip.on:hover{color:#fff}
+.p-giai-list{display:grid;gap:12px}
+.p-giai-card{display:grid;gap:8px}
+/* Thẻ gọn khu "Theo báo chí" (LEAD lần 2 điểm 6): bỏ nhãn phụ, mục tiêu 360px thấy
+   ít nhất 3 giải nhiều trận mỗi màn hình — chỉ tên + 1 dòng meta + nút. */
+.p-giai-card.slim{gap:6px;padding:12px 14px}
+.p-giai-card.slim .p-giai-name{font-size:1rem}
+/* Nút "Xem thêm" cuối mỗi khu danh sách (LEAD lần 2 điểm 7) */
+.p-giai-more{width:100%;justify-content:center}
+.p-giai-card-top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.p-giai-name{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;min-width:0;overflow-wrap:anywhere}
+@media (hover:hover){.p-giai-name:hover{text-decoration:underline}}
+.p-giai-state{flex:none;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.p-giai-state.open{background:var(--ink-soft);color:var(--ink)}
+.p-giai-state.done{background:#e7f4ee;color:var(--ok)}
+.p-giai-meta{margin:0}
+.p-giai-card-bot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.p-giai-card-bot .btn.small{margin-left:auto}
+.p-giai-mode{flex:none;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--sea);color:var(--ink)}
+.p-giai-mode.real{background:var(--red-soft);color:var(--red)}
+.p-giai-by{min-width:0;overflow-wrap:anywhere}
+.btn.small{min-height:36px;padding:5px 12px;font-size:.875rem}
+
+/* Trang chi tiết: nhóm theo vòng + thẻ trận */
+.p-giai-body{display:grid;gap:20px}
+.p-giai-round{display:grid;gap:10px}
+.p-giai-round h2{font-size:1.05rem}
+.p-giai-tran{display:grid;gap:10px}
+.p-giai-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.p-giai-team{display:flex;gap:8px;align-items:center;min-width:0}
+.p-giai-team:last-child{flex-direction:row-reverse;text-align:right}
+/* Tên đội: ngắn tối đa 2 dòng (LEAD điểm 1), tên đầy đủ trong title/aria-label */
+.p-giai-teamname{font-weight:600;min-width:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.p-giai-team.win .p-giai-teamname{font-weight:800}
+.p-giai-winmark{flex:none;font-size:.7rem;font-weight:800;color:var(--ok);border:1px solid currentColor;border-radius:999px;padding:1px 7px;white-space:nowrap}
+/* Đội không logo: vòng tròn chữ viết tắt thay dấu "?" (LEAD điểm 2) */
+.p-giai-initials{background:var(--ink-soft);color:var(--ink);border:1px solid var(--line)}
+.p-giai-scorecell{display:grid;gap:2px;justify-items:center;min-width:0}
+.p-giai-score{font-weight:800;font-size:1.3rem;color:var(--ink);text-align:center;white-space:nowrap;padding:0 4px}
+/* "Luân lưu 4–5" / "Thắng luân lưu" dưới tỉ số (LEAD điểm 3) */
+.p-giai-pk{font-size:.72rem;font-weight:700;color:var(--muted);text-align:center;white-space:nowrap}
+/* "Bạn đã đoán x/y trận" trên thẻ giải (LEAD điểm 9) */
+.p-giai-mine{margin:0;font-weight:700;color:var(--ink)}
+.p-giai-votes{font-size:.95rem;font-weight:600}
+.p-giai-tran.locked{border-style:dashed}
+.p-giai-cta{display:grid;gap:8px}
+.p-giai-q{font-weight:700;color:var(--ink)}
+.p-giai-guess-btns{display:flex;gap:8px}
+.p-giai-vote{flex:1;min-width:0;overflow-wrap:anywhere}
+.p-giai-vote.on{background:var(--ink-soft);border-color:var(--ink);color:var(--ink)}
+.p-giai-hint{margin:0}
+.p-giai-closed{margin:0;font-weight:600}
+.p-giai-verdict{margin:0;font-weight:700;padding:8px 12px;border-radius:var(--r)}
+.p-giai-verdict.ok{background:#e7f4ee;color:var(--ok)}
+.p-giai-verdict.bad{background:var(--red-soft);color:var(--red)}
+.p-giai-verdict.draw{background:var(--ink-soft);color:var(--ink)}
+.p-giai-note{margin:0}
+.p-giai-src{font-size:.9rem;font-weight:600;width:max-content;max-width:100%;overflow-wrap:anywhere}
+
+/* Khu chủ giải + form */
+.p-giai-owner{display:grid;gap:10px}
+.p-giai-owner p{margin:0}
+.p-giai-owner-form{display:grid;gap:8px}
+.p-giai-form{display:grid;gap:8px;padding:12px;border:1px dashed var(--line);border-radius:var(--r);background:var(--paper)}
+.p-giai-form .row>.input{flex:1;min-width:120px}
+.p-giai-stats{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.p-giai-stats p{margin:0;font-weight:700;color:var(--ink)}
+.p-giai-foot{display:flex;justify-content:flex-end}
+
+/* Trang tạo giải */
+.p-giai-label,.p-giai-field{display:grid;gap:6px;font-weight:600;font-size:.9rem;color:var(--ink)}
+.p-giai-fieldset{border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;display:grid;gap:8px;margin:0}
+.p-giai-fieldset legend{font-weight:700;font-size:.9rem;color:var(--ink);padding:0 6px}
+.p-giai-fieldset label{display:flex;gap:8px;align-items:baseline;font-size:.92rem}
+.p-giai-fieldset input{margin-top:5px;accent-color:var(--ink)}
+.p-giai-section{display:grid;gap:10px}
+.p-giai-section h2{font-size:1rem}
+.p-giai-teams{display:flex;gap:8px;flex-wrap:wrap}
+.p-giai-teamchip{display:inline-flex;gap:6px;align-items:center;background:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 10px;font-size:.88rem;font-weight:600;max-width:100%}
+.p-giai-teamchip>span{min-width:0;overflow-wrap:anywhere}
+.p-giai-x{flex:none;border:none;background:none;color:var(--muted);cursor:pointer;font-size:1rem;line-height:1;padding:4px 6px;border-radius:50%}
+@media (hover:hover){.p-giai-x:hover{color:var(--red);background:var(--red-soft)}}
+.p-giai-matches{display:grid;gap:10px}
+.p-giai-matchrow{display:grid;gap:8px;padding:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.p-giai-matchrow .row{gap:8px}
+.p-giai-matchrow select{flex:1;min-width:110px}
+.p-giai-matchrow .p-giai-x{align-self:center}
+
+@media (max-width:480px){
+  .p-giai-head h1{font-size:1.3rem}
+  .p-giai-switch{width:100%}
+  .p-giai-switch a{flex:1;text-align:center;padding:6px 6px}
+  /* LEAD lần 2 điểm 6: ép cả trang gọn lại — 360px phải thấy >=3 giải mỗi màn hình.
+    dòng intro hai dòng ăn 45px: màn nhỏ ẩn đi (nội dung vẫn còn ở màn to), chip ép hẹp lại. */
+  .p-giai-head-top .btn.primary{padding:8px 12px;font-size:.875rem}
+  .p-giai-intro{display:none}
+  .p-giai-chips{gap:6px;padding-bottom:2px}
+  .p-giai-chip{padding:4px 12px;font-size:.85rem}
+  .p-giai-list{gap:8px}
+  .p-giai-section{gap:8px}
+  .p-giai-card.slim{gap:4px;padding:10px 12px}
+  .p-giai-card.slim .btn.small{min-height:30px;padding:4px 10px;font-size:.82rem}
+  .p-giai-top{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px}
+  /* điện thoại: logo trên, tên dưới, tỉ số ở giữa — như thẻ Cúp tuần (LEAD điểm 1) */
+  .p-giai-team,.p-giai-team:last-child{flex-direction:column;gap:4px;text-align:center;align-items:center}
+  .p-giai-teamname{font-size:.9rem}
+  .p-giai-score{font-size:1.1rem}
+  .p-giai-guess-btns .btn{padding:6px 10px;font-size:.85rem}
+  .p-giai-stats{justify-content:center;text-align:center}
+}

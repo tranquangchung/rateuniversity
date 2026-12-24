@@ -11,7 +11,9 @@ const schoolOf = x => (typeof x === 'string' ? state.byId.get(x) : x) || null;
 // emoji 👍👎💬 hiện thành ô vuông trên hệ thống không có font emoji.
 const svgNS = 'http://www.w3.org/2000/svg';
 const svgPath = d => { const p = document.createElementNS(svgNS, 'path'); p.setAttribute('d', d); return p; };
-const svgEl = (...kids) => { const s = document.createElementNS(svgNS, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.append(...kids); return s; };
+// Cỡ và nét vẽ đặt ngay trên icon: thẻ bài viết dùng ở nhiều trang, không trông vào CSS từng trang (#63).
+const ICON = { width: 17, height: 17, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+const svgEl = (...kids) => { const s = document.createElementNS(svgNS, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); for (const [k, v] of Object.entries(ICON)) s.setAttribute(k, v); s.append(...kids); return s; };
 const THUMB_UP = ['M7 10.5l3.6-6.4a1.7 1.7 0 0 1 3.2 1.1L13 9.5h4.7a2 2 0 0 1 2 2.3l-1 6a2 2 0 0 1-2 1.7H7z', 'M7 10.5H4.3a1.3 1.3 0 0 0-1.3 1.3v6.9a1.3 1.3 0 0 0 1.3 1.3H7z'];
 const iconThumbUp = () => svgEl(...THUMB_UP.map(svgPath));
 const iconThumbDown = () => { const g = document.createElementNS(svgNS, 'g'); g.setAttribute('transform', 'rotate(180 12 12)'); g.append(...THUMB_UP.map(svgPath)); return svgEl(g); };

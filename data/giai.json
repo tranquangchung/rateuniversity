@@ -1,0 +1,1323 @@
+[
+ {
+  "id": "tnsv-2023",
+  "name": "Giải bóng đá Thanh Niên Sinh viên Việt Nam 2023",
+  "sport": "bong-da",
+  "year": 2023,
+  "matches": [
+   {
+    "id": "tnsv-2023-ck",
+    "a": {
+     "school": "tlu",
+     "name": "Trường Đại học Thủy lợi"
+    },
+    "b": {
+     "school": null,
+     "name": "Đại học Huế"
+    },
+    "round": "Chung kết",
+    "date": "2023-03-26",
+    "sa": 2,
+    "sb": 2,
+    "note": "Huế thắng trên chấm luân lưu 11m sau khi hòa 2-2",
+    "winner": "b",
+    "src": "https://plo.vn/dh-hue-vo-dich-sieu-kich-tinh-post725771.html",
+    "trich": "Các cầu thủ sinh viên đến từ Huế chỉ còn 2 phút nữa vẫn không thể bảo toàn tỉ số 2-1 khi bị đội bạn ĐH Thủy Lợi gỡ hòa 2-2 nhưng sau đó lại thắng trên chấm luân lưu 11 m trong trận chung kết giải bóng đá Thanh Niên Sinh viên Việt Nam."
+   },
+   {
+    "id": "tnsv-2023-tk",
+    "a": {
+     "school": "vanlang",
+     "name": "Trường Đại học Văn Lang"
+    },
+    "b": {
+     "school": null,
+     "name": "Đại học Huế"
+    },
+    "round": "Tứ kết",
+    "date": null,
+    "sa": null,
+    "sb": null,
+    "note": "Huế thắng luân lưu sau 80 phút thi đấu chính thức",
+    "winner": "b",
+    "src": "https://plo.vn/dh-hue-vo-dich-sieu-kich-tinh-post725771.html",
+    "trich": "Có chút lợi thế tâm lý cho các cầu thủ ĐH Huế là không nao núng khi đã từng trải qua hai trận tứ kết và bán kết cân não thắng ĐH Văn Lang, ĐH Sư phạm TDTT TP.HCM đều trên chấm luân lưu 11 m sau khi hòa trong 80 phút thi đấu chính thức."
+   },
+   {
+    "id": "tnsv-2023-bk",
+    "a": {
+     "school": null,
+     "name": "Trường ĐH Sư phạm TDTT TP.HCM"
+    },
+    "b": {
+     "school": null,
+     "name": "Đại học Huế"
+    },
+    "round": "Bán kết",
+    "date": null,
+    "sa": null,
+    "sb": null,
+    "note": "Huế thắng luân lưu sau 80 phút thi đấu chính thức",
+    "winner": "b",
+    "src": "https://plo.vn/dh-hue-vo-dich-sieu-kich-tinh-post725771.html",
+    "trich": "Có chút lợi thế tâm lý cho các cầu thủ ĐH Huế là không nao núng khi đã từng trải qua hai trận tứ kết và bán kết cân não thắng ĐH Văn Lang, ĐH Sư phạm TDTT TP.HCM đều trên chấm luân lưu 11 m sau khi hòa trong 80 phút thi đấu chính thức."
+   }
+  ]
+ },
+ {
+  "id": "tnsv-2024",
+  "name": "Giải bóng đá Thanh Niên sinh viên Việt Nam lần II – 2024 Cúp THACO",
+  "sport": "bong-da",
+  "year": 2024,
+  "matches": [
+   {
+    "id": "tnsv-2024-ck",
+    "a": {
+     "school": null,
+     "name": "Trường ĐH Sư phạm TDTT TP.HCM"
+    },
+    "b": {
+     "school": "tlu",
+     "name": "Trường Đại học Thủy lợi"
+    },
+    "round": "Chung kết",
+    "date": "2024-03-31",
+    "sa": 0,
+    "sb": 0,
+    "note": "Sư phạm TDTT TP.HCM thắng luân lưu 4-2",
+    "winner": "a",
+    "src": "https://baovanhoa.vn/the-thao/truong-dh-su-pham-tdtt-tphcm-vo-dich-giai-bong-da-thanh-nien-sinh-vien-viet-nam-2024-39357.html",
+    "trich": "Tỷ số 0-0 buộc trận chung kết phải bước vào loạt đá may rủi. Thắng 4-2 trên chấm luân lưu, đội Trường ĐH Sư phạm TDTT TP.HCM lên ngôi vô địch."
+   },
+   {
+    "id": "tnsv-2024-tk-vh",
+    "a": {
+     "school": null,
+     "name": "Trường ĐH Sư phạm TDTT TP.HCM"
+    },
+    "b": {
+     "school": "vhu",
+     "name": "Trường Đại học Văn Hiến"
+    },
+    "round": "Tứ kết",
+    "date": null,
+    "sa": 1,
+    "sb": 1,
+    "note": "Sư phạm TDTT TP.HCM thắng luân lưu 4-3",
+    "winner": "a",
+    "src": "https://baovanhoa.vn/the-thao/truong-dh-su-pham-tdtt-tphcm-vo-dich-giai-bong-da-thanh-nien-sinh-vien-viet-nam-2024-39357.html",
+    "trich": "Đội Trường ĐH Sư phạm TDTT TP.HCM đã đi qua thời khắc sinh tử trên loạt luân lưu trước đội Trường ĐH Văn Hiến ở tứ kết (hòa 1-1, thắng luân lưu 4-3), trước khi đánh bại đội Trường ĐH Công nghệ Đồng Nai 1-0 ở bán kết để giành vé vào chung kết."
+   },
+   {
+    "id": "tnsv-2024-tk-tv",
+    "a": {
+     "school": "tvu",
+     "name": "Đại học Trà Vinh"
+    },
+    "b": {
+     "school": "tlu",
+     "name": "Trường Đại học Thủy lợi"
+    },
+    "round": "Tứ kết",
+    "date": null,
+    "sa": 1,
+    "sb": 4,
+    "note": null,
+    "winner": "b",
+    "src": "https://baovanhoa.vn/the-thao/truong-dh-su-pham-tdtt-tphcm-vo-dich-giai-bong-da-thanh-nien-sinh-vien-viet-nam-2024-39357.html",
+    "trich": "Trong khi đó, Trường ĐH Thủy Lợi vượt qua vòng bảng với vị trí nhất bảng C, rồi giành những chiến thắng thuyết phục ở tứ kết (thắng đội Trường ĐH Trà Vinh 4-1) và bán kết (thắng chủ nhà Trường ĐH Tôn Đức Thắng 4-0)."
+   },
+   {
+    "id": "tnsv-2024-bk-sp",
+    "a": {
+     "school": null,
+     "name": "Trường ĐH Sư phạm TDTT TP.HCM"
+    },
+    "b": {
+     "school": "dntu",
+     "name": "Trường Đại học Công nghệ Đồng Nai"
+    },
+    "round": "Bán kết",
+    "date": null,
+    "sa": 1,
+    "sb": 0,
+    "note": null,
+    "winner": "a",
+    "src": "https://baovanhoa.vn/the-thao/truong-dh-su-pham-tdtt-tphcm-vo-dich-giai-bong-da-thanh-nien-sinh-vien-viet-nam-2024-39357.html",
+    "trich": "Đội Trường ĐH Sư phạm TDTT TP.HCM đã đi qua thời khắc sinh tử trên loạt luân lưu trước đội Trường ĐH Văn Hiến ở tứ kết (hòa 1-1, thắng luân lưu 4-3), trước khi đánh bại đội Trường ĐH Công nghệ Đồng Nai 1-0 ở bán kết để giành vé vào chung kết."
+   },
+   {
+    "id": "tnsv-2024-bk-tlu",
+    "a": {
+     "school": "tlu",
+     "name": "Trường Đại học Thủy lợi"
+    },
+    "b": {
+     "school": "tdtu",
+     "name": "Trường Đại học Tôn Đức Thắng"
+    },
+    "round": "Bán kết",
+    "date": null,
+    "sa": 4,
+    "sb": 0,
+    "note": null,
+    "winner": "a",
+    "src": "https://baovanhoa.vn/the-thao/truong-dh-su-pham-tdtt-tphcm-vo-dich-giai-bong-da-thanh-nien-sinh-vien-viet-nam-2024-39357.html",
+    "trich": "Trong khi đó, Trường ĐH Thủy Lợi vượt qua vòng bảng với vị trí nhất bảng C, rồi giành những chiến thắng thuyết phục ở tứ kết (thắng đội Trường ĐH Trà Vinh 4-1) và bán kết (thắng chủ nhà Trường ĐH Tôn Đức Thắng 4-0)."
+   }
+  ]
+ },
+ {
+  "id": "bdnam-tq-2025",
+  "name": "Giải bóng đá nam sinh viên toàn quốc 2025 Cúp TV360",
+  "sport": "bong-da",
+  "year": 2025,
+  "matches": [
+   {
+    "id": "bdnam-tq-2025-ck",
+    "a": {
+     "school": null,
+     "name": "Đại học Huế"
+    },
+    "b": {
+     "school": "tdtt-hn",
+     "name": "Trường Đại học Sư phạm Thể dục Thể thao Hà Nội"
+    },
+    "round": "Chung kết",
+    "date": "2025-11-28",
+    "sa": 1,
+    "sb": 1,
+    "note": "Huế thắng luân lưu 8-7",
+    "winner": "a",
+    "src": "https://vtcnews.vn/dai-hoc-hue-vo-dich-giai-bong-da-nam-sinh-vien-toan-quoc-2025-ar990149.html",
+    "trich": "Tỷ số 1-1 được giữ hết hai hiệp chính, và hai đội bước vào loạt đá luân lưu. Như vậy Đại học Huế đã giành chiến thắng 8-7 ở loạt đá luân lưu và giành chức vô địch Giải bóng đá nam sinh viên toàn quốc năm 2025 Cúp TV360."
+   }
+  ]
+ },
+ {
+  "id": "bdsv-tq-2026",
+  "name": "Giải bóng đá sinh viên toàn quốc 2026 (NUC 2026)",
+  "sport": "bong-da",
+  "year": 2026,
+  "matches": [
+   {
+    "id": "bdsv-tq-2026-ck",
+    "a": {
+     "school": null,
+     "name": "Đại học Huế"
+    },
+    "b": {
+     "school": null,
+     "name": "Trường Đại học Thể dục Thể thao TP.HCM"
+    },
+    "round": "Chung kết",
+    "date": "2026-10-30",
+    "sa": 0,
+    "sb": 0,
+    "note": "TDTT TP.HCM thắng luân lưu 5-4 sau 80 phút thi đấu chính thức",
+    "winner": "b",
+    "src": "https://tienphong.vn/post-1890063.html",
+    "trich": "Sau 80 phút thi đấu chính thức không có bàn thắng, hai đội phải phân định ngôi vô địch bằng loạt sút luân lưu. Với chiến thắng 5-4, Trường Đại học Thể dục Thể thao TP.HCM giành chức vô địch, khép lại hành trình đáng nhớ trên sân nhà."
+   }
+  ]
+ },
+ {
+  "id": "sv7-thienkhoi-2026",
+  "name": "Giải bóng đá Sinh viên toàn quốc lần V – Cúp Thiên Khôi 2026",
+  "sport": "bong-da",
+  "year": 2026,
+  "matches": [
+   {
+    "id": "sv7-thienkhoi-2026-ck",
+    "a": {
+     "school": "utt",
+     "name": "Trường Đại học Công nghệ Giao thông Vận tải"
+    },
+    "b": {
+     "school": null,
+     "name": "Trường Cao đẳng FPT Polytechnic Đà Nẵng"
+    },
+    "round": "Chung kết",
+    "date": "2026-10-16",
+    "sa": 3,
+    "sb": 1,
+    "note": null,
+    "winner": "a",
+    "src": "https://giaoduc.net.vn/utt-vo-dich-giai-bong-da-sinh-vien-toan-quoc-lan-v-cup-thien-khoi-2026-post263441.gd",
+    "trich": "Ngày 16/10/2026, đội bóng đá sinh viên Trường Đại học Công nghệ Giao thông Vận tải (UTT) đã xuất sắc giành chức vô địch Giải bóng đá Sinh viên toàn quốc lần V – Cúp Thiên Khôi 2026 sau chiến thắng 3-1 trước Trường Cao đẳng FPT Polytechnic Đà Nẵng trong trận chung kết."
+   },
+   {
+    "id": "sv7-thienkhoi-2026-bk1",
+    "a": {
+     "school": "utt",
+     "name": "Trường Đại học Công nghệ Giao thông Vận tải"
+    },
+    "b": {
+     "school": "dainam",
+     "name": "Trường Đại học Đại Nam"
+    },
+    "round": "Bán kết",
+    "date": null,
+    "sa": 3,
+    "sb": 1,
+    "note": null,
+    "winner": "a",
+    "src": "https://giaoduc.net.vn/utt-vo-dich-giai-bong-da-sinh-vien-toan-quoc-lan-v-cup-thien-khoi-2026-post263441.gd",
+    "trich": "Trước đó, để giành quyền vào chung kết, đội bóng sinh viên Trường Đại học Công nghệ Giao thông vận tải đã vượt qua Trường Đại học Đại Nam với tỷ số 3-1 ở trận bán kết."
+   },
+   {
+    "id": "sv7-thienkhoi-2026-bk2",
+    "a": {
+     "school": "iuh",
+     "name": "Trường Đại học Công nghiệp TP. Hồ Chí Minh"
+    },
+    "b": {
+     "school": null,
+     "name": "Trường Cao đẳng FPT Polytechnic Đà Nẵng"
+    },
+    "round": "Bán kết",
+    "date": null,
+    "sa": 2,
+    "sb": 2,
+    "note": "FPT Polytechnic Đà Nẵng thắng luân lưu 5-3",
+    "winner": "b",
+    "src": "https://giaoduc.net.vn/utt-vo-dich-giai-bong-da-sinh-vien-toan-quoc-lan-v-cup-thien-khoi-2026-post263441.gd",
+    "trich": "Trong khi đó, ở bán kết còn lại, đội bóng của Trường Cao đẳng FPT Polytechnic Đà Nẵng đã thắng Trường Đại học Công nghiệp Thành phố Hồ Chí Minh dựa trên chấm luân lưu (5-3) sau khi hai đội hòa 2-2 trong thời gian thi đấu chính thức."
+   }
+  ]
+ },
+ {
+  "id": "nucbq-2022",
+  "name": "Giải bóng rổ sinh viên toàn quốc 2022 (NUC 2022)",
+  "sport": "bong-ro",
+  "year": 2022,
+  "matches": [
+   {
+    "id": "nucbq-2022-nam",
+    "a": {
+     "school": "rmit",
+     "name": "Đại học RMIT Việt Nam"
+    },
+    "b": {
+     "school": "utc",
+     "name": "Trường Đại học Giao thông Vận tải"
+    },
+    "round": "Chung kết nam",
+    "date": null,
+    "sa": 70,
+    "sb": 47,
+    "note": null,
+    "winner": "a",
+    "src": "https://vtcnews.vn/dai-hoc-rmit-dai-hoc-ton-duc-thang-vo-dich-giai-bong-ro-sinh-vien-toan-quoc-ar714743.html",
+    "trich": "Chung cuộc Đại học RMIT giành chiến thắng cách biệt 70-47 để lên ngôi vô địch NUC 2022 đầy xứng đáng."
+   },
+   {
+    "id": "nucbq-2022-nu",
+    "a": {
+     "school": "hoasen",
+     "name": "Trường Đại học Hoa Sen"
+    },
+    "b": {
+     "school": "tdtu",
+     "name": "Trường Đại học Tôn Đức Thắng"
+    },
+    "round": "Chung kết nữ",
+    "date": null,
+    "sa": 30,
+    "sb": 34,
+    "note": null,
+    "winner": "b",
+    "src": "https://vtcnews.vn/dai-hoc-rmit-dai-hoc-ton-duc-thang-vo-dich-giai-bong-ro-sinh-vien-toan-quoc-ar714743.html",
+    "trich": "Dù vậy Tôn Đức Thắng với khả năng phòng ngự xuất sắc vẫn bảo toàn được cách biệt mong manh và khép lại trận đấu với chiến thắng chung cuộc 34-30."
+   }
+  ]
+ },
+ {
+  "id": "nucbq-2025",
+  "name": "Giải bóng rổ sinh viên toàn quốc 2025 (NUC 2025 – Cúp TV360)",
+  "sport": "bong-ro",
+  "year": 2025,
+  "matches": [
+   {
+    "id": "nucbq-2025-nam",
+    "a": {
+     "school": null,
+     "name": "Đại học Đà Nẵng"
+    },
+    "b": {
+     "school": "utc",
+     "name": "Trường Đại học Giao thông Vận tải"
+    },
+    "round": "Chung kết nam",
+    "date": "2025-11-14",
+    "sa": 74,
+    "sb": 71,
+    "note": null,
+    "winner": "a",
+    "src": "https://tuoitre.vn/dai-hoc-da-nang-vo-dich-giai-bong-ro-sinh-vien-toan-quoc-2025-2025111414195328.htm",
+    "trich": "Ở chung kết nam, Đại học Đà Nẵng giành chiến thắng kịch tính trước Đại học Giao thông vận tải với tỉ số 74 - 71."
+   },
+   {
+    "id": "nucbq-2025-nu",
+    "a": {
+     "school": null,
+     "name": "Đại học Đà Nẵng"
+    },
+    "b": {
+     "school": "tdtu",
+     "name": "Trường Đại học Tôn Đức Thắng"
+    },
+    "round": "Chung kết nữ",
+    "date": "2025-11-14",
+    "sa": 40,
+    "sb": 41,
+    "note": null,
+    "winner": "b",
+    "src": "https://tuoitre.vn/dai-hoc-da-nang-vo-dich-giai-bong-ro-sinh-vien-toan-quoc-2025-2025111414195328.htm",
+    "trich": "Ở nội dung nữ, Đại học Đà Nẵng thua Đại học Tôn Đức Thắng với tỉ số 40-41, qua đó chấp nhận về nhì trong sự tiếc nuối."
+   }
+  ]
+ },
+ {
+  "id": "bqdhqg-2023",
+  "name": "Giải bóng rổ học sinh, sinh viên Đại học Quốc gia TP.HCM 2023",
+  "sport": "bong-ro",
+  "year": 2023,
+  "matches": [
+   {
+    "id": "bqdhqg-2023-nam",
+    "a": {
+     "school": "vanlang",
+     "name": "Trường Đại học Văn Lang"
+    },
+    "b": {
+     "school": "hcmiu",
+     "name": "Trường Đại học Quốc tế, ĐHQG TP.HCM"
+    },
+    "round": "Chung kết nam",
+    "date": "2023-11-26",
+    "sa": 14,
+    "sb": 10,
+    "note": "3x3, bế mạc chiều 26-11",
+    "winner": "a",
+    "src": "https://tuoitre.vn/dai-hoc-van-lang-vo-dich-giai-bong-ro-dai-hoc-quoc-gia-tp-hcm-2023112621191662.htm",
+    "trich": "Tuy nhiên, Đại học Văn Lang lại chơi xuất thần để ghi các điểm số liên tiếp và giành chiến thắng chung cuộc 14-10."
+   },
+   {
+    "id": "bqdhqg-2023-nu",
+    "a": {
+     "school": "ueh",
+     "name": "Đại học Kinh tế TP. Hồ Chí Minh"
+    },
+    "b": {
+     "school": "vanlang",
+     "name": "Trường Đại học Văn Lang"
+    },
+    "round": "Chung kết nữ",
+    "date": "2023-11-26",
+    "sa": 5,
+    "sb": 16,
+    "note": "3x3, bế mạc chiều 26-11",
+    "winner": "b",
+    "src": "https://tuoitre.vn/dai-hoc-van-lang-vo-dich-giai-bong-ro-dai-hoc-quoc-gia-tp-hcm-2023112621191662.htm",
+    "trich": "Trước đó ở chung kết nữ sinh viên, các cô gái của Đại học Văn Lang cũng cho thấy sự vượt trội để đánh bại Đại học Kinh tế 16-5."
+   }
+  ]
+ },
+ {
+  "id": "vugf-2019",
+  "name": "Futsal VUG toàn quốc 2019",
+  "sport": "futsal",
+  "year": 2019,
+  "matches": [
+   {
+    "id": "vugf-2019-ck",
+    "a": {
+     "school": "tlu",
+     "name": "Trường Đại học Thủy lợi"
+    },
+    "b": {
+     "school": "tdtu",
+     "name": "Trường Đại học Tôn Đức Thắng"
+    },
+    "round": "Chung kết",
+    "date": "2019-05-06",
+    "sa": 1,
+    "sb": 1,
+    "note": "Tôn Đức Thắng thắng loạt luân lưu, tỉ số phụ 2-1",
+    "winner": "b",
+    "src": "https://voh.com.vn/the-thao/dai-hoc-ton-duc-thang-vo-dich-futsal-sinh-vien-toan-quoc-vug-2019-316732.html",
+    "trich": "Thủ môn Huỳnh Nguyên Bảo xuất sắc cản phá thành công 2 cú sút của những chàng trai Thuỷ Lợi giúp Đại học Tôn Đức Thắng giành chiến thắng chung cuộc với tỉ số phụ 2-1, qua đó đăng quang ngôi vô địch vòng chung kết toàn quốc VUG Futsal 2019."
+   },
+   {
+    "id": "vugf-2019-bn",
+    "a": {
+     "school": "nctu",
+     "name": "Trường Đại học Nam Cần Thơ"
+    },
+    "b": {
+     "school": "dau",
+     "name": "Trường Đại học Kiến trúc Đà Nẵng"
+    },
+    "round": "Tranh hạng ba",
+    "date": null,
+    "sa": 3,
+    "sb": 4,
+    "note": null,
+    "winner": "b",
+    "src": "https://voh.com.vn/the-thao/dai-hoc-ton-duc-thang-vo-dich-futsal-sinh-vien-toan-quoc-vug-2019-316732.html",
+    "trich": "Trận đấu tranh hạng 3, Đại học Kiến trúc Đà Nẵng ngược dòng thắng Đại học Nam Cần Thơ 4-3."
+   },
+   {
+    "id": "vugf-2019-bk-tdtu",
+    "a": {
+     "school": "tdtu",
+     "name": "Trường Đại học Tôn Đức Thắng"
+    },
+    "b": {
+     "school": "dau",
+     "name": "Trường Đại học Kiến trúc Đà Nẵng"
+    },
+    "round": "Bán kết",
+    "date": "2019-05-05",
+    "sa": 1,
+    "sb": 1,
+    "note": "Tôn Đức Thắng thắng 4-3 loạt luân lưu",
+    "winner": "a",
+    "src": "https://voh.com.vn/the-thao/giai-the-thao-sinh-vien-viet-nam-2019-dai-hoc-ton-duc-thang-thang-tien-chung-ket-futsal-toan-quoc-316633.html",
+    "trich": "Dù bị dẫn trước từ khá sớm, nhưng Đại học Tôn Đức Thắng, đương kim vô địch khu vực TPHCM nhanh chóng có bàn thắng gỡ hòa 1-1 để kéo trận đấu vào loạt sút luân lưu. Xuất sắc đánh bại đại diện miền Trung, Đại học Kiến trúc Đà Nẵng 4-3 trong luật sút luân lưu cân não, Đại học Tôn Đức Thắng thẳng tiến vào chung kết tranh ngôi vô địch."
+   },
+   {
+    "id": "vugf-2019-bk-tlu",
+    "a": {
+     "school": "nctu",
+     "name": "Trường Đại học Nam Cần Thơ"
+    },
+    "b": {
+     "school": "tlu",
+     "name": "Trường Đại học Thủy lợi"
+    },
+    "round": "Bán kết",
+    "date": "2019-05-05",
+    "sa": 2,
+    "sb": 4,
+    "note": null,
+    "winner": "b",
+    "src": "https://voh.com.vn/the-thao/giai-the-thao-sinh-vien-viet-nam-2019-dai-hoc-ton-duc-thang-thang-tien-chung-ket-futsal-toan-quoc-316633.html",
+    "trich": "Trận bán kết còn lại chứng kết màn lội ngược dòng ngoạn mục Đại học Thuỷ Lợi khi họ đánh bại Đại học Nam Cần Thơ với tỉ số 4-2."
+   },
+   {
+    "id": "vugf-2019-hnck",
+    "a": {
+     "school": "tlu",
+     "name": "Trường Đại học Thủy lợi"
+    },
+    "b": {
+     "school": "bav",
+     "name": "Học viện Ngân hàng"
+    },
+    "round": "Chung kết khu vực Hà Nội",
+    "date": null,
+    "sa": 2,
+    "sb": 1,
+    "note": null,
+    "winner": "a",
+    "src": "https://voh.com.vn/trong-nuoc/giai-the-thao-sinh-vien-viet-nam-2019-dai-hoc-thuy-loi-vo-dich-futsal-khu-vuc-ha-noi-313237.html",
+    "trich": "Chung cuộc, ĐH Thuỷ Lợi lên ngôi vô địch VUG Futsal khu vực Hà Nội khi vượt qua Học viện Ngân hàng 2-1."
+   }
+  ]
+ },
+ {
+  "id": "vugf-2023",
+  "name": "Futsal VUG toàn quốc 2023",
+  "sport": "futsal",
+  "year": 2023,
+  "matches": [
+   {
+    "id": "vugf-2023-ck",
+    "a": {
+     "school": "dtu",
+     "name": "Đại học Duy Tân"
+    },
+    "b": {
+     "school": "dainam",
+     "name": "Trường Đại học Đại Nam"
+    },
+    "round": "Chung kết",
+    "date": "2023-12-24",
+    "sa": 4,
+    "sb": 0,
+    "note": null,
+    "winner": "a",
+    "src": "https://duytan.edu.vn/NEWS/en/extra-curricular/dh-duy-tan-la-nha-vo-dich-toan-quoc-vug-futsal-2023-j56",
+    "trich": "With an additional goal in the second half, a hat-trick by Van Manh, the DTU team secured a convincing 4 – 0 victory, achieving their ambition of bringing the cup back to Danang and Van Manh became the only player to score a hat-trick in the competition."
+   },
+   {
+    "id": "vugf-2023-bk",
+    "a": {
+     "school": "vmu",
+     "name": "Trường Đại học Hàng hải Việt Nam"
+    },
+    "b": {
+     "school": "dtu",
+     "name": "Đại học Duy Tân"
+    },
+    "round": "Bán kết",
+    "date": "2023-12-24",
+    "sa": 0,
+    "sb": 2,
+    "note": null,
+    "winner": "b",
+    "src": "https://duytan.edu.vn/NEWS/en/extra-curricular/dh-duy-tan-la-nha-vo-dich-toan-quoc-vug-futsal-2023-j56",
+    "trich": "A 2 - 0 victory, guided by the tactical expertise of their coach Nguyen Tuan Vu, led DTU to the finals on the same afternoon."
+   },
+   {
+    "id": "vugf-2023-tk",
+    "a": {
+     "school": "nctu",
+     "name": "Trường Đại học Nam Cần Thơ"
+    },
+    "b": {
+     "school": "vmu",
+     "name": "Trường Đại học Hàng hải Việt Nam"
+    },
+    "round": "Tứ kết",
+    "date": null,
+    "sa": 0,
+    "sb": 2,
+    "note": null,
+    "winner": "b",
+    "src": "https://duytan.edu.vn/NEWS/en/extra-curricular/dh-duy-tan-la-nha-vo-dich-toan-quoc-vug-futsal-2023-j56",
+    "trich": "Advancing to the semi-finals on December 24, the DTU team outplayed the Vietnam Maritime University team, who had previously beaten the Nam Can Tho University team 2 - 0 in the quarterfinals."
+   }
+  ]
+ },
+ {
+  "id": "vcbc-2025-2026",
+  "name": "Bóng rổ VCBC 2025–2026, khu vực miền Nam",
+  "sport": "bong-ro",
+  "year": 2025,
+  "matches": [
+   {
+    "id": "vcbc-2025-2026-bk",
+    "a": {
+     "school": "hcmue",
+     "name": "Trường Đại học Sư phạm TP. Hồ Chí Minh"
+    },
+    "b": {
+     "school": "rmit",
+     "name": "Trường Đại học Quốc tế RMIT"
+    },
+    "round": "Bán kết",
+    "date": null,
+    "sa": 0,
+    "sb": 2,
+    "note": "RMIT thắng 57-56 và 70-66",
+    "winner": "b",
+    "src": "https://tienphong.vn/rmit-va-hanh-trinh-di-toi-ngoi-vuong-vcbc-2025-2026-post1850216.tpo",
+    "trich": "Tại bán kết, RMIT vượt qua Trường Đại học Sư phạm Thành phố Hồ Chí Minh (HCMUE) với tỷ số 2-0 trong một series đầy căng thẳng. Trước đó, HCMUE vẫn là đội bóng bất bại tại giải. Ở trận đấu quyết định của Game 1, cú ném ba điểm trong những giây cuối của Lê San đã mang về chiến thắng 57-56 cho RMIT. Sang Game 2, đội bóng này tiếp tục giành chiến thắng 70-66 để ghi tên mình vào Chung kết."
+   },
+   {
+    "id": "vcbc-2025-2026-ck1",
+    "a": {
+     "school": "tdtu",
+     "name": "Trường Đại học Tôn Đức Thắng"
+    },
+    "b": {
+     "school": "rmit",
+     "name": "Trường Đại học Quốc tế RMIT"
+    },
+    "round": "Chung kết - Game 1",
+    "date": null,
+    "sa": 55,
+    "sb": 70,
+    "note": null,
+    "winner": "b",
+    "src": "https://tienphong.vn/rmit-va-hanh-trinh-di-toi-ngoi-vuong-vcbc-2025-2026-post1850216.tpo",
+    "trich": "Sau khi thắng Game 1 với tỷ số 70-55, RMIT bị kéo trở lại vạch xuất phát khi để thua 69-75 ở Game 2."
+   },
+   {
+    "id": "vcbc-2025-2026-ck2",
+    "a": {
+     "school": "rmit",
+     "name": "Trường Đại học Quốc tế RMIT"
+    },
+    "b": {
+     "school": "tdtu",
+     "name": "Trường Đại học Tôn Đức Thắng"
+    },
+    "round": "Chung kết - Game 2",
+    "date": null,
+    "sa": 69,
+    "sb": 75,
+    "note": null,
+    "winner": "b",
+    "src": "https://tienphong.vn/rmit-va-hanh-trinh-di-toi-ngoi-vuong-vcbc-2025-2026-post1850216.tpo",
+    "trich": "Sau khi thắng Game 1 với tỷ số 70-55, RMIT bị kéo trở lại vạch xuất phát khi để thua 69-75 ở Game 2."
+   },
+   {
+    "id": "vcbc-2025-2026-ck3",
+    "a": {
+     "school": "rmit",
+     "name": "Trường Đại học Quốc tế RMIT"
+    },
+    "b": {
+     "school": "tdtu",
+     "name": "Trường Đại học Tôn Đức Thắng"
+    },
+    "round": "Chung kết - Game 3",
+    "date": null,
+    "sa": 88,
+    "sb": 68,
+    "note": null,
+    "winner": "a",
+    "src": "https://tienphong.vn/rmit-va-hanh-trinh-di-toi-ngoi-vuong-vcbc-2025-2026-post1850216.tpo",
+    "trich": "Sự đóng góp trải đều ấy đã giúp RMIT giành chiến thắng 88-68 và bước lên ngôi vô địch."
+   }
+  ]
+ },
+ {
+  "id": "tnsv-2026",
+  "name": "Giải bóng đá Thanh Niên Sinh viên Việt Nam lần IV 2026 (Cúp THACO)",
+  "sport": "bong-da",
+  "year": 2026,
+  "matches": [
+   {
+    "id": "tnsv-2026-ck",
+    "a": {
+     "school": "iuh",
+     "name": "Trường Đại học Công nghiệp TP. Hồ Chí Minh"
+    },
+    "b": {
+     "school": "tlu",
+     "name": "Trường Đại học Thủy lợi"
+    },
+    "round": "Chung kết",
+    "date": null,
+    "sa": null,
+    "sb": null,
+    "note": null,
+    "winner": "b",
+    "src": "https://thuonghieucongluan.com.vn/khep-lai-hanh-trinh-day-soi-dong-cua-giai-bong-da-thanh-nien-sinh-vien-viet-nam-lan-iv-2026-cup-thaco-a311944.html",
+    "trich": "Trường Đại học Thủy lợi giành chức vô địch sau khi vượt qua Trường Đại học Công nghiệp TP.HCM trong trận chung kết."
+   }
+  ]
+ },
+ {
+  "id": "tnsvqt-2025",
+  "name": "Giải bóng đá Thanh Niên sinh viên quốc tế 2025 (Cúp THACO)",
+  "sport": "bong-da",
+  "year": 2025,
+  "matches": [
+   {
+    "id": "tnsvqt-2025-ck",
+    "a": {
+     "school": null,
+     "name": "Trường ĐH Lào"
+    },
+    "b": {
+     "school": "dvtdt",
+     "name": "Trường Đại học Văn hóa, Thể thao và Du lịch Thanh Hóa"
+    },
+    "round": "Chung kết",
+    "date": "2025-03-30",
+    "sa": 1,
+    "sb": 2,
+    "note": null,
+    "winner": "b",
+    "src": "https://baovanhoa.vn/the-thao/truong-dh-vhttdl-thanh-hoa-vo-dich-giai-bong-da-thanh-nien-sinh-vien-quoc-te-2025-125961.html",
+    "trich": "Thắng chung cuộc 2-1, Trường ĐH VHTTDL Thanh Hóa giành ngôi vô địch Giải bóng đá Thanh niên sinh viên quốc tế 2025 với Cúp vô địch cùng tiền thưởng 6.000 USD và hai giải cá nhân là Cầu thủ xuất sắc và Thủ môn suất sắc nhất giải."
+   },
+   {
+    "id": "tnsvqt-2025-bk1",
+    "a": {
+     "school": "dvtdt",
+     "name": "Trường Đại học Văn hóa, Thể thao và Du lịch Thanh Hóa"
+    },
+    "b": {
+     "school": null,
+     "name": "Trường ĐH Life (Campuchia)"
+    },
+    "round": "Bán kết",
+    "date": null,
+    "sa": null,
+    "sb": null,
+    "note": "Thắng luân lưu",
+    "winner": "a",
+    "src": "https://baovanhoa.vn/the-thao/truong-dh-vhttdl-thanh-hoa-vo-dich-giai-bong-da-thanh-nien-sinh-vien-quoc-te-2025-125961.html",
+    "trich": "Hai đội bóng này đã có những chiến thắng kịch tính khi lần lượt vượt qua Trường ĐH Life (Campuchia) và Trường ĐH Malaysia trên loạt đá luân lưu ở bán kết."
+   },
+   {
+    "id": "tnsvqt-2025-bk2",
+    "a": {
+     "school": null,
+     "name": "Trường ĐH Malaysia"
+    },
+    "b": {
+     "school": null,
+     "name": "Trường ĐH Lào"
+    },
+    "round": "Bán kết",
+    "date": null,
+    "sa": null,
+    "sb": null,
+    "note": "Thắng luân lưu",
+    "winner": "b",
+    "src": "https://baovanhoa.vn/the-thao/truong-dh-vhttdl-thanh-hoa-vo-dich-giai-bong-da-thanh-nien-sinh-vien-quoc-te-2025-125961.html",
+    "trich": "Hai đội bóng này đã có những chiến thắng kịch tính khi lần lượt vượt qua Trường ĐH Life (Campuchia) và Trường ĐH Malaysia trên loạt đá luân lưu ở bán kết."
+   },
+   {
+    "id": "tnsvqt-2025-bn",
+    "a": {
+     "school": null,
+     "name": "Trường ĐH Malaysia"
+    },
+    "b": {
+     "school": null,
+     "name": "Trường ĐH Life (Campuchia)"
+    },
+    "round": "Tranh hạng ba",
+    "date": null,
+    "sa": null,
+    "sb": null,
+    "note": "Thắng luân lưu",
+    "winner": "b",
+    "src": "https://baovanhoa.vn/the-thao/truong-dh-vhttdl-thanh-hoa-vo-dich-giai-bong-da-thanh-nien-sinh-vien-quoc-te-2025-125961.html",
+    "trich": "Hạng ba thuộc về Trường ĐH Life (Campuchia) cùng tiền thưởng 2.000 USD sau khi thắng ĐH Malaysia ở loạt sút luân lưu 11m trong trận tranh HCĐ."
+   }
+  ]
+ },
+ {
+  "id": "tnsvqt-2026",
+  "name": "Giải bóng đá Thanh Niên sinh viên quốc tế lần II 2026",
+  "sport": "bong-da",
+  "year": 2026,
+  "matches": [
+   {
+    "id": "tnsvqt-2026-ck",
+    "a": {
+     "school": "tlu",
+     "name": "Trường Đại học Thủy lợi"
+    },
+    "b": {
+     "school": null,
+     "name": "Trường Đại học Quốc gia Malaysia"
+    },
+    "round": "Chung kết",
+    "date": "2026-04-05",
+    "sa": 1,
+    "sb": 1,
+    "note": "Malaysia thắng luân lưu 8-7",
+    "winner": "b",
+    "src": "https://baophapluat.vn/dai-hoc-quoc-gia-malaysia-dang-quang-giai-bong-da-thanh-nien-sinh-vien-quoc-te-2026.html",
+    "trich": "Trong nỗ lực phá bóng, Tuấn Minh vô tình làm bóng đổi hướng, khiến thủ môn Phú Mạnh không kịp phản xạ, đưa trận đấu trở lại thế cân bằng 1-1. … Với bản lĩnh vững vàng trên chấm 11m, Trường Đại học Quốc gia Malaysia đã giành chiến thắng chung cuộc với tỷ số 8-7, chính thức đăng quang ngôi vô địch."
+   }
+  ]
+ },
+ {
+  "id": "robocon-2026",
+  "name": "Robocon Việt Nam 2026",
+  "sport": "robocon",
+  "year": 2026,
+  "matches": [
+   {
+    "id": "robocon-2026-ck",
+    "a": {
+     "school": "lhu",
+     "name": "Trường Đại học Lạc Hồng (LH-FOF)"
+    },
+    "b": {
+     "school": "utehy",
+     "name": "Trường Đại học Sư phạm Kỹ thuật Hưng Yên (SKH-AST)"
+    },
+    "round": "Chung kết",
+    "date": "2026-05-31",
+    "sa": null,
+    "sb": null,
+    "note": "Thắng tuyệt đối với Kung Fu Master tại 2 phút 06 giây",
+    "winner": "a",
+    "src": "https://baovanhoa.vn/nhip-song-so/dai-hoc-lac-hong-vo-dich-robocon-viet-nam-2026-233217.html",
+    "trich": "Với chiến thắng Kung Fu Master tại 2 phút 06 giây, đội LH-FOF của Đại học Lạc Hồng đã giành ngôi vô địch Robocon Việt Nam 2026 sau khi vượt qua đội SKH-AST của Trường Đại học Sư phạm Kỹ thuật Hưng Yên trong trận chung kết diễn ra tối 31.5."
+   }
+  ]
+ },
+ {
+  "id": "robocon-2012",
+  "name": "Robocon Việt Nam 2012",
+  "sport": "robocon",
+  "year": 2012,
+  "matches": [
+   {
+    "id": "robocon-2012-ck",
+    "a": {
+     "school": "lhu",
+     "name": "Trường Đại học Lạc Hồng (LH CATUS 2)"
+    },
+    "b": {
+     "school": null,
+     "name": "ĐH Bách khoa Đà Nẵng (BK-SPIRIT)"
+    },
+    "round": "Chung kết",
+    "date": null,
+    "sa": null,
+    "sb": null,
+    "note": "Thắng tuyệt đối trong 63 giây",
+    "winner": "a",
+    "src": "https://vnexpress.net/dai-hoc-lac-hong-vo-dich-robocon-2012-2231020.html",
+    "trich": "Trong khi đó, sau khi khắc phục lỗi đánh rơi robot, đội LH CATUS 2 đã tới tháp bánh bao một cách nhanh chóng và giành chiến thắng tuyệt đối trong thời gian 63 giây."
+   }
+  ]
+ },
+ {
+  "id": "robocon-2011",
+  "name": "Robocon Việt Nam 2011",
+  "sport": "robocon",
+  "year": 2011,
+  "matches": [
+   {
+    "id": "robocon-2011-tk1",
+    "a": {
+     "school": "hcmut",
+     "name": "ĐH Bách khoa TP Hồ Chí Minh (BKIT-FIBER)"
+    },
+    "b": {
+     "school": "lhu",
+     "name": "Trường Đại học Lạc Hồng (LH-B7)"
+    },
+    "round": "Tứ kết",
+    "date": "2011-05-15",
+    "sa": null,
+    "sb": null,
+    "note": "LH-B7 thắng với 212 điểm, không tuyệt đối",
+    "winner": "b",
+    "src": "https://vnexpress.net/dai-hoc-lac-hong-vo-dich-robocon-2011-2195119.html",
+    "trich": "Khởi động lượt thi đấu này, LH-B7 là hiện thân lối thi đấu chính xác và tốc độ, không giành được chiến thắng tuyệt đối (chỉ với 212 điểm), nhưng đủ để đội tuyển vào tiếp vòng bán kết."
+   },
+   {
+    "id": "robocon-2011-tk2",
+    "a": {
+     "school": "haui",
+     "name": "ĐH Công nghiệp Hà Nội (ALLIGATOR)"
+    },
+    "b": {
+     "school": null,
+     "name": "Trường Sĩ quan chỉ huy kỹ thuật thông tin (SQ PLV)"
+    },
+    "round": "Tứ kết",
+    "date": "2011-05-15",
+    "sa": null,
+    "sb": null,
+    "note": "ALLIGATOR thắng tuyệt đối 300 điểm",
+    "winner": "a",
+    "src": "https://vnexpress.net/dai-hoc-lac-hong-vo-dich-robocon-2011-2195119.html",
+    "trich": "ALLIGATOR với tốc độ thi đấu nhanh mạnh đã giành điểm chiến thắng tuyệt đối (300 điểm) ở vòng tứ kết SQ PLV của trường Sĩ quan chỉ huy kỹ thuật thông tin – đội được đánh giá có ý chí thép, tinh thần thi đấu đầy tính kỉ luật."
+   },
+   {
+    "id": "robocon-2011-bk1",
+    "a": {
+     "school": "lhu",
+     "name": "Trường Đại học Lạc Hồng (LH - CACTUS 1)"
+    },
+    "b": {
+     "school": "lhu",
+     "name": "Trường Đại học Lạc Hồng (LH-B7)"
+    },
+    "round": "Bán kết",
+    "date": "2011-05-15",
+    "sa": null,
+    "sb": null,
+    "note": null,
+    "winner": "b",
+    "src": "https://vnexpress.net/dai-hoc-lac-hong-vo-dich-robocon-2011-2195119.html",
+    "trich": "Tại vòng bán kết, LH-B7 đã đánh bại người anh em là LH - CACTUS 1 để vào vòng chung kết, và đăng quang ngôi vô địch."
+   },
+   {
+    "id": "robocon-2011-bk2",
+    "a": {
+     "school": "lhu",
+     "name": "Trường Đại học Lạc Hồng (LH CACTUS 2)"
+    },
+    "b": {
+     "school": "haui",
+     "name": "ĐH Công nghiệp Hà Nội (ALLIGATOR)"
+    },
+    "round": "Bán kết",
+    "date": "2011-05-15",
+    "sa": null,
+    "sb": null,
+    "note": null,
+    "winner": "b",
+    "src": "https://vnexpress.net/dai-hoc-lac-hong-vo-dich-robocon-2011-2195119.html",
+    "trich": "giành chiến thắng trong trận bán kết trước đội LH CACTUS 2- đội được đánh giá là ứng cử viên sáng giá nhất cho chức vô địch Robocon năm nay."
+   },
+   {
+    "id": "robocon-2011-ck",
+    "a": {
+     "school": "lhu",
+     "name": "Trường Đại học Lạc Hồng (LH-B7)"
+    },
+    "b": {
+     "school": "haui",
+     "name": "ĐH Công nghiệp Hà Nội (ALLIGATOR)"
+    },
+    "round": "Chung kết",
+    "date": "2011-05-15",
+    "sa": null,
+    "sb": null,
+    "note": "Thắng tuyệt đối (300 điểm) ở giây 90",
+    "winner": "a",
+    "src": "https://vnexpress.net/dai-hoc-lac-hong-vo-dich-robocon-2011-2195119.html",
+    "trich": "Robocon của đội LH-B7 mang ngọn lửa đèn đặt lên hoa Krathong nhanh hơn đội ALLIGATOR chỉ vài giây và giành chiến thắng."
+   }
+  ]
+ },
+ {
+  "id": "robocon-2010",
+  "name": "Robocon Việt Nam 2010",
+  "sport": "robocon",
+  "year": 2010,
+  "matches": [
+   {
+    "id": "robocon-2010-ck",
+    "a": {
+     "school": "lhu",
+     "name": "Trường Đại học Lạc Hồng (LH LED)"
+    },
+    "b": {
+     "school": "haui",
+     "name": "Đại học Công nghiệp Hà Nội (VOI 03)"
+    },
+    "round": "Chung kết",
+    "date": null,
+    "sa": null,
+    "sb": null,
+    "note": null,
+    "winner": "a",
+    "src": "https://vnexpress.net/dai-hoc-lac-hong-vo-dich-robocon-2010-2162632.html",
+    "trich": "Đối thủ của LH LED trong trận chung kết tối qua là đội VOI 03 của Đại học Công nghiệp Hà Nội. … Nhờ sai lầm trong chiến thuật xây kim tự tháp Mankaura của VOI 03 mà LH LED giành chiến thắng."
+   },
+   {
+    "id": "robocon-2010-bk",
+    "a": {
+     "school": "lhu",
+     "name": "Trường Đại học Lạc Hồng (LH LED)"
+    },
+    "b": {
+     "school": "lhu",
+     "name": "Trường Đại học Lạc Hồng (LH BEE)"
+    },
+    "round": "Bán kết",
+    "date": null,
+    "sa": null,
+    "sb": null,
+    "note": null,
+    "winner": "a",
+    "src": "https://vnexpress.net/dai-hoc-lac-hong-vo-dich-robocon-2010-2162632.html",
+    "trich": "Trước khi vào chung kết, LH LED đã đấu bán kết với LH BEE cũng đến từ Đại học Lạc Hồng. … Nhờ ưu thế trong các tình huống tranh chấp trên đỉnh các kim tự tháp nên LH LED giành phần thắng."
+   }
+  ]
+ },
+ {
+  "id": "robocon-2007",
+  "name": "Robocon Việt Nam 2007",
+  "sport": "robocon",
+  "year": 2007,
+  "matches": [
+   {
+    "id": "robocon-2007-ck",
+    "a": {
+     "school": null,
+     "name": "Đại học Bách Khoa Đà Nẵng (BKDN)"
+    },
+    "b": {
+     "school": "haui",
+     "name": "Đại học Công nghiệp Hà Nội"
+    },
+    "round": "Chung kết",
+    "date": "2007-06-10",
+    "sa": null,
+    "sb": null,
+    "note": "Thắng tuyệt đối",
+    "winner": "a",
+    "src": "https://vnexpress.net/dh-bach-khoa-da-nang-vo-dich-robocon-vn-2085582.html",
+    "trich": "Bất ngờ hạ gục các bậc \"đàn anh\" đến từ Hà Nội, TP HCM, robot BKDN của đại diện miền Trung giành chiến thắng tuyệt đối trong trận chung kết để trở thành tân vô địch Robocon Việt Nam năm nay. … Sau trận chung kết tối qua, 10/6, tại Cung thể thao Quần Ngựa, Hà Nội, hai đội nhất nhì đến từ Đại Học Bách Khoa Đà Nẵng và Đại học Công nghiệp Hà Nội sẽ đại diện cho Việt Nam tham dự vòng chung kết Robocon Châu Á Thái Bình Dương, tổ chức tại nước ta vào tháng 8 tới."
+   }
+  ]
+ },
+ {
+  "id": "futsal-hcm-2025",
+  "name": "Giải futsal HDBank sinh viên khu vực TPHCM 2025",
+  "sport": "futsal",
+  "year": 2025,
+  "matches": [
+   {
+    "id": "futsal-hcm-2025-ck",
+    "a": {
+     "school": "huflit",
+     "name": "Trường Đại học Ngoại ngữ - Tin học TP. Hồ Chí Minh"
+    },
+    "b": {
+     "school": "hcmuaf",
+     "name": "Trường Đại học Nông Lâm TP. Hồ Chí Minh"
+    },
+    "round": "Chung kết",
+    "date": "2025-11-12",
+    "sa": 1,
+    "sb": 4,
+    "note": null,
+    "winner": "b",
+    "src": "https://laodong.vn/the-thao/truong-dai-hoc-nong-lam-vo-dich-giai-futsal-sinh-vien-tphcm-2025-1608075.ldo",
+    "trich": "Trận chung kết diễn ra với sự góp mặt của chủ nhà Trường Đại học Nông Lâm và Trường Đại học Ngoại ngữ - Tin học TPHCM. … Sang hiệp 2, Trường Đại học Ngoại ngữ - Tin học TPHCM nỗ lực rút ngắn còn 1-2, nhưng đội chủ nhà tiếp tục bùng nổ, ghi thêm 2 bàn để ấn định chiến thắng chung cuộc 4-1."
+   },
+   {
+    "id": "futsal-hcm-2025-bn",
+    "a": {
+     "school": "fpt",
+     "name": "Trường Đại học FPT"
+    },
+    "b": {
+     "school": "annd",
+     "name": "Trường Đại học An ninh nhân dân"
+    },
+    "round": "Tranh hạng ba",
+    "date": null,
+    "sa": 2,
+    "sb": 9,
+    "note": null,
+    "winner": "b",
+    "src": "https://laodong.vn/the-thao/truong-dai-hoc-nong-lam-vo-dich-giai-futsal-sinh-vien-tphcm-2025-1608075.ldo",
+    "trich": "Ở trận tranh hạng 3, Trường Đại học An ninh Nhân dân thắng Trường Đại học FPT 9-2 để giành tấm huy chương đồng."
+   }
+  ]
+ },
+ {
+  "id": "futsal-hn-2024",
+  "name": "Giải futsal sinh viên khu vực Hà Nội 2024",
+  "sport": "futsal",
+  "year": 2024,
+  "matches": [
+   {
+    "id": "futsal-hn-2024-ck",
+    "a": {
+     "school": "tdtt-hn",
+     "name": "Trường Đại học Sư phạm Thể dục Thể thao Hà Nội"
+    },
+    "b": {
+     "school": "uneti",
+     "name": "Trường Đại học Kinh tế - Kỹ thuật Công nghiệp"
+    },
+    "round": "Chung kết",
+    "date": "2024-10-22",
+    "sa": 1,
+    "sb": 2,
+    "note": null,
+    "winner": "b",
+    "src": "https://laodong.vn/ldt/an-choi/tim-ra-nha-vo-dich-giai-futsal-sinh-vien-ha-noi-nam-2024-1411355.ldo",
+    "trich": "Tối 22.10, trận chung kết giải futsal sinh viên khu vực Hà Nội 2024 giữa đội Trường Đại học Sư phạm Thể dục Thể thao Hà Nội và đội Trường Đại học Kinh tế Kỹ thuật Công nghiệp đã diễn ra tại Nhà thi đấu Học viện Nông nghiệp Việt Nam. … Việc tận dụng tốt cơ hội đã giúp thầy trò huấn luyện viên Nguyễn Anh Tuấn đánh bại đối thủ 2-1 để lên ngôi vô địch."
+   }
+  ]
+ },
+ {
+  "id": "futsal-dbscl-2026",
+  "name": "Giải Futsal HDBank Sinh viên khu vực ĐBSCL 2026",
+  "sport": "futsal",
+  "year": 2026,
+  "matches": [
+   {
+    "id": "futsal-dbscl-2026-ck",
+    "a": {
+     "school": "ctu",
+     "name": "Đại học Cần Thơ"
+    },
+    "b": {
+     "school": "nctu",
+     "name": "Trường Đại học Nam Cần Thơ"
+    },
+    "round": "Chung kết",
+    "date": "2026-03-28",
+    "sa": 1,
+    "sb": 3,
+    "note": null,
+    "winner": "b",
+    "src": "https://laodong.vn/ldt/an-choi/truong-dai-hoc-nam-can-tho-vo-dich-giai-futsalhdbank-sinh-vien-dbscl-2026-1676310.ldo",
+    "trich": "Tối 28.3, trận chung kết Giải Futsal HDBank Sinh viên khu vực ĐBSCL năm 2026 giữa đội Đại học Cần Thơ và đội Trường Đại học Nam Cần Thơ diễn ra tại Nhà thi đấu Thể dục Thể thao - Đại học Cần Thơ. … Tuy nhiên, với sự tươi trẻ và đầy đột biến, xử lý tình huống táo bạo, Trường Đại học Nam Cần Thơ đã cân bằng tỉ số và ghi liên tiếp 3 bàn thắng, giành ngôi vô địch mùa giải năm nay với tỉ số 3-1."
+   }
+  ]
+ },
+ {
+  "id": "uec-2022",
+  "name": "Esports sinh viên toàn quốc UEC 2022",
+  "sport": "esports",
+  "year": 2022,
+  "matches": [
+   {
+    "id": "uec-2022-tocchien-ck",
+    "a": {
+     "school": "phenikaa",
+     "name": "Những Chú Hề (NCH) (Đại học Phenikaa)"
+    },
+    "b": {
+     "school": "ueh",
+     "name": "UEH eSports (Đại học Kinh tế TP.HCM)"
+    },
+    "round": "Chung kết Tốc Chiến",
+    "date": "2022-05-08",
+    "sa": null,
+    "sb": null,
+    "note": "UEH thắng sau gần 4 giờ, thể thức BO7",
+    "winner": "b",
+    "src": "https://znews.vn/nghet-tho-tran-tranh-vo-dich-giai-toc-chien-sinh-vien-post1316738.html",
+    "trich": "Hôm 8/5, chung kết bộ môn Liên Minh Huyền Thoại: Tốc Chiến trong khuôn khổ giải thể thao điện tử sinh viên UEC 2022 được tổ chức. Trận đấu theo thể thức BO7 là màn đối đầu giữa UEH eSports - đại diện Đại học Kinh Tế TP.HCM và Những Chú Hề (NCH) với các thành viên đến từ Đại học Phenikaa Hà Nội. … Đại diện TP.HCM lên ngôi vô địch sau cuộc đối đầu kéo dài gần 4 giờ đồng hồ."
+   }
+  ]
+ },
+ {
+  "id": "set-2014",
+  "name": "Esports sinh viên S.E.T 2014",
+  "sport": "esports",
+  "year": 2014,
+  "matches": [
+   {
+    "id": "set-2014-fo3-ck",
+    "a": {
+     "school": "ctu",
+     "name": "Đại học Cần Thơ"
+    },
+    "b": {
+     "school": "hutech",
+     "name": "Đại học Công nghệ TP.HCM"
+    },
+    "round": "Chung kết FIFA Online 3",
+    "date": "2014-05-11",
+    "sa": null,
+    "sb": null,
+    "note": null,
+    "winner": "b",
+    "src": "https://thanhnien.vn/set-2014-can-tho-gianh-cup-lmht-hutech-vo-dich-fo3-1851119220.htm",
+    "trich": "Trong môn FIFA online 3, các \"tuyển thủ\" của 2 trường Đại học Cần Thơ và Đại học Công nghệ TP.HCM đều xuất phát từ đội game 3H, tạo nên một trận chung kết \"nội chiến\". … Kết quả, trường ĐH Công nghệ TP.HCM giành chức Vô địch, ĐH Cần Thơ đoạt giải Nhì."
+   },
+   {
+    "id": "set-2014-lmht-ck",
+    "a": {
+     "school": "stu",
+     "name": "Đại học Công nghệ Sài Gòn"
+    },
+    "b": {
+     "school": "ctu",
+     "name": "Đại học Cần Thơ"
+    },
+    "round": "Chung kết Liên Minh Huyền Thoại",
+    "date": "2014-05-11",
+    "sa": null,
+    "sb": null,
+    "note": null,
+    "winner": "b",
+    "src": "https://thanhnien.vn/set-2014-can-tho-gianh-cup-lmht-hutech-vo-dich-fo3-1851119220.htm",
+    "trich": "Hai đội tuyển Đại học Cần Thơ và Đại học Công nghệ Sài Gòn tranh Chung kết môn LMHT. … Đại học Cần Thơ đoạt cúp Vô địch LMHT tại Giải TTĐT Sinh viên 2014."
+   }
+  ]
+ },
+ {
+  "id": "bc-sv-2023",
+  "name": "Bóng chuyền nữ sinh viên toàn quốc 2023",
+  "sport": "bong-chuyen",
+  "year": 2023,
+  "matches": [
+   {
+    "id": "bc-sv2023-nu-ck",
+    "a": {
+     "school": "dtu",
+     "name": "Đại học Duy Tân"
+    },
+    "b": {
+     "school": "tdtt-dn",
+     "name": "Trường Đại học Thể dục Thể thao Đà Nẵng"
+    },
+    "round": "Chung kết",
+    "date": null,
+    "sa": null,
+    "sb": null,
+    "note": "Duy Tân dẫn 2-0 rồi thua ngược",
+    "winner": "b",
+    "src": "https://thanhnien.vn/doi-tuyen-nu-bong-chuyen-dh-duy-tan-la-a-quan-toan-quoc-2023-185231115153719518.htm",
+    "trich": "Gặp lại \"đối thủ duyên nợ\" là Trường ĐH Thể dục Thể thao Đà Nẵng ở trận đấu cuối cùng của giải đấu với thể thức 5 set (trong khi các trận vòng bảng chỉ đánh 3 set), các cô gái đến từ ĐH Duy Tân đã thi đấu với quyết tâm cao nhất. … Sau khi dẫn trước 2 - 0 ở 2 set đầu, đội tuyển nữ bóng chuyền ĐH Duy Tân đã thua các set đấu sau đó và dừng chân với ngôi vị Á quân tại Giải Bóng chuyền sinh viên toàn quốc 2023."
+   },
+   {
+    "id": "bc-sv2023-nu-bb1",
+    "a": {
+     "school": "dtu",
+     "name": "Đại học Duy Tân"
+    },
+    "b": {
+     "school": "vnua",
+     "name": "Học viện Nông nghiệp Việt Nam"
+    },
+    "round": "Vòng bảng",
+    "date": null,
+    "sa": 2,
+    "sb": 0,
+    "note": null,
+    "winner": "a",
+    "src": "https://thanhnien.vn/doi-tuyen-nu-bong-chuyen-dh-duy-tan-la-a-quan-toan-quoc-2023-185231115153719518.htm",
+    "trich": "Nằm ở bảng B gồm 5 đội, đội tuyển nữ bóng chuyền của ĐH Duy Tân đã thi đấu xuất sắc khi chiến thắng cả 4 đội tuyển ở cùng bảng gồm: Thắng Học viện Nông nghiệp Việt Nam với tỉ số 2 - 0, Thắng ĐH Bách khoa Hà Nội với tỉ số 2 - 0, Thắng Trường ĐH Kinh tế Quốc dân với tỉ số 2 - 1, Thắng Trường ĐH HUTECH Thành phố Hồ Chí Minh (TP.HCM) với tỉ số 2 - 0."
+   },
+   {
+    "id": "bc-sv2023-nu-bb2",
+    "a": {
+     "school": "hust",
+     "name": "Trường Đại học Bách khoa Hà Nội"
+    },
+    "b": {
+     "school": "dtu",
+     "name": "Đại học Duy Tân"
+    },
+    "round": "Vòng bảng",
+    "date": null,
+    "sa": 0,
+    "sb": 2,
+    "note": null,
+    "winner": "b",
+    "src": "https://thanhnien.vn/doi-tuyen-nu-bong-chuyen-dh-duy-tan-la-a-quan-toan-quoc-2023-185231115153719518.htm",
+    "trich": "Nằm ở bảng B gồm 5 đội, đội tuyển nữ bóng chuyền của ĐH Duy Tân đã thi đấu xuất sắc khi chiến thắng cả 4 đội tuyển ở cùng bảng gồm: Thắng Học viện Nông nghiệp Việt Nam với tỉ số 2 - 0, Thắng ĐH Bách khoa Hà Nội với tỉ số 2 - 0, Thắng Trường ĐH Kinh tế Quốc dân với tỉ số 2 - 1, Thắng Trường ĐH HUTECH Thành phố Hồ Chí Minh (TP.HCM) với tỉ số 2 - 0."
+   },
+   {
+    "id": "bc-sv2023-nu-bb3",
+    "a": {
+     "school": "dtu",
+     "name": "Đại học Duy Tân"
+    },
+    "b": {
+     "school": "neu",
+     "name": "Trường Đại học Kinh tế Quốc dân"
+    },
+    "round": "Vòng bảng",
+    "date": null,
+    "sa": 2,
+    "sb": 1,
+    "note": null,
+    "winner": "a",
+    "src": "https://thanhnien.vn/doi-tuyen-nu-bong-chuyen-dh-duy-tan-la-a-quan-toan-quoc-2023-185231115153719518.htm",
+    "trich": "Nằm ở bảng B gồm 5 đội, đội tuyển nữ bóng chuyền của ĐH Duy Tân đã thi đấu xuất sắc khi chiến thắng cả 4 đội tuyển ở cùng bảng gồm: Thắng Học viện Nông nghiệp Việt Nam với tỉ số 2 - 0, Thắng ĐH Bách khoa Hà Nội với tỉ số 2 - 0, Thắng Trường ĐH Kinh tế Quốc dân với tỉ số 2 - 1, Thắng Trường ĐH HUTECH Thành phố Hồ Chí Minh (TP.HCM) với tỉ số 2 - 0."
+   },
+   {
+    "id": "bc-sv2023-nu-bb4",
+    "a": {
+     "school": "dtu",
+     "name": "Đại học Duy Tân"
+    },
+    "b": {
+     "school": "hutech",
+     "name": "Trường Đại học Công nghệ TP.HCM"
+    },
+    "round": "Vòng bảng",
+    "date": null,
+    "sa": 2,
+    "sb": 0,
+    "note": null,
+    "winner": "a",
+    "src": "https://thanhnien.vn/doi-tuyen-nu-bong-chuyen-dh-duy-tan-la-a-quan-toan-quoc-2023-185231115153719518.htm",
+    "trich": "Nằm ở bảng B gồm 5 đội, đội tuyển nữ bóng chuyền của ĐH Duy Tân đã thi đấu xuất sắc khi chiến thắng cả 4 đội tuyển ở cùng bảng gồm: Thắng Học viện Nông nghiệp Việt Nam với tỉ số 2 - 0, Thắng ĐH Bách khoa Hà Nội với tỉ số 2 - 0, Thắng Trường ĐH Kinh tế Quốc dân với tỉ số 2 - 1, Thắng Trường ĐH HUTECH Thành phố Hồ Chí Minh (TP.HCM) với tỉ số 2 - 0."
+   }
+  ]
+ }
+]

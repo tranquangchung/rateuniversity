@@ -1,9 +1,18 @@
 // Lõi dùng chung. Mọi trang import từ đây; KHÔNG tự viết lại các hàm này.
 export const state = { schools: [], byId: new Map(), me: { home: null, ratings: {}, brick: null } };
 
+// Khách mới chưa có cookie: hai lượt gửi song song sẽ thành hai người, tính hai phiếu (#64).
+// Vì vậy các lượt gửi xếp hàng cho tới khi có một lượt thành công (lúc đó cookie đã có).
+let known = false, queue = Promise.resolve();
+async function post(path, body) {
+  const send = () => fetch('/api' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (known) return send();
+  const turn = queue.then(send).then(res => { if (res.ok) known = true; return res; });
+  queue = turn.catch(() => {});
+  return turn;
+}
 export async function api(path, body) {
-  const res = await fetch('/api' + path, body === undefined ? {} : {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const res = body === undefined ? await fetch('/api' + path) : await post(path, body);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || 'Có lỗi xảy ra, bạn thử lại nhé.');
   return data;

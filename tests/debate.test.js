@@ -332,10 +332,6 @@ test('gộp điểm khi khách đăng nhập vào tài khoản cũ; bảng tổn
   const statsAfter = (await newClient(url).get('/api/stats')).json;
   assert.equal(statsAfter.ratings, statsBefore.ratings - 2, '4 phiếu (2 người × 2 trường) gộp còn 2');
   assert.equal(statsAfter.raters, statsBefore.raters - 1, '2 người gộp còn 1 người');
-
-  // lịch sử battle của khách cũng phải chuyển sang tài khoản mới
-  // (không cần kiểm tra sâu, chỉ assurance endpoint không lỗi sau gộp)
-  assert.equal((await g.get('/api/battle')).status, 200);
 });
 
 test('Origin lạ 403; Content-Type sai 415; JSON hỏng 400', async () => {

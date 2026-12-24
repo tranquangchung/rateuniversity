@@ -1,6 +1,6 @@
 # Trường Bạn Trường Tôi
 
-Chấm điểm 214 trường đại học, học viện Việt Nam từ 1 đến 10 trên bản đồ: chọn trường mình, chấm điểm các trường khác, xem xếp hạng, so hai trường, xem "ai yêu ai ghét" trường mình, đấu trường mỗi ngày, bình luận ở Tranh luận, kéo phiếu cho Cúp cộng đồng và Xây trường. Cloudflare Workers + D1, giao diện HTML/CSS/JS thuần, không thư viện theo dõi.
+Chấm điểm 214 trường đại học, học viện Việt Nam từ 1 đến 10 trên bản đồ: chọn trường mình, chấm điểm các trường khác, xem xếp hạng, so hai trường, xem "ai yêu ai ghét" trường mình, bình luận ở Tranh luận, kéo phiếu cho Cúp cộng đồng, đoán kết quả và tự tạo Giải sinh viên, Xây trường. Cloudflare Workers + D1, giao diện HTML/CSS/JS thuần, không thư viện theo dõi.
 Thiết kế và API: `docs/SPEC.md`.
 
 ## Dữ liệu cá nhân

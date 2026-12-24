@@ -3,6 +3,7 @@ import { Fail, vnDay, dayStart, avg, cleanText, nowOf } from './util.js';
 import { handleAuth, currentPerson, createGuest, loginEnabled, devLogin } from './auth.js';
 import { handleShare } from './share.js'; // liên kết Facebook đọc được ở /s/<mã trường>
 import { cupcState, cupcVote } from './cupc.js'; // Cúp cộng đồng: phần này ở src/cupc.js
+import { giaiList, giaiDetail, giaiCreate, giaiAddTran, giaiKetqua, giaiDoan, giaiXoa, giaiBaocao } from './giai.js'; // Giải sinh viên (docs/GIAI_DAU.md): phần này ở src/giai.js
 
 const byId = new Map(SCHOOLS.map(s => [s.id, s]));
 const MIN = 3, GOAL = 10000;
@@ -37,28 +38,6 @@ function median(h) {
   return (at(Math.floor((n + 1) / 2)) + at(Math.floor(n / 2) + 1)) / 2;
 }
 const pairView = (r, k) => ({ school: r[k], avg: avg(r.sum, r.n), count: r.n });
-
-// ---- Đấu trường ----
-function pickPair(day) {
-  let x = 2166136261; for (const c of day) x = Math.imul(x ^ c.charCodeAt(0), 16777619) >>> 0;
-  const rnd = n => { x = (Math.imul(x, 1664525) + 1013904223) >>> 0; return Math.floor(x / 4294967296 * n); };
-  const a = SCHOOLS[rnd(SCHOOLS.length)];
-  const pool = SCHOOLS.filter(s => s.id !== a.id && s.field === a.field && s.region === a.region);
-  const wide = pool.length ? pool : SCHOOLS.filter(s => s.id !== a.id && (s.field === a.field || s.region === a.region));
-  return [a.id, wide[rnd(wide.length)].id];
-}
-async function battle(db, me) {
-  const day = vnDay();
-  let row = await db.prepare('SELECT * FROM battles WHERE day=?').bind(day).first();
-  if (!row) {
-    await db.prepare('INSERT INTO battles(day,a,b) VALUES(?,?,?) ON CONFLICT DO NOTHING').bind(day, ...pickPair(day)).run();
-    row = await db.prepare('SELECT * FROM battles WHERE day=?').bind(day).first();
-  }
-  const mine = me && await db.prepare('SELECT side FROM battle_votes WHERE person=? AND day=?').bind(me.id, day).first();
-  const hist = await all(db.prepare('SELECT * FROM battles WHERE day<? ORDER BY day DESC LIMIT 7').bind(day));
-  const v = r => ({ date: r.day, a: r.a, b: r.b, votesA: r.va, votesB: r.vb });
-  return { ...v(row), mine: mine?.side ?? null, endsAt: new Date(dayStart(day) + 86400e3).toISOString(), history: hist.filter(r => byId.has(r.a) && byId.has(r.b)).map(v) };
-}
 
 // ---- Gạch ----
 async function brickState(db, me) {
@@ -99,9 +78,11 @@ function spamFlags(rows) { // số dài / không dấu / trùng nội dung với
 async function listPosts(db, me, q) {
   const sort = q.get('sort') || 'hot', limit = Math.min(50, Math.max(1, parseInt(q.get('limit')) || 20));
   const before = Math.max(0, parseInt(q.get('before')) || 0), school = q.get('school'); if (school) need(school);
+  const home = q.get('home'); if (home) need(home); // lọc theo trường người viết (trang Yêu/chê)
   if (sort === 'mine' && !me) return { posts: [], next: null };
   const where = ['p.hidden=0', 'p.parent IS NULL'], args = [];
   if (school) { where.push('p.school=?'); args.push(school); }
+  if (home) { where.push('p.home=?'); args.push(home); }
   if (sort === 'mine') { where.push('(p.person=? OR p.id IN(SELECT parent FROM posts WHERE person=? AND hidden=0 AND parent IS NOT NULL))'); args.push(me.id, me.id); }
   const isHot = sort === 'hot'; // nổi: xếp trong 200 bài mới nhất, before = vị trí; còn lại before = id
   if (!isHot && before) { where.push('p.id<?'); args.push(before); }
@@ -154,13 +135,15 @@ async function get(path, q, me, env, url) {
     const f = ['region', 'province', 'type', 'field'].filter(k => q.get(k));
     return { items: ranked(await agg(db), q.get('sort') || 'top', s => f.every(k => s[k] === q.get(k))), minVotes: MIN };
   }
-  if (path === '/battle') return battle(db, me);
   if (path === '/builds') return { goal: GOAL, items: (await all(db.prepare('SELECT school,bricks,builders FROM brick_agg ORDER BY bricks DESC,school'))).filter(r => byId.has(r.school)), mine: await brickState(db, me) };
   if (path === '/cup') {
     const rows = await all(db.prepare('SELECT * FROM cup_agg ORDER BY wins DESC,finals DESC'));
     return { plays: rows.reduce((a, r) => a + r.wins, 0), champions: rows.filter(r => r.wins > 0 && byId.has(r.school)).slice(0, 20) };
   }
   if (path === '/cupc') return cupcState(db, me, env); // Cúp cộng đồng (docs/CUP.md)
+  if (path === '/giai') return giaiList(db, me, env, q); // Giải sinh viên (docs/GIAI_DAU.md)
+  const gd = path.match(/^\/giai\/([A-Za-z0-9-]{1,80})$/);
+  if (gd) return giaiDetail(db, me, env, gd[1], q.get('mo'));
   if (path === '/posts') return listPosts(db, me, q);
   if (path === '/compare') {
     const a = need(q.get('a')), b = need(q.get('b')), m = await agg(db);
@@ -181,7 +164,7 @@ async function get(path, q, me, env, url) {
     return { lovedBy, hatedBy, loves, hates, mutual };
   }
   if (path === '/mystats') {
-    const empty = { count: 0, average: null, histogram: Array(10).fill(0), topRated: [], lowRated: [], byRegion: [], harsh: null, battles: 0, bricks: 0, posts: 0, streak: 0 };
+    const empty = { count: 0, average: null, histogram: Array(10).fill(0), topRated: [], lowRated: [], byRegion: [], harsh: null, bricks: 0, posts: 0, streak: 0 };
     if (!me) return empty;
     const rs = (await all(db.prepare('SELECT school,score FROM ratings WHERE person=?').bind(me.id))).filter(r => byId.has(r.school)), m = await agg(db);
     const cnt = async (t, x = '') => (await db.prepare(`SELECT COUNT(*) n FROM ${t} WHERE person=? ${x}`).bind(me.id).first()).n;
@@ -192,7 +175,7 @@ async function get(path, q, me, env, url) {
     const mean = k => Math.round(others.reduce((a, x) => a + x[k], 0) / others.length * 10) / 10;
     return { ...empty, count: rs.length, average: avg(sum, rs.length), histogram: h, topRated: s.slice(0, Math.min(5, Math.ceil(s.length / 2))), lowRated: s.slice(Math.ceil(s.length / 2)).slice(-5).reverse(),
       byRegion: ['bac', 'trung', 'nam'].flatMap(g => { const l = rs.filter(r => byId.get(r.school).region === g); return l.length ? [{ region: g, avg: avg(l.reduce((a, r) => a + r.score, 0), l.length), count: l.length }] : []; }),
-      harsh: others.length ? { mine: mean('mine'), crowd: mean('crowd'), count: others.length } : null, battles: await cnt('battle_votes'), bricks: await cnt('bricks'), posts: await cnt('posts', 'AND hidden=0'), streak: (await brickState(db, me)).streak };
+      harsh: others.length ? { mine: mean('mine'), crowd: mean('crowd'), count: others.length } : null, bricks: await cnt('bricks'), posts: await cnt('posts', 'AND hidden=0'), streak: (await brickState(db, me)).streak };
   }
   const sm = path.match(/^\/school\/([a-z0-9-]+)$/);
   if (sm && byId.has(sm[1])) {
@@ -237,13 +220,16 @@ async function post(path, body, me, env) {
     const above = total > 1 ? Math.round(hh.slice(score).reduce((p, c) => p + c, 0) / (total - 1) * 100) : null;
     return { avg: avg(a.sum, a.n), count: a.n, post: note, below, above };
   }
-  if (path === '/battle/vote') {
-    if (!['a', 'b'].includes(body.side)) throw new Fail(400, 'Bạn chọn một trong hai trường nhé.');
-    await battle(db, me);
-    await db.prepare('INSERT INTO battle_votes VALUES(?,?,?) ON CONFLICT(person,day) DO UPDATE SET side=excluded.side').bind(me.id, day, body.side).run();
-    return battle(db, me);
-  }
   if (path === '/cupc/vote') return cupcVote(db, me, env, body); // Cúp cộng đồng: bầu/đổi phiếu — khách cũng được
+  if (path === '/giai') return giaiCreate(db, me, env, body); // Giải sinh viên: tạo giải
+  if (path === '/giai/doan') return giaiDoan(db, me, env, body); // đoán/bầu — khách cũng được
+  const gp = path.match(/^\/giai\/([^/]+)\/(tran|ketqua|xoa|baocao)$/);
+  if (gp) {
+    if (gp[2] === 'baocao') return giaiBaocao(db, me, env, gp[1]); // báo cáo mở cho cả khách
+    if (gp[2] === 'tran') return giaiAddTran(db, me, env, gp[1], body);
+    if (gp[2] === 'ketqua') return giaiKetqua(db, me, env, gp[1], body);
+    return giaiXoa(db, me, env, gp[1]);
+  }
   if (path === '/brick') {
     const id = need(body.school);
     const r = await db.prepare('INSERT INTO bricks VALUES(?,?,?) ON CONFLICT DO NOTHING').bind(me.id, day, id).run();
@@ -275,6 +261,8 @@ async function post(path, body, me, env) {
   throw new Fail(404, 'Không tìm thấy.');
 }
 const NEEDS_LOGIN = /^\/(nick|posts)(\/|$)/;
+// Giải: tạo/thêm trận/nhập kết quả/xoá cần đăng nhập; đoán và báo cáo thì mở cho khách (nhánh riêng dưới).
+const GIAI_LOGIN = /^\/giai$|^\/giai\/\d+\/(tran|ketqua|xoa)$/;
 const REPORT_RE = /^\/posts\/\d{1,12}\/report$/; // ngoại lệ của NEEDS_LOGIN — báo cáo không cần đăng nhập
 
 async function readBody(req) {
@@ -302,7 +290,7 @@ export default {
       const path = url.pathname.slice(4); let me = await currentPerson(req, env);
       if (req.method === 'GET') return Response.json(await get(path, url.searchParams, me, env, url), { headers });
       const body = await readBody(req);
-      if (NEEDS_LOGIN.test(path) && !REPORT_RE.test(path)) login(me); // REPORT_RE: khách được báo cáo bài rác
+      if ((NEEDS_LOGIN.test(path) || GIAI_LOGIN.test(path)) && !REPORT_RE.test(path)) login(me); // REPORT_RE: khách được báo cáo bài rác
       if (!me) { const g = await createGuest(req, env, url); me = g.person; headers['Set-Cookie'] = g.setCookie; }
       return Response.json(await post(path, body, me, env), { headers });
     } catch (e) {

@@ -17,3 +17,12 @@ test('mỗi trường có tệp logo và được core.js nhận ra', async () =
   assert.deepEqual(schools.filter(s => !ids.has(s.id)).map(s => s.id), [], 'thiếu trong LOGO_IDS');
   assert.equal(ids.size, schools.length);
 });
+
+test('biểu tượng ở thẻ bài viết tự mang kích thước, không trông vào CSS của từng trang (#63)', async () => {
+  const src = await readFile(path.join(ROOT, 'public/js/pages/debate.js'), 'utf8');
+  const icon = src.match(/const ICON = (\{.*\});/);
+  assert.ok(icon, 'không thấy ICON');
+  const a = new Function(`return ${icon[1]}`)();
+  assert.ok(a.width > 0 && a.width <= 24 && a.height === a.width && a.fill === 'none');
+  assert.match(src, /svgEl = .*Object\.entries\(ICON\)/);
+});

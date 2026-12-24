@@ -37,10 +37,10 @@ export default async function mapPage(el) {
   let currentId = null;
   let saving = false;
   let locked = false; // khoá nút điểm một nhịp sau khi chấm, để chạm nhanh không chấm nhầm trường kế
-  let duel = null;
+  let cupc = null; // trạng thái Cúp cộng đồng cho thẻ "Cúp hôm nay"
   // stats khai báo Ở ĐÂY — loadLive chạy ngay sau khi dựng DOM mà renderLive
   // đọc stats; khai báo phía dưới là dính TDZ (bài học với markerRadius bên dưới).
-  let stats = null;
+  let stats = null, statsSeq = 0;
   let asked = false;
   try { asked = !!localStorage.getItem('rftt-asked'); } catch { /* bỏ qua */ }
   let asking = !asked && !(state.me && (state.me.home || Object.keys(state.me.ratings || {}).length)) && state.schools.length > 0;
@@ -642,7 +642,7 @@ export default async function mapPage(el) {
       const next = firstUnrated(s);
       if (next) { autoNext = true; history.push(s.id); setCurrent(next.id); }
       else { autoNext = false; renderCur(); toast(`Bạn đã chấm hết ${fmt(state.schools.length)} trường. Cảm ơn bạn!`); }
-      renderLive();
+      renderLive(); reloadStats();
     } catch (err) { if (!dead) toast(err.message); }
     finally {
       saving = false;
@@ -663,7 +663,7 @@ export default async function mapPage(el) {
       if (dead) return; // rời trang giữa lúc rút điểm — không đụng map/DOM đã gỡ
       doneRow.hidden = true; if (history[history.length - 1] === id) history.pop();
       autoNext = false;
-      setCurrent(id); renderLive();
+      setCurrent(id); renderLive(); reloadStats();
       toast(before == null ? `Đã bỏ điểm của ${state.byId.get(id).short}.` : `${state.byId.get(id).short} trở lại ${before} điểm.`);
     } catch (err) { if (!dead) toast(err.message); }
     finally {
@@ -794,12 +794,17 @@ export default async function mapPage(el) {
       h('span', { class: 'p-map-livesub' }, n
         ? 'Chưa trường nào đủ 3 lượt — bạn mở hàng đi!'
         : 'Chưa ai chấm — bạn mở hàng đi!')));
-    const sa = duel && state.byId.get(duel.a), sb = duel && state.byId.get(duel.b);
-    // chưa bầu thì không lộ tỉ số, đúng như lời hứa ở trang Đấu trường
-    if (sa && sb) parts.push(h('a', { class: 'p-map-livecard', href: '#/dau-truong' },
-      h('span', { class: 'p-map-livetag' }, 'Đấu trường hôm nay'),
+    // Thẻ Cúp hôm nay (thay thẻ Đấu trường đã bỏ) — trận đang mở phiếu gần nhất,
+    // ưu tiên trận mình đã bầu; bấm vào sang trang Cúp.
+    const cm = cupc && (cupc.todays.find(t => t.mine) || cupc.todays[0]);
+    const sa = cm && state.byId.get(cm.a), sb = cm && state.byId.get(cm.b);
+    if (sa && sb) parts.push(h('a', { class: 'p-map-livecard', href: '#/cup' },
+      h('span', { class: 'p-map-livetag' }, 'Cúp hôm nay'),
       h('span', { class: 'p-map-livebody' }, crest(sa, 'sm'), h('span', { class: 'p-map-livevs' }, 'vs'), crest(sb, 'sm')),
-      h('span', { class: 'p-map-livesub' }, duel.mine ? `Tỉ số ${fmt(duel.votesA)}–${fmt(duel.votesB)} — chạm để đổi phiếu` : 'Bầu một bên — vào bỏ phiếu đi')));
+      h('span', { class: 'p-map-livesub' }, cm.mine ? `Phiếu của bạn: ${(cm.mine === 'a' ? sa : sb).short} — chạm để đổi` : `${fmt(cupc.todays.length)} trận đang mở phiếu — vào bầu đi`)));
+    else if (cupc) parts.push(h('a', { class: 'p-map-livecard', href: '#/cup' },
+      h('span', { class: 'p-map-livetag' }, 'Cúp hôm nay'),
+      h('span', { class: 'p-map-livesub' }, 'Vào xem Cúp cộng đồng đang bầu trận gì')));
     parts.push(h('div', { class: 'p-map-livecard' },
       h('span', { class: 'p-map-livetag' }, 'Cộng đồng'),
       h('span', { class: 'p-map-livebody' }, h('span', { class: 'p-map-livenum num' }, fmt(n)), h('span', { class: 'p-map-livesub' }, 'lượt chấm')),
@@ -808,10 +813,17 @@ export default async function mapPage(el) {
   }
   async function loadLive() {
     renderLive();
-    const [d, st] = await Promise.all([api('/battle').catch(() => null), api('/stats').catch(() => null)]);
+    const [d, st] = await Promise.all([api('/cupc').catch(() => null), api('/stats').catch(() => null)]);
     if (dead) return; // số liệu về khi trang đã rời — không renderLive lên DOM đã gỡ
-    duel = d; stats = st;
+    cupc = d; stats = st;
     renderLive();
+  }
+
+  // Người mới chấm lượt đầu thì "N người chấm" cũng phải nhích (#62); chỉ nhận trả lời của lượt gọi cuối.
+  async function reloadStats() {
+    const seq = ++statsSeq, st = await api('/stats').catch(() => null);
+    if (dead || !st || seq !== statsSeq) return;
+    stats = st; renderLive();
   }
 
   /* ---------- bàn phím: 1–9, 0 = 10; không bắt khi đang gõ ---------- */

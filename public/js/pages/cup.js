@@ -32,6 +32,7 @@ function trophy() {
   return s;
 }
 import { shareCupRow, shareRow } from '../shareui.js';
+import { switchBar } from './giai.js'; // công tắc "Cúp tuần này | Giải sinh viên" dùng chung
 
 const STAGE_DAYS = { r16: 3, qf: 4, sf: 5, f: 6 };
 const STAGES = [
@@ -78,6 +79,7 @@ export default async function (el, params, query) {
   const tab = TABS.some(([k]) => k === (query && query.get('tab'))) ? query.get('tab') : 'hom-nay';
 
   const root = h('div', { class: 'p-cup page p-cupc' },
+    switchBar('cup'),
     h('header', {},
       h('h1', {}, 'Cúp cộng đồng'),
       // giới thiệu còn một dòng trên điện thoại — câu thứ hai (.p-cupc-intro2)

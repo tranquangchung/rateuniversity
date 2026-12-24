@@ -12,8 +12,8 @@ const routes = {
   'so-sanh': { title: 'So sánh trường', nav: '#/so-sanh', page: './pages/compare.js' },
   'doi-thu': { title: 'Ai yêu, ai ghét trường bạn?', nav: '#/doi-thu', page: './pages/rivals.js' },
   'toi': { title: 'Học bạ của tôi', nav: '#/toi', page: './pages/mystats.js' },
-  'dau-truong': { title: 'Đấu trường', nav: '#/dau-truong', page: './pages/battle.js' },
   'cup': { title: 'Cúp cộng đồng', nav: '#/cup', page: './pages/cup.js' },
+  'giai': { title: 'Giải sinh viên', nav: '#/giai', page: './pages/giai.js' },
   'tranh-luan': { title: 'Tranh luận', nav: '#/tranh-luan', page: './pages/debate.js' },
   'xay-truong': { title: 'Xây trường', nav: '#/xay-truong', page: './pages/build.js' },
 };
@@ -51,6 +51,8 @@ async function render() {
   hideToast(); // chuyển trang là tắt thông báo còn sót của trang trước
   const { segs, query } = parseHash();
   const name = segs[0] || '';
+  // Link cũ #/dau-truong (Đấu trường đã bỏ) chuyển thẳng sang Cúp — phiếu bầu đã về đó.
+  if (name === 'dau-truong') { location.replace('#/cup'); return; }
   const route = Object.prototype.hasOwnProperty.call(routes, name) ? routes[name] : null;
 
   // Thanh trên và thanh tab dưới cùng hiển thị mục đang mở giống nhau (mỗi breakpoints một thanh hiện).

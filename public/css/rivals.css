@@ -14,7 +14,6 @@
 /* Dưới 10 lượt chấm — điểm tô mờ, số lượt hiện in đậm để thấy độ mỏng của mẫu */
 .p-rivals .mark.weak{opacity:.45;filter:grayscale(.6)}
 .p-rivals .p-riv-count{font-weight:700}
-.p-rivals .p-riv-weak{flex-basis:100%}
 /* Khung "chưa có dữ liệu" gộp — một khung duy nhất kèm nút rủ bạn chấm */
 .p-rivals .p-riv-nodata{text-align:center;gap:10px;padding:28px 20px}
 .p-rivals .p-riv-nodata-row{justify-content:center;gap:10px;flex-wrap:wrap}
@@ -23,3 +22,14 @@
 .p-rivals .p-riv-quick-row{justify-content:center;gap:10px;flex-wrap:wrap}
 .p-rivals .p-riv-quick-btn{gap:7px;padding:8px 14px;font-size:.9rem}
 .p-rivals .p-riv-quick-btn .crest{width:26px;height:26px}
+/* Khu "Sinh viên nói gì" duy nhất dưới 4 thẻ — 2 nút chuyển chiều + danh sách + MỘT nút viết */
+.p-rivals .p-riv-talk{gap:8px}
+.p-rivals .p-riv-talk-tabs{gap:8px;flex-wrap:wrap}
+.p-rivals .p-riv-talk-list{gap:8px}
+.p-rivals .p-riv-talk-item{gap:3px}
+.p-rivals .p-riv-talk-item .p-debate-post{padding:8px 10px}
+/* nhãn nhỏ "X chấm HUST 1,7" và "Về <trường>" bấm được trên mỗi bài */
+.p-rivals .p-riv-cmt-score{color:var(--muted);font-weight:600}
+.p-rivals .p-riv-cmt-about a{text-decoration:none;font-weight:600}
+.p-rivals .p-riv-cmt-about a:hover{text-decoration:underline}
+.p-rivals .p-riv-talk-foot{gap:8px;flex-wrap:wrap}

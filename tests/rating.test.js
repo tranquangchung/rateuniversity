@@ -249,7 +249,6 @@ test('GET /api/mystats: khách nhận cấu trúc rỗng; người đã chấm n
   assert.deepEqual(g.lowRated, []);
   assert.deepEqual(g.byRegion, []);
   assert.equal(g.harsh, null);
-  assert.equal(g.battles, 0);
   assert.equal(g.bricks, 0);
   assert.equal(g.posts, 0);
   assert.equal(g.streak, 0);

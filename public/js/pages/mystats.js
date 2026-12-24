@@ -411,9 +411,9 @@ export default async function (el, params, query) {
   const statTile = (label, value) => h('div', { class: 'p-mystats-tile' },
     h('span', { class: 'num p-mystats-tile-num' }, fmt(value || 0)),
     h('span', { class: 'muted small' }, label));
-  // Không khoe số 0 — ô nào bằng 0 thì ẩn; cả bốn ô đều 0 thì thay bằng lời mời.
+  // Không khoe số 0 — ô nào bằng 0 thì ẩn; tất cả ô đều 0 thì thay bằng lời mời.
   // số bài tranh luận chỉ hiện khi đang đăng nhập — khách (vừa đăng xuất) không thấy số bài của người trước
-  const tileData = [['Chuỗi ngày góp gạch', d.streak], ['Trận đấu đã tham gia', d.battles],
+  const tileData = [['Chuỗi ngày góp gạch', d.streak],
     ['Viên gạch đã góp', d.bricks],
     ...(state.me && state.me.user ? [['Bài tranh luận đã viết', d.posts]] : [])].filter(([, v]) => v);
   const tilesBox = tileData.length

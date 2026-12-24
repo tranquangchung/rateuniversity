@@ -24,10 +24,14 @@
 .p-map-lgbtn{display:none}
 .p-map-lg{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;color:var(--muted)}
 .p-map-sw{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);display:inline-block;flex:none}
+/* Hai vòng chỉ ý trong chú giải: vòng trường của bạn / đang chấm — khớp vòng vẽ trên chấm */
+.p-map-sw.p-map-ring-home{border:3px solid #d9a520;background:transparent}
+.p-map-sw.p-map-ring-cur{border:3px solid var(--red);background:transparent}
 
 /* Khung bản đồ — điện thoại CAO TỐI THIỂU 320px, khung nhìn fitAll lúc khởi
    động thấy trọn đất nước. */
 .p-map-canvas{position:relative;height:clamp(320px,33vh,340px);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--sea)}
+.p-map-loading{position:absolute;inset:84px 0 auto;margin:0;text-align:center;color:var(--muted);z-index:500;pointer-events:none}
 @media (min-width:920px){
   /* 298px = khung trang tính cả hàng "chuyện đang diễn ra" thêm trên đầu cột trái */
   .p-map-canvas{height:calc(100vh - 298px);min-height:460px;max-height:860px}
@@ -74,8 +78,10 @@
   /* Chú giải thu vào nút "?" góc trái-trên bản đồ; bảng chú giải nổi trong
      canvas, mặc định ẩn — có .lg-open (bấm "?") mới hiện, giải phóng chiều dọc */
   .p-map-lgbtn{display:inline-flex;position:absolute;top:10px;left:10px;z-index:1000;width:40px;height:40px;justify-content:center;align-items:center;font-weight:800}
-  .p-map-canvas .p-map-legend{display:none}
-  .p-map-canvas.lg-open .p-map-legend{display:flex;position:absolute;top:58px;left:10px;z-index:1000;flex-direction:column;align-items:flex-start;gap:6px;max-width:min(280px,calc(100% - 20px));background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;box-shadow:0 6px 18px rgba(20,14,50,.18)}
+  /* Chú giải ẩn mặc định; bấm "?" hiện card gọn ngay trên khung bản đồ (in-flow
+     trong cột trái) — đủ 5 dòng ý nghĩa, không absolute trong khung overflow:hidden */
+  .p-map-left .p-map-legend{display:none}
+  .p-map-left.lg-open .p-map-legend{display:flex;flex-direction:column;align-items:flex-start;gap:5px;border:1px solid var(--line);border-radius:var(--r);background:var(--sheet);padding:8px 10px}
 }
 .p-map .p-map-schooltip{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:none;padding:2px 8px;color:var(--ink);font-size:.8rem;font-weight:600}
 
@@ -84,9 +90,10 @@
 .p-map .leaflet-marker-icon.p-map-cluster{border:0}
 .p-map-count{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--paper)}
 
-/* Tên tỉnh chỉ hiện khi zoom ≥ 8 */
+/* Tên tỉnh hiện sau ~2 bậc zoom so với lần fit cả nước (map.js đặt class p-map-zlab);
+   nhãn nằm trong pane provpane (z 450) dưới marker trường (z 600) nên không đè số cụm */
 .p-map .p-map-provtip{display:none}
-.p-map.p-map-z8 .p-map-provtip{display:block}
+.p-map.p-map-zlab .p-map-provtip{display:block}
 
 /* Bảng chấm điểm */
 .p-map-panel{position:relative;display:grid;gap:10px;align-content:start}
@@ -94,6 +101,9 @@
   .p-map-panel{position:sticky;top:84px;gap:12px}
 }
 .p-map-cur a{font-weight:700;color:var(--ink);text-decoration:none}
+/* Nhãn "Trường tiếp theo" — sau khi bấm điểm bản đồ tự chuyển sang trường kế,
+   nhãn ngắn cho biết vì sao tên vừa đổi mà không kịp bấm */
+.p-map .p-map-nexttag{display:block;width:fit-content;font-size:.66rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--red);margin-bottom:1px}
 .p-map-cur a:hover{text-decoration:underline}
 .p-map-scorebox{display:grid;justify-items:center;gap:2px;margin-left:auto;min-width:58px}
 
@@ -191,7 +201,10 @@
 .p-map-invite{grid-column:1/-1}
 .p-map-cur>.empty{grid-column:1/-1}
 .p-map-name{height:4.05em;display:flex;align-items:center;line-height:1.35}
+/* có nhãn "Trường tiếp theo" thì xếp dọc: nhãn trên, tên tối đa 2 dòng bên dưới */
+.p-map-name:has(.p-map-nexttag){flex-direction:column;align-items:flex-start;justify-content:center}
 .p-map-name a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.p-map-name:has(.p-map-nexttag) a{-webkit-line-clamp:2}
 .p-map-meta{grid-column:1/-1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Panel hẹp ở desktop — white-space:nowrap cộng clamp 2 dòng ở trên cắt cụt
    cả câu "Đã chấm …" lẫn câu nói vui giữa chừng. Cho hàng được xuống dòng: span nào

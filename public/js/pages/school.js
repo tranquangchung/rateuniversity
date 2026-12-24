@@ -53,10 +53,17 @@ export default async function (el, params, query) {
   }
 
   // Hai hộp nhúng (xây trường, tranh luận) tạo một lần; module hỏng thì để nguyên ẩn.
+  // Hộp xây chỉ bỏ ẩn SAU khi buildBox đã vẽ xong nội dung: buildBox chờ gọi
+  // /builds mới render, mà ẩn-bỏ ngay từ đầu thì trong lúc chờ hiện ra một thẻ
+  // trắng rỗng giữa hàng nút chia sẻ và ô soạn tranh luận.
   const buildSheet = h('div', { class: 'sheet stack', hidden: true });
   const debateSheet = h('div', { class: 'sheet stack', hidden: true });
-  import('./build.js').then(m => { m.buildBox(buildSheet, id, { onBrick: refresh }); buildSheet.hidden = false; }).catch(() => { /* chưa có build.js */ });
+  import('./build.js').then(async m => { await m.buildBox(buildSheet, id, { onBrick: refresh }); buildSheet.hidden = false; }).catch(() => { /* chưa có build.js */ });
   import('./debate.js').then(m => { m.debateBox(debateSheet, id); debateSheet.hidden = false; }).catch(() => { /* chưa có debate.js */ });
+
+  // Câu khen của lượt chấm gần nhất (toast một dòng trên điện thoại không đủ chỗ hiện
+  // trọn câu so sánh) — giữ lại để in bền xuống thẻ chấm sau khi refresh.
+  const lastCheer = new Map();
 
   async function refresh() {
     if (!root.firstChild) root.append(h('div', { class: 'sheet empty' }, 'Đang tải hồ sơ trường…'));
@@ -102,7 +109,9 @@ export default async function (el, params, query) {
         onclick: act(async () => {
           const r = await rate(id, n);
           // Câu nói vui theo điểm + so với người chấm khác.
-          toast(`Cảm ơn bạn đã chấm ${n} điểm cho ${s.short}. ${cheer(n, r.below, r.above)}`);
+          const line = cheer(n, r.below, r.above);
+          lastCheer.set(id, line);
+          toast(`Cảm ơn bạn đã chấm ${n} điểm cho ${s.short}. ${line}`);
           await refresh();
         }),
       }, String(n)));
@@ -112,7 +121,9 @@ export default async function (el, params, query) {
       h('p', { class: 'muted small' }, 'Thang 1 (quá tệ) đến 10 (tuyệt vời). Bấm một ô số là xong, không cần đăng nhập. Mỗi người chỉ tính một điểm gần nhất cho mỗi trường.'),
       btns,
       mine != null ? h('div', { class: 'row small' }, 'Bạn đã chấm:', scoreMark(mine),
-        h('button', { class: 'btn', type: 'button', onclick: act(async () => { await unrate(id); toast(`Đã bỏ điểm của ${s.short}.`); await refresh(); }) }, 'Bỏ điểm này')) : null);
+        h('button', { class: 'btn', type: 'button', onclick: act(async () => { await unrate(id); toast(`Đã bỏ điểm của ${s.short}.`); await refresh(); }) }, 'Bỏ điểm này')) : null,
+      // Câu khen in bền dưới nút (xuống dòng trọn câu) — điện thoại toast một dòng không đủ chỗ.
+      mine != null && lastCheer.has(id) ? h('p', { class: 'muted small' }, lastCheer.get(id)) : null);
 
     // ----- Phân bố điểm -----
     const statsBody = !s.count

@@ -48,10 +48,11 @@ textarea.input{min-height:88px;resize:vertical}
 .crest.logo img{width:100%;height:100%;object-fit:contain;display:block}
 .list{list-style:none;margin:0;padding:0}.list>li{border-top:1px solid var(--grid)}.list>li:first-child{border-top:0}
 .empty{padding:28px 12px;text-align:center;color:var(--muted)}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:var(--r);z-index:3000;width:max-content;max-width:calc(100vw - 32px);overflow-wrap:anywhere}
+/* máy tính: góc phải dưới — giữa dưới từng che nút "Cả nước" + dòng ghi nguồn bản đồ */
+#toast{position:fixed;right:24px;bottom:24px;background:var(--ink);color:#fff;padding:10px 18px;border-radius:var(--r);z-index:3000;width:max-content;max-width:calc(100vw - 32px);overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-/* Điện thoại: toast nổi phía trên thanh tab dưới, không che đầu trang cũng không che nút cuối trang */
-@media (max-width:720px){#toast{bottom:calc(var(--bar-h) + env(safe-area-inset-bottom,0px) + 12px)}}
+/* Điện thoại: toast nổi sát trên thanh tab dưới, câu dài xuống dòng — không che đầu trang cũng không che nút cuối trang */
+@media (max-width:720px){#toast{left:50%;right:auto;transform:translateX(-50%);bottom:calc(var(--bar-h) + env(safe-area-inset-bottom,0px) + 12px)}}
 
 /* Ô chọn trường: danh sách gợi ý */
 .picker{position:relative}

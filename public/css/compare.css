@@ -27,6 +27,8 @@
 /* Nút đổi chỗ tròn nhỏ giữa hai ô; ô thắng nổi bật; cặp gợi ý một chạm */
 .p-compare .p-cmp-swap{width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;font-size:1.15rem;justify-self:center}
 .p-compare .cmp-short{display:none}
+/* tên đọc được dưới mã ngắn — desktop đã có tên đầy đủ nên ẩn, điện thoại hiện ở khối ≤720px */
+.p-compare .cmp-sub{display:none}
 .p-compare .p-cmp-win{border-color:var(--ink);background:var(--ink-soft);box-shadow:0 0 0 1px var(--ink)}
 .p-compare .p-cmp-wintag{justify-self:center;border-radius:999px;background:var(--ink);color:#fff;font-size:.72rem;font-weight:700;padding:2px 10px;white-space:nowrap}
 .p-compare .p-cmp-sugg-row{gap:8px}
@@ -40,6 +42,7 @@
   .p-compare .p-cmp-card h2{font-size:.98rem}
   .p-compare .cmp-full{display:none}
   .p-compare .cmp-short{display:inline}
+  .p-compare .cmp-sub{display:block;font-size:.72rem;font-weight:600;color:var(--muted);line-height:1.25;margin-top:2px;overflow-wrap:anywhere}
   .p-compare .p-cmp-prov,.p-compare .p-cmp-cwarn{display:none}
   .p-compare .mark.big{font-size:2rem}
 }

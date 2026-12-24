@@ -7,6 +7,7 @@
 /* Nút "Lọc": desktop ẩn (4 ô luôn hiện), ≤720px hiện cạnh ô tìm kiếm */
 .p-rankings .p-rank-filterbtn{display:none;flex:none}
 .p-rankings .p-rank-tabs{flex-wrap:wrap}
+.p-rankings .p-rank-hint{margin:6px 2px 0}
 .p-rankings .p-rank-row{display:grid;grid-template-columns:2.4em 40px minmax(0,1fr) auto;grid-template-areas:"pos crest name side";gap:4px 10px;align-items:center;padding:9px 2px}
 .p-rankings .p-rank-pos{grid-area:pos;font-weight:800;color:var(--ink);text-align:right}
 .p-rankings .p-rank-row .crest{grid-area:crest}

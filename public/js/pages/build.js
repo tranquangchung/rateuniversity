@@ -125,7 +125,8 @@ export async function buildBox(el, schoolId, opts = {}) {
       h('div', { class: 'p-build-track', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': goal, 'aria-valuenow': Math.min(bricks, goal),
         'aria-label': `Tiến độ xây trường ${school ? school.name : ''}` },
         h('div', { class: 'p-build-fill', style: { width: pct.toFixed(1) + '%' } }),
-        h('span', { class: 'p-build-pct num' }, fmtPct(pct))),
+        // có gạch mà làm tròn ra 0% thì ghi "<1%" — số gạch thật đã hiện ở dòng trên
+        h('span', { class: 'p-build-pct num' }, bricks > 0 && pct < 1 ? '<1%' : fmtPct(pct))),
       schoolSvg(stage),
       steps,
       h('p', { class: 'small muted p-build-next' },

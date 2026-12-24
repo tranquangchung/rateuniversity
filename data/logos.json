@@ -842,8 +842,9 @@
   },
   "tbu": {
    "source": "web",
-   "page": "https://tbu.edu.vn/",
-   "checked": "2026-12-22"
+   "page": "https://haitrieu.com/blogs/vector-logo-truong-dai-hoc-thai-binh-tbu/",
+   "checked": "2026-12-24",
+   "doi_chieu": "khớp logo trên trang của trường 2026-12-24"
   },
   "qbu": {
    "source": "web",
@@ -997,8 +998,9 @@
   },
   "siu": {
    "source": "web",
-   "page": "https://siu.edu.vn/",
-   "checked": "2026-12-22"
+   "page": "https://haitrieu.com/blogs/vector-logo-truong-dai-hoc-quoc-te-sai-gon-siu/",
+   "checked": "2026-12-24",
+   "doi_chieu": "khớp logo trên trang của trường 2026-12-24"
   },
   "vnufa": {
    "source": "web",
@@ -1064,35 +1066,169 @@
    "page": "https://www.uit.edu.vn/",
    "checked": "2026-12-22",
    "doi_chieu": "trang chủ 2026-12-22"
+  },
+  "hanu": {
+   "source": "web",
+   "page": "https://www.hanu.edu.vn/",
+   "checked": "2026-12-24",
+   "doi_chieu": "trang chủ 2026-12-24"
+  },
+  "hueuni-kh": {
+   "source": "web",
+   "page": "https://husc.edu.vn/",
+   "checked": "2026-12-24",
+   "doi_chieu": "trang chủ 2026-12-24"
+  },
+  "ump-hn": {
+   "source": "web",
+   "page": "https://ump.vnu.edu.vn/",
+   "checked": "2026-12-24",
+   "doi_chieu": "trang chủ 2026-12-24"
+  },
+  "pyu": {
+   "source": "web",
+   "page": "https://pyu.edu.vn/",
+   "checked": "2026-12-24",
+   "doi_chieu": "trang chủ 2026-12-24"
+  },
+  "saodo": {
+   "source": "web",
+   "page": "http://saodo.edu.vn",
+   "checked": "2026-12-24",
+   "doi_chieu": "trang chủ 2026-12-24"
+  },
+  "vmu-na": {
+   "source": "web",
+   "page": "http://vmu.edu.vn",
+   "checked": "2026-12-24",
+   "doi_chieu": "trang chủ 2026-12-24"
+  },
+  "hvan": {
+   "source": "web",
+   "page": "https://hvannd.edu.vn",
+   "checked": "2026-12-24",
+   "doi_chieu": "trang chủ 2026-12-24"
+  },
+  "ttn": {
+   "source": "web",
+   "page": "https://www.ttn.edu.vn/",
+   "checked": "2026-12-24",
+   "doi_chieu": "trang chủ 2026-12-24"
+  },
+  "umphcm": {
+   "source": "web",
+   "page": "https://ump.edu.vn/",
+   "checked": "2026-12-24",
+   "doi_chieu": "trang chủ 2026-12-24"
+  },
+  "uth": {
+   "source": "web",
+   "page": "https://uth.edu.vn",
+   "checked": "2026-12-24",
+   "doi_chieu": "trang chủ 2026-12-24"
+  },
+  "hungvuong-hcm": {
+   "source": "web",
+   "page": "https://law.dhv.edu.vn/",
+   "checked": "2026-12-24",
+   "doi_chieu": "trang chủ 2026-12-24"
+  },
+  "humg": {
+   "source": "web",
+   "page": "https://tuyensinh.humg.edu.vn/",
+   "checked": "2026-12-24",
+   "doi_chieu": "trang chủ 2026-12-24"
+  },
+  "hvhq": {
+   "source": "web",
+   "page": "https://hocvienhaiquan.edu.vn/",
+   "checked": "2026-12-24",
+   "doi_chieu": "trang chủ 2026-12-24"
+  },
+  "hueuni-sp": {
+   "source": "web",
+   "page": "https://dhsphue.edu.vn/",
+   "checked": "2026-12-24",
+   "doi_chieu": "trang chủ 2026-12-24"
+  },
+  "tantrao": {
+   "source": "web",
+   "page": "https://daihoctantrao.edu.vn/",
+   "checked": "2026-12-24",
+   "doi_chieu": "trang chủ 2026-12-24"
+  },
+  "hufl": {
+   "source": "wikipedia",
+   "page": "https://vi.wikipedia.org/wiki/Trường_Đại_học_Ngoại_ngữ,_Đại_học_Huế",
+   "checked": "2026-12-24",
+   "doi_chieu": "chưa"
+  },
+  "tnue": {
+   "source": "wikipedia",
+   "page": "https://vi.wikipedia.org/wiki/Trường_Đại_học_Sư_phạm,_Đại_học_Thái_Nguyên",
+   "checked": "2026-12-24",
+   "doi_chieu": "chưa"
+  },
+  "hvlq": {
+   "source": "wikipedia",
+   "page": "https://vi.wikipedia.org/wiki/Học_viện_Lục_quân_(Việt_Nam)",
+   "checked": "2026-12-24",
+   "doi_chieu": "chưa"
+  },
+  "vinuni": {
+   "source": "wikipedia",
+   "page": "https://vi.wikipedia.org/wiki/Trường_Đại_học_VinUni",
+   "checked": "2026-12-24",
+   "doi_chieu": "chưa"
+  },
+  "vinhuni": {
+   "source": "web",
+   "page": "https://www.facebook.com/vinhuni.vn/",
+   "checked": "2026-12-24",
+   "doi_chieu": "đối chiếu chữ trong logo và nhiều nguồn 2026-12-24"
+  },
+  "hpmu": {
+   "source": "web",
+   "page": "https://www.facebook.com/bacsi.nguyenbaduy/",
+   "checked": "2026-12-24",
+   "doi_chieu": "đối chiếu chữ trong logo và nhiều nguồn 2026-12-24"
+  },
+  "dvtdt": {
+   "source": "web",
+   "page": "https://haitrieu.com/blogs/vector-logo-truong-dai-hoc-van-hoa-the-thao-va-du-lich-thanh-hoa-tucst/",
+   "checked": "2026-12-24",
+   "doi_chieu": "đối chiếu chữ trong logo và nhiều nguồn 2026-12-24"
+  },
+  "qnamuni": {
+   "source": "web",
+   "page": "https://logotruonghoc.vinadesign.vn/logo-truong-dai-hoc-quang-nam/",
+   "checked": "2026-12-24",
+   "doi_chieu": "đối chiếu chữ trong logo và nhiều nguồn 2026-12-24"
+  },
+  "pdu": {
+   "source": "web",
+   "page": "https://tuyensinh.pdu.edu.vn/thong-tin-tuyen-sinh-nam-2026/",
+   "checked": "2026-12-24",
+   "doi_chieu": "đối chiếu chữ trong logo và nhiều nguồn 2026-12-24"
+  },
+  "annd": {
+   "source": "web",
+   "page": "https://tinnhiemmang.vn/danh-ba-tin-nhiem/truong-dai-hoc-an-ninh-nhan-dan-1728546242",
+   "checked": "2026-12-24",
+   "doi_chieu": "đối chiếu chữ trong logo và nhiều nguồn 2026-12-24"
+  },
+  "hvbp": {
+   "source": "web",
+   "page": "https://xaydungso.vn/bai-viet-khac/huong-dan-thiet-ke-logo-bo-doi-bien-phong-viet-nam-vector-gia-re-tai-ha-noi-vi-cb.html",
+   "checked": "2026-12-24",
+   "doi_chieu": "đối chiếu chữ trong logo và nhiều nguồn 2026-12-24"
+  },
+  "bmtu": {
+   "source": "web",
+   "page": "https://abri.bmtu.edu.vn/",
+   "checked": "2026-12-24",
+   "doi_chieu": "đối chiếu chữ trong logo và nhiều nguồn 2026-12-24"
   }
  },
- "thieu": {
-  "hvbp": "không có web chính thức (P856); đối chiếu web: tiêu đề lệch: (không có); đối chiếu web: hvbp.vn: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_RE; wiki: không có tham số logo; không có P154",
-  "tnue": "không có web chính thức (P856); đối chiếu web: tnue.edu.vn: HTTP Error 403: Forbidden; đối chiếu web: tnue.vn: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_RE; wiki: không có tham số logo; không có P154",
-  "hpmu": "không có web chính thức (P856); đối chiếu web: www.hpmu.edu.vn: HTTP Error 500: Internal Server Error; đối chiếu web: tiêu đề lệch: (không có); đối chiếu web: hpmu.vn: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_RE; wiki: không có tham số logo; không có P154",
-  "saodo": "không có web chính thức (P856); đối chiếu web: favicon; đối chiếu web: saodo.vn: <urlopen error [SSL: CERTIFICATE_VERIFY_FAIL; đối chiếu web: sdu.edu.vn: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_RE; wiki: không có tham số logo; không có P154",
-  "vinhuni": "web: không tải được (HTTP Error 403: Forbidden); đối chiếu web: vinhuni.edu.vn: HTTP Error 403: Forbidden; đối chiếu web: tiêu đề lệch: Ban giám hiệu; đối chiếu web: www.webometrics.info: HTTP Error 404: Not Found; wiki: không có tham số logo; không có P154",
-  "hueuni-sp": "không có web chính thức (P856); đối chiếu web: hueunisp.edu.vn: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_RE; đối chiếu web: hueunisp.vn: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_RE; đối chiếu web: hued.edu.vn: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_RE; wiki: không có tham số logo; không có P154",
-  "hufl": "không có web chính thức (P856); đối chiếu web: hufl.edu.vn: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_RE; đối chiếu web: hufl.vn: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_RE; wiki: không có tham số logo; không có P154",
-  "bmtu": "không có web chính thức (P856); đối chiếu web: bmtu.edu.vn: <urlopen error _ssl.c:990: The handshake ope; đối chiếu web: bmtu.vn: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_RE; wiki: không có tham số logo; không có P154",
-  "hvhq": "không có web chính thức (P856); đối chiếu web: hvhq.edu.vn: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_RE; đối chiếu web: hvhq.vn: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_RE; wiki: không có tham số logo; không có P154",
-  "umphcm": "không có web chính thức (P856); đối chiếu web: umphcm.edu.vn: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_RE; đối chiếu web: umphcm.vn: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_RE; wiki: không có tham số logo; không có P154",
-  "hungvuong-hcm": "không có web chính thức (P856); đối chiếu web: hungvuonghcm.edu.vn: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_RE; đối chiếu web: hungvuonghcm.vn: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_RE; đối chiếu web: dhv.edu.vn: The read operation timed out; wiki: không có tham số logo; không có P154",
-  "annd": "web: không thấy ảnh logo rõ; đối chiếu web: annd.edu.vn: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_RE; đối chiếu web: annd.vn: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_RE; đối chiếu web: hannd.edu.vn: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_RE; wiki: không có tham số logo; không có P154",
-  "uth": "web: không tải được (timed out); đối chiếu web: quá nhỏ 38x38; đối chiếu web: /public/img/icon/a09.png: HTTP Error 404: Not Found; đối chiếu web: quá nhỏ 92x38; wiki: không có tham số logo; không có P154",
-  "pyu": "web chính thức chỉ dùng huy hiệu kỷ niệm 2007-2027; không tìm thấy logo thường (vi-wiki/Commons/Wikidata không có, favicon 40x40 quá nhỏ) — cùng loại TVU đã bị trả về",
-  "hanu": "logo Facebook, sai trường",
-  "humg": "toàn bộ trang (đầu, thân, chân trang, trang giới thiệu) chỉ dùng logo kỷ niệm 60 năm logo-60-nam, không có logo thường",
-  "vinuni": "icon quả địa cầu chung chung, không nhận ra trường",
-  "dvtdt": "ảnh chụp toà nhà",
-  "vmu-na": "trang chính thức chỉ còn lockup kỷ niệm 65 năm, không tìm thấy file logo thường",
-  "ttn": "banner \"Trang tuyển sinh\", không phải logo",
-  "hvan": "ảnh chụp sân khấu sự kiện, không phải logo",
-  "tantrao": "banner kỷ niệm 25 năm, không phải logo nhận diện",
-  "hueuni-kh": "ảnh chụp sự kiện, không phải logo",
-  "hvlq": "ảnh khung video, không phải logo",
-  "pdu": "ảnh chụp sinh viên nhận học bổng, không phải logo",
-  "ump-hn": "hình ngôi nhà, không phải logo trường",
-  "qnamuni": "logo trung tâm học liệu, không phải logo trường"
- }
+ "thieu": {}
 }

@@ -33,6 +33,10 @@
 .p-cup-cteam.win .p-cup-cname{font-weight:800;color:var(--ink)}
 .p-cup-cteam.lose{opacity:.5}
 .p-cup-cname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8rem;font-weight:600}
+/* màn dưới 1100px: tên trường xuống 2 dòng thay vì cụt "…" (dòng ô hẹp chỉ còn nhánh đấu ≥1100px) */
+@media (max-width:1099px){
+  .p-cup-cname{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
+}
 .p-cup-cwait{display:flex;align-items:center;min-height:40px;padding:6px 10px;color:var(--muted);font-size:.74rem;font-style:italic;cursor:default}
 
 /* ---- điện thoại: mỗi lúc một bảng; nhánh đấu là thẻ đối đầu từng trận ---- */
@@ -140,7 +144,7 @@
 .p-cupc-inv{margin:0;color:var(--muted);font-size:.78rem}
 .p-cupc-vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center}
 .p-cupc-side{display:grid;justify-items:center;gap:3px;min-width:0;text-align:center}
-.p-cupc-sname{font-size:.85rem;font-weight:700;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.p-cupc-sname{font-size:.78rem;font-weight:700;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 .p-cupc-scount{color:var(--muted);font-size:.7rem;font-variant-numeric:tabular-nums}
 .p-cupc-score{display:grid;justify-items:center;gap:2px;padding:0 6px}
 .p-cupc-score b{font-size:clamp(1.5rem,6vw,2.2rem);line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -249,14 +253,14 @@
 /* "Nóng nhất": trận sát nút nhất, rồi trận đông phiếu nhất trong ngày */
 .p-cupc-hot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;border:1px dashed var(--ink-soft);border-radius:12px;background:var(--sheet)}
 .p-cupc-hottag{flex:none;padding:3px 9px;border-radius:999px;background:#ffe9b3;color:#7a5b12;font-size:.66rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-.p-cupc-hotname{flex:1;min-width:0;font-size:.85rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-cupc-hotname{flex:1;min-width:0;font-size:.85rem;font-weight:600;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 /* trường mình không dự giải: lời nhắn rõ + đường thoát (rủ bạn chấm để tuần sau vào giải) */
 .p-cupc-norole{display:grid;gap:10px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid #d9a520;border-radius:12px;background:var(--sheet)}
 .p-cupc-norole p{margin:0;font-size:.88rem}
 /* tiến độ bầu: đếm "Đã bầu x/n trận" + gợi ý trận chưa bầu kế tiếp */
 .p-cupc-prog{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
 .p-cupc-progchip{flex:none;padding:4px 11px;border-radius:999px;background:var(--ink);color:#fff;font-size:.72rem;font-weight:800;white-space:nowrap}
-.p-cupc-prognext{flex:1;min-width:0;font-size:.82rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-cupc-prognext{flex:1;min-width:0;font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
 /* bầu đủ hết trận trong ngày: chúc mừng + rủ bạn kéo phiếu trận nóng nhất */
 .p-cupc-done{display:grid;gap:10px;justify-items:center;padding:14px;border:2px solid var(--ink);border-radius:14px;background:var(--sheet);text-align:center}
 .p-cupc-donetxt{margin:0;font-weight:800}
@@ -271,12 +275,28 @@
 @media (hover:hover){.p-cupc-cside:hover{background:var(--ink-soft)}}
 .p-cupc-cside.mine{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);background:var(--ink-soft)}
 .p-cupc-ccheck{width:12px;text-align:center;color:var(--ink);font-size:.72rem;font-weight:800}
-/* tên đội xuống hàng riêng, chiếm trọn bề ngang thẻ con, tối đa 2 dòng cho đủ tên ở 360px */
-.p-cupc-cname{grid-column:1/-1;grid-row:2;min-width:0;font-size:.78rem;font-weight:700;line-height:1.2;text-align:center;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* tên đội xuống hàng riêng, chiếm trọn bề ngang thẻ con; trần 3 dòng — tên thường tự wrap
+   2 dòng, chỉ tên ~40 ký tự mới dùng dòng 3, không tên nào phải cụt "…" */
+.p-cupc-cname{grid-column:1/-1;grid-row:2;min-width:0;font-size:.78rem;font-weight:700;line-height:1.2;text-align:center;white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .p-cupc-cv{color:var(--muted);font-size:.68rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 .p-cupc-cscore{flex:none;align-self:center;display:flex;align-items:baseline;gap:2px;padding:0 2px;font-variant-numeric:tabular-nums}
 .p-cupc-cscore b{font-size:1.05rem;color:var(--ink)}
 .p-cupc-cscore i{font-style:normal;color:var(--muted);font-size:.8rem}
+/* điện thoại: cột ✓ riêng chiếm 12px + cột logo chặn tên còn ~62px nên clamp2 vẫn ra "…";
+   bỏ cột ✓ (thành huy hiệu góc), tên lấy trọn bề ngang ô để đủ 2 dòng ở 360px */
+@media (max-width:720px){
+  /* hạng để theo thứ tự thẻ nên nút hạng bỏ trên điện thoại, trả bề ngang cho tên */
+  .p-cupc-ctop{gap:5px}
+  .p-cupc-card .p-cupc-ml{display:none}
+  .p-cupc-cside{grid-template-columns:auto;position:relative;padding:5px 3px}
+  .p-cupc-ccheck{position:absolute;top:3px;left:5px;width:auto}
+  .p-cupc-cname{font-size:.7rem;overflow-wrap:anywhere}
+  .p-cupc-cscore b{font-size:.92rem}
+  /* dòng tiến độ: chip + nút ở hàng trên, chữ "trận kế tiếp…" xuống hàng riêng trọn bề ngang */
+  .p-cupc-prog{gap:8px}
+  .p-cupc-prog .btn{order:1;margin-left:auto}
+  .p-cupc-prognext{order:2;flex:1 1 100%;font-size:.78rem}
+}
 .p-cupc-ctug{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--grid)}
 .p-cupc-ctug i{display:block;height:100%;transition:width .4s ease}
 .p-cupc-chint{margin:0;color:var(--muted);font-size:.74rem}

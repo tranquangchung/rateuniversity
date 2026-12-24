@@ -28,7 +28,7 @@ export const scoreColor = n => n == null ? 'var(--s0)' : `var(--s${Math.min(10, 
 export const scoreMark = (n, cls = '') => h('span', { class: `mark ${cls} ${n == null ? 'none' : ''}`, 'aria-label': n == null ? 'Chưa có điểm' : `${fmtScore(n)} trên 10` },
   n == null ? '–' : Number.isInteger(n) ? String(n) : fmtScore(n));
 // id có logo thật trong public/logos/ (lấy và cách thêm logo: docs/LOGO.md); không có thì dùng vòng tròn chữ
-const LOGO_IDS = new Set('agu ajc aof apag apd bafu bav bdu blu bvu cmcu csnd ctu ctump ctut cuulong dainam dau dav dhcd dhhp dhktyd dla dlu dnpu dntu donga dongdo dthu dtu due dut eiu epu fpt ftu fulbright giadinh hau haui hce hcmiu hcmuaf hcmuc hcmue hcmufa hcmunre hcmus hcmussh hcmut hcmute hdu hiu hlu hluv hmtu hmu hnmu hnue hoabinh hoasen hou hpu hpu2 htu huaf hub hubt huc huce huemed hufa huflit huit hul hunre hup huph hus hust hutech hvcs hvhc hvpn hvqy hvu ictu iuh kgu kma lhu mit-dn mta mtu muce nctu ndun neu nguyentrai nhacvien niem nttu ntu nute ou pccc phanthiet phenikaa phuongdong phuxuan pnt ptit pvu qbu qnu quangtrung qui rmit sgu siu skda spnttw stu tantao tbd tbu tbump tdmu tdtt-dn tdtt-hn tdtu tdu tgu thanglong thanhdo tlu tmu tnus tnut tuaf tueba tump tvu uah udn-ued ueb ued-hn uef ueh uel uet ufls ufm uhl uiad uit ukh ul-hn ulaw ulis ulsa uneti ussh-hn usth utb utc ute-dn utehy utt vaa vanlang vgu vhu viu vju vku vlute vmu vnam vnua vnuf vnufa vui vute vya yersin yhct'.split(' '));
+const LOGO_IDS = new Set('agu ajc annd aof apag apd bafu bav bdu blu bmtu bvu cmcu csnd ctu ctump ctut cuulong dainam dau dav dhcd dhhp dhktyd dla dlu dnpu dntu donga dongdo dthu dtu due dut dvtdt eiu epu fpt ftu fulbright giadinh hanu hau haui hce hcmiu hcmuaf hcmuc hcmue hcmufa hcmunre hcmus hcmussh hcmut hcmute hdu hiu hlu hluv hmtu hmu hnmu hnue hoabinh hoasen hou hpmu hpu hpu2 htu huaf hub hubt huc huce huemed hueuni-kh hueuni-sp hufa hufl huflit huit hul humg hungvuong-hcm hunre hup huph hus hust hutech hvan hvbp hvcs hvhc hvhq hvlq hvpn hvqy hvu ictu iuh kgu kma lhu mit-dn mta mtu muce nctu ndun neu nguyentrai nhacvien niem nttu ntu nute ou pccc pdu phanthiet phenikaa phuongdong phuxuan pnt ptit pvu pyu qbu qnamuni qnu quangtrung qui rmit saodo sgu siu skda spnttw stu tantao tantrao tbd tbu tbump tdmu tdtt-dn tdtt-hn tdtu tdu tgu thanglong thanhdo tlu tmu tnue tnus tnut ttn tuaf tueba tump tvu uah udn-ued ueb ued-hn uef ueh uel uet ufls ufm uhl uiad uit ukh ul-hn ulaw ulis ulsa ump-hn umphcm uneti ussh-hn usth utb utc ute-dn utehy uth utt vaa vanlang vgu vhu vinhuni vinuni viu vju vku vlute vmu vmu-na vnam vnua vnuf vnufa vui vute vya yersin yhct'.split(' '));
 const crestText = (s, cls = '') => h('span', { class: `crest ${cls} ${s.short.length > 5 ? 'long' : ''}`, 'aria-hidden': 'true', style: { background: s.color } }, s.short.slice(0, 8));
 export const hasLogo = s => LOGO_IDS.has(s.id);
 export const crest = (s, cls = '') => {
@@ -199,8 +199,10 @@ const CHEER_LINE = {
 export const cheer = (score, below, above) => {
   const line = CHEER_LINE[score] || '';
   if (below == null) return line;
-  if (below >= 55) return `${line} Bạn rộng tay hơn ${below}% người chấm trường này.`;
-  if (above >= 55) return `${line} Bạn khó tính hơn ${above}% người chấm trường này.`;
+  // Tròn 100% nói "hơn mọi người" — "hơn 100% người" nghe vô nghĩa; dưới 100% giữ nguyên câu cũ
+  const share = n => (n === 100 ? 'mọi người' : `${n}% người`);
+  if (below >= 55) return `${line} Bạn rộng tay hơn ${share(below)} chấm trường này.`;
+  if (above >= 55) return `${line} Bạn khó tính hơn ${share(above)} chấm trường này.`;
   return `${line} Điểm của bạn na ná mọi người.`;
 };
 /** Hoàn tác lượt chấm: trả về điểm cũ, hoặc xoá hẳn nếu trước đó chưa chấm. */

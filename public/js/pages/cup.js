@@ -66,6 +66,15 @@ export default async function (el, params, query) {
   // link rủ bầu cho đúng một trận ?a=<mã A>&b=<mã B> (từ /s/cup/<A>/<B>)
   const qa = query && query.get('a'), qb = query && query.get('b');
   const invPair = qa && qb ? [qa, qb] : null;
+  // giữ tham số rủ bầu khi đổi tab — không thì dòng "bạn đã được rủ" biến mất sau khi bấm tab
+  const invParams = (() => {
+    const q = new URLSearchParams();
+    if (invM != null) q.set('m', invM);
+    if (invS) q.set('s', invS);
+    if (qa && qb) { q.set('a', qa); q.set('b', qb); }
+    const s = q.toString();
+    return s ? '&' + s : '';
+  })();
   const tab = TABS.some(([k]) => k === (query && query.get('tab'))) ? query.get('tab') : 'hom-nay';
 
   const root = h('div', { class: 'p-cup page p-cupc' },
@@ -77,7 +86,7 @@ export default async function (el, params, query) {
         h('span', { class: 'p-cupc-intro2' }, ' Hết giờ Việt Nam là chốt kết quả.'))),
     h('nav', { class: 'p-cupc-tabs', 'aria-label': 'Mục trang cúp' },
       ...TABS.map(([k, label, short]) => h('a', {
-        href: `#/cup?tab=${k}`,
+        href: `#/cup?tab=${k}${invParams}`,
         class: k === tab ? 'on' : '',
         'aria-current': k === tab ? 'page' : null,
       },
@@ -87,7 +96,8 @@ export default async function (el, params, query) {
   const bodyEl = root.querySelector('.p-cupc-body');
   el.append(root);
 
-  const nameOf = id => { const s = schoolOf(id); return s ? (s.short || shortName(s)) : String(id); };
+  // tên dùng chung: luôn là tên rút gọn đọc được, khớp với tên trên thẻ trận
+  const nameOf = id => { const s = schoolOf(id); return s ? shortName(s) : String(id); };
   const fullName = id => { const s = schoolOf(id); return s ? s.name : String(id); };
   const fmtDay = d => `${d.slice(8, 10)}/${d.slice(5, 7)}`;
   const motionOK = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -365,7 +375,8 @@ export default async function (el, params, query) {
     if (!home || st.roster.some(t => t.school === home)) return null; // chỉ hiện khi trường mình KHÔNG có tên trong 32 đội
     const name = nameOf(home);
     return h('section', { class: 'p-cupc-norole' },
-      h('p', {}, `Tuần này ${name} không dự. Rủ bạn chấm ${name}, 32 trường được chấm nhiều nhất tuần sẽ vào giải tới.`),
+      h('p', {}, `Tuần này ${name} không dự giải.`),
+      h('p', {}, `Rủ bạn chấm ${name} — 32 trường được chấm nhiều nhất tuần sẽ vào giải tới.`),
       shareRow(home, { ve: 'truong' }));
   }
 
@@ -434,6 +445,7 @@ export default async function (el, params, query) {
       const id = k === 0 ? m.a : m.b;
       if (!id) return h('span', { class: 'p-cup-cteam p-cup-cwait' }, waitLabel(key, m.idx, k));
       const s = schoolOf(id);
+      // nhánh đấu desktop ô hẹp — thẻ tự hiện mã ngắn nên tên ở đây giữ mã ngắn
       const nm = s ? (s.short || shortName(s)) : String(id);
       const win = m.winner === (k === 0 ? 'a' : 'b');
       const lose = !!m.winner && !win;

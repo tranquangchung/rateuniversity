@@ -67,8 +67,11 @@ export default async function (el, params, query) {
     return h('div', { class: `sheet stack p-cmp-card${win ? ' p-cmp-win' : ''}` },
       crest(s),
       // bỏ nhãn "Trường A/B"; trên điện thoại hiện tên ngắn cho vừa hai ô cạnh nhau
+      // + dòng tên đọc được (bỏ tiền tố "Trường Đại học") bên dưới mã ngắn — chỉ "HUST"
+      // thì không biết đang so trường nào
       h('h2', {}, h('a', { href: `#/truong/${s.id}` },
-        h('span', { class: 'cmp-full' }, s.name), h('span', { class: 'cmp-short' }, s.short))),
+        h('span', { class: 'cmp-full' }, s.name), h('span', { class: 'cmp-short' }, s.short),
+        h('span', { class: 'cmp-sub' }, String(s.name).replace(/^(Trường Đại học|Đại học|Học viện)\s+/i, '')))),
       h('p', { class: 'muted small p-cmp-prov' }, s.province || ''),
       // mẫu mỏng (dưới 10 lượt) thì điểm tô mờ, kèm lời nhắc — đừng để "4,7 · 3 lượt" nhìn như kết luận
       // số bên trong là điểm xếp hạng; hàng chéo phía dưới vẫn là điểm TRUNG BÌNH học sinh hai trường đó cho nhau — đại lượng khác, giữ nguyên.

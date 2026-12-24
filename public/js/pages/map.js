@@ -53,6 +53,8 @@ export default async function mapPage(el) {
   let allBounds = null;
   let geoOk = false;
   const history = []; // các trường đã rời tới, để nút Hoàn tác quay lại
+  // sau khi chấm xong web tự chuyển sang trường kế tiếp — thẻ hiện nhãn cho biết đây là trường tự chuyển, không phải mình bấm
+  let autoNext = false;
 
   const cur = () => state.byId.get(currentId) || null;
   const myScore = s => (state.me && state.me.ratings ? state.me.ratings[s.id] : undefined) ?? null;
@@ -182,9 +184,13 @@ export default async function mapPage(el) {
     h('span', { class: 'p-map-lg' }, h('i', { class: 'p-map-sw', style: { background: scoreColor(null) } }), noneText),
     h('span', { class: 'p-map-lg' }, '1', h('span', { class: 'p-map-ramp' }, Array.from({ length: 10 }, (_, i) => h('i', { style: { background: scoreColor(i + 1) } }))), '10 điểm'),
     // Nói rõ số trong chấm là số trường trong cụm ngay trên chú giải — chỉ dựa tooltip khi rê chuột thì cảm ứng không thấy
-    h('span', { class: 'p-map-lg' }, h('b', { class: 'p-map-cluster' }, '5'), 'số trong chấm là số trường trong cụm', h('span', { class: 'p-map-more' }, '(viền là điểm trung bình)')));
+    h('span', { class: 'p-map-lg' }, h('b', { class: 'p-map-cluster' }, '5'), 'số trong chấm là số trường trong cụm', h('span', { class: 'p-map-more' }, '(viền là điểm trung bình)')),
+    h('span', { class: 'p-map-lg' }, h('i', { class: 'p-map-sw p-map-ring-home' }), 'vàng: trường của bạn'),
+    h('span', { class: 'p-map-lg' }, h('i', { class: 'p-map-sw p-map-ring-cur' }), 'đỏ: trường đang chấm'));
 
   const wrap = h('div', { class: 'p-map-canvas' });
+  const mapNote = h('p', { class: 'p-map-loading', role: 'status' }, 'Đang tải bản đồ…'); // mạng yếu: khung xanh trống vài giây nhìn như hỏng
+  wrap.append(mapNote);
   const mapEl = h('div', { class: 'p-map-leaflet', 'aria-label': 'Bản đồ các trường đại học Việt Nam' });
   wrap.append(mapEl);
   // Cột trái (bảng chuyện đang diễn ra + toolbar + chú giải + bản đồ) và panel chấm điểm
@@ -224,6 +230,10 @@ export default async function mapPage(el) {
     dragging: !isTouch,
     touchZoom: !isTouch,
   });
+  // Pane riêng cho nhãn tỉnh: trên hình tỉnh (overlayPane 400) nhưng DƯỚI cluster/
+  // marker trường (markerPane 600) — zoom vừa nhãn tỉnh hiện mà không đè số cụm
+  map.createPane('provpane');
+  map.getPane('provpane').style.zIndex = 450;
   mapEl.addEventListener('wheel', e => {
     if (e.ctrlKey || e.metaKey) { e.preventDefault(); map.setZoom(map.getZoom() + (e.deltaY < 0 ? 1 : -1)); }
   }, { passive: false });
@@ -321,46 +331,30 @@ export default async function mapPage(el) {
   wrap.append(zoomBox, jumps);
   // Hàng nút vùng LUÔN phủ trong bản đồ như desktop: ≤720px CSS dồn nó thành một
   // hàng cuộn ngang sát đáy bản đồ, nổi trên dòng ghi nguồn.
-  // Chú giải điện thoại thu vào nút "?" góc trái-trên: ≤720px legend dời vào trong canvas
-  // thành bảng nổi mặc định ẩn (bấm "?" mở/đóng), giải phóng chiều dọc cho bản đồ ≥320px.
+  // Chú giải điện thoại thu vào nút "?" góc trái-trên bản đồ: ≤720px legend ẩn mặc định,
+  // bấm "?" hiện thành card gọn ngay TRÊN khung bản đồ (dòng in-flow trong cột trái,
+  // không phải bảng nổi absolute trong khung — khung overflow:hidden nên bảng nổi dễ
+  // bị khung cắt khi chiều cao khung khác với lúc mở).
   const lgBtn = h('button', { class: 'btn p-map-lgbtn', type: 'button', 'aria-label': 'Chú giải màu bản đồ', 'aria-expanded': 'false' }, '?');
   legend.id = 'p-map-legend-pop';
   lgBtn.setAttribute('aria-controls', 'p-map-legend-pop');
   lgBtn.addEventListener('click', () => {
-    const open = wrap.classList.toggle('lg-open');
+    const open = left.classList.toggle('lg-open');
     lgBtn.setAttribute('aria-expanded', String(open));
   });
   wrap.append(lgBtn);
   const mqNarrow = matchMedia('(max-width:720px)');
+  // về màn rộng legend luôn hiện lại mặc định, bỏ trạng thái mở của điện thoại
   const placeLegend = () => {
-    if (mqNarrow.matches) {
-      if (legend.parentNode !== wrap) wrap.append(legend);
-    } else {
-      if (legend.parentNode !== left) left.insertBefore(legend, wrap);
-      wrap.classList.remove('lg-open');
+    if (!mqNarrow.matches) {
+      left.classList.remove('lg-open');
       lgBtn.setAttribute('aria-expanded', 'false');
     }
   };
   mqNarrow.addEventListener('change', placeLegend);
-  placeLegend();
 
   /* ---------- biển, đảo, ranh giới tỉnh ---------- */
   const islePts = ISLES.flatMap(i => [[i.lat, i.lng], ...i.dots]);
-  for (const i of ISLES) {
-    for (const d of i.dots) {
-      L.circleMarker(d, { radius: 2.4, stroke: false, fillColor: cssVar('--line'), fillOpacity: 1, interactive: false }).addTo(map);
-    }
-    // Nhãn quần đảo: divIcon rỗng, không dùng ảnh nào (thư mục images/ của Leaflet
-    // vendored không có nên icon marker mặc định bị hỏng). Nhãn đặt bên phải
-    // cụm chấm, chữ nhỏ xuống 2 dòng (CSS .p-map-isatip).
-    const isle = L.marker([i.lat, i.lng], {
-      icon: L.divIcon({ className: 'p-map-islept', iconSize: [2, 2], iconAnchor: [1, 1] }),
-      interactive: false, keyboard: false,
-    })
-      .bindTooltip(h('span', {}, i.name), { permanent: true, direction: 'right', offset: [3, -4], className: 'p-map-tip p-map-isatip' })
-      .addTo(map);
-    map.on('moveend zoomend resize', () => isle.getTooltip().update()); // nhãn có thể lệch khi khung nhìn đổi giữa lúc đang phóng
-  }
 
   // Khai báo TRƯỚC await — UI bấm được từ lúc dựng DOM, còn await fetch bên dưới
   // dừng mapPage vài giây với mạng chậm; bấm "Để sau"/tìm trường/bật "Tôi chấm"/"Ngẫu nhiên"
@@ -377,7 +371,7 @@ export default async function mapPage(el) {
       onEachFeature: (f, layer) => {
         const name = f && f.properties ? f.properties.name : null;
         if (!name) return;
-        layer.bindTooltip(h('span', {}, String(name)), { permanent: true, direction: 'center', className: 'p-map-tip p-map-provtip' });
+        layer.bindTooltip(h('span', {}, String(name)), { permanent: true, direction: 'center', className: 'p-map-tip p-map-provtip', pane: 'provpane' });
       },
     }).addTo(map);
     allBounds = gj.getBounds();
@@ -385,8 +379,28 @@ export default async function mapPage(el) {
   } catch (err) {
     console.warn('Không tải được vn-provinces.json:', err);
   }
+  mapNote.remove();
+  // quần đảo vẽ SAU hình tỉnh: mạng chậm thì fetch trên về muộn, nhãn đảo vẽ trước
+  // sẽ lơ lửng trên mặt biển trống không có đất liền làm mốc
+  for (const i of ISLES) {
+    for (const d of i.dots) {
+      L.circleMarker(d, { radius: 2.4, stroke: false, fillColor: cssVar('--line'), fillOpacity: 1, interactive: false }).addTo(map);
+    }
+    // Nhãn quần đảo: divIcon rỗng, không dùng ảnh nào (thư mục images/ của Leaflet
+    // vendored không có nên icon marker mặc định bị hỏng). Nhãn đặt bên phải
+    // cụm chấm, chữ nhỏ xuống 2 dòng (CSS .p-map-isatip).
+    const isle = L.marker([i.lat, i.lng], {
+      icon: L.divIcon({ className: 'p-map-islept', iconSize: [2, 2], iconAnchor: [1, 1] }),
+      interactive: false, keyboard: false,
+    })
+      .bindTooltip(h('span', {}, i.name), { permanent: true, direction: 'right', offset: [3, -4], className: 'p-map-tip p-map-isatip' })
+      .addTo(map);
+    map.on('moveend zoomend resize', () => isle.getTooltip().update()); // nhãn có thể lệch khi khung nhìn đổi giữa lúc đang phóng
+  }
   if (allBounds) for (const p of islePts) allBounds = allBounds.extend(p);
   else allBounds = L.latLngBounds(islePts);
+  // mốc zoom của lần fit = mốc so cho nhãn tỉnh (xem setZoomClass bên dưới)
+  let fitZoom = 5, fitPending = true;
   if (geoOk) {
     const mb = allBounds.pad(0.55);
     mb.extend([mb.getNorth(), 122.5]); // cho phép kéo rộng ra biển Đông, hết nhãn quần đảo
@@ -412,11 +426,19 @@ export default async function mapPage(el) {
       ? { paddingTopLeft: [8, 8], paddingBottomRight: [8, (jumps.offsetHeight || 38) + 60] }
       : { padding: [8, 8] };
     map.fitBounds(L.latLngBounds([8.4, 102.1], [23.4, east]), { ...pad, animate: animate !== false });
+    // fit không hoạt ảnh: zoom đích có ngay; còn lại chờ zoomend bắt mốc
+    if (animate === false) { fitPending = false; fitZoom = map.getZoom(); }
+    else fitPending = true;
   }
 
-  // Tên tỉnh chỉ hiện khi zoom ≥ 8
-  const setZoomClass = () => root.classList.toggle('p-map-z8', map.getZoom() >= 8);
-  map.on('zoomend', () => { setZoomClass(); drawSchools(); });
+  // Tên tỉnh hiện sau ~2 bậc zoom so với khung cả nước — mốc fit khác nhau giữa
+  // khung điện thoại/máy tính nên so tương đối, không so số zoom tuyệt đối
+  const setZoomClass = () => root.classList.toggle('p-map-zlab', map.getZoom() >= fitZoom + 2 - 0.01);
+  map.on('zoomend', () => {
+    if (fitPending) { fitPending = false; fitZoom = map.getZoom(); }
+    setZoomClass();
+    drawSchools();
+  });
   setZoomClass();
 
   /* ---------- vẽ các trường: chấm màu, cụm, toả tròn ---------- */
@@ -442,6 +464,8 @@ export default async function mapPage(el) {
         mapEl.querySelector(`[data-school="${s.id}"]`)?.focus({ preventScroll: true }); // chấm được vẽ lại, trả con trỏ về chỗ cũ
       });
     }
+    // vòng vàng = trường của bạn; vòng đỏ = trường đang chấm (chú giải giải thích hai vòng)
+    if (state.me && state.me.home === s.id) schoolLayer.addLayer(L.circleMarker(latlng, { radius: r + 4, color: '#d9a520', weight: 2.5, fill: false, interactive: false }));
     if (s.id === currentId && !asking) schoolLayer.addLayer(L.circleMarker(latlng, { radius: r + 5, color: cssVar('--red'), weight: 3, fill: false, interactive: false }));
   }
 
@@ -538,6 +562,7 @@ export default async function mapPage(el) {
   // Người dùng chủ động chọn trường (ô tìm, chấm trên bản đồ, "Trường tôi"): thẻ chấm điểm phải đổi theo ngay.
   function choose(id, zoom = false) {
     if (saving || !state.byId.has(id)) return;
+    autoNext = false; // mình chủ động chọn trường này — không còn là "trường tiếp theo"
     endAsk();
     if (currentId && currentId !== id) history.push(currentId);
     const s = state.byId.get(id);
@@ -563,11 +588,21 @@ export default async function mapPage(el) {
     if (e.detail.id) choose(e.detail.id, true); else renderCur();
   }
 
+  // Đưa trường đang chấm vào khung, nhảy thẳng tới chứ không trượt: đang trượt mà bấm +/− thì
+  // bản đồ dừng giữa đường, trường nằm ngoài khung. Đang phóng dở thì chờ phóng xong,
+  // vì lúc kết thúc Leaflet kéo khung về lại tâm cũ.
+  function panToSchool(s) {
+    if (!map || !s || s.lat == null || s.lng == null) return;
+    if (map._animatingZoom) { map.once('zoomend', () => later(() => { if (s.id === currentId) panToSchool(s); }, 0)); return; }
+    if (map.getBounds().pad(-0.08).contains([s.lat, s.lng])) return;
+    map.panTo([s.lat, s.lng], { animate: false });
+  }
+
   function setCurrent(id, pan = true) {
     currentId = id;
     if (commentTa) { commentTa.value = notes.get(id) || ''; commentDetails.open = !!commentTa.value; }
     const s = cur();
-    if (pan && map && s && s.lat != null && s.lng != null && !map.getBounds().pad(-0.08).contains([s.lat, s.lng])) map.panTo([s.lat, s.lng], { animate: true, duration: 0.4 });
+    if (pan) panToSchool(s);
     renderCur(); drawSchools();
   }
 
@@ -605,8 +640,8 @@ export default async function mapPage(el) {
         h('button', { class: 'btn', type: 'button', onclick: () => undoRate(s.id, before, post) }, 'Hoàn tác'));
       doneRow.hidden = false;
       const next = firstUnrated(s);
-      if (next) { history.push(s.id); setCurrent(next.id); }
-      else { renderCur(); toast(`Bạn đã chấm hết ${fmt(state.schools.length)} trường. Cảm ơn bạn!`); }
+      if (next) { autoNext = true; history.push(s.id); setCurrent(next.id); }
+      else { autoNext = false; renderCur(); toast(`Bạn đã chấm hết ${fmt(state.schools.length)} trường. Cảm ơn bạn!`); }
       renderLive();
     } catch (err) { if (!dead) toast(err.message); }
     finally {
@@ -627,13 +662,19 @@ export default async function mapPage(el) {
       await unrate(id, before);
       if (dead) return; // rời trang giữa lúc rút điểm — không đụng map/DOM đã gỡ
       doneRow.hidden = true; if (history[history.length - 1] === id) history.pop();
+      autoNext = false;
       setCurrent(id); renderLive();
       toast(before == null ? `Đã bỏ điểm của ${state.byId.get(id).short}.` : `${state.byId.get(id).short} trở lại ${before} điểm.`);
-    } catch (err) { if (!dead) toast(err.message); } finally { saving = false; }
+    } catch (err) { if (!dead) toast(err.message); }
+    finally {
+      saving = false;
+      if (!dead) setBusy(false); // hết nhịp khoá sau khi chấm đúng lúc đang rút điểm thì nút vẫn mờ — mở lại ở đây
+    }
   }
 
   function undo() {
     if (!history.length || saving) return;
+    autoNext = false;
     setCurrent(history.pop());
   }
 
@@ -642,6 +683,7 @@ export default async function mapPage(el) {
     if (!s || saving) return;
     const next = firstUnrated(s);
     if (!next) { toast('Không còn trường chưa chấm nào để chuyển tiếp.'); return; }
+    autoNext = false;
     history.push(s.id); setCurrent(next.id);
   }
 
@@ -653,6 +695,7 @@ export default async function mapPage(el) {
     const from = pool.length ? pool : others;
     const s = from[Math.floor(Math.random() * from.length)];
     if (cur()) history.push(cur().id);
+    autoNext = false;
     setCurrent(s.id);
   }
 
@@ -685,7 +728,9 @@ export default async function mapPage(el) {
     for (const x of [progress, scoreGrid, hintKeys, commentArea, actions]) if (x) x.hidden = false;
     const mine = myScore(s);
     curRow.replaceChildren(crest(s),
-      h('div', { class: 'p-map-name', title: s.name }, schoolLink(s)),
+      h('div', { class: 'p-map-name', title: s.name },
+        autoNext ? h('span', { class: 'p-map-nexttag' }, 'Trường tiếp theo') : null,
+        schoolLink(s)),
       // Khoanh đỏ = điểm xếp hạng (cùng số với Xếp hạng/So sánh/trang trường) — một con số mọi trang;
       // chưa lên hạng (<3 lượt) thì chữ xám ghi trung bình kèm nhãn, không trộn hai con số.
       h('div', { class: 'p-map-scorebox' }, scoreMark(s.points),

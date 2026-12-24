@@ -49,6 +49,8 @@ export default async function (el, params, query) {
   };
 
   const tabs = h('div', { class: 'row p-rank-tabs' });
+  // dòng gợi ý ngay dưới tab — nói rõ tab nào tính mọi trường, tab nào cần đủ lượt chấm
+  const sortHint = h('p', { class: 'muted small p-rank-hint' }, '');
   const paintTabs = () => { for (const b of tabs.children) b.setAttribute('aria-pressed', String(b.dataset.sort === sel.sort)); };
   for (const [v, t] of SORTS) {
     tabs.append(h('button', {
@@ -117,7 +119,7 @@ export default async function (el, params, query) {
     h('header', { class: 'stack' },
       h('h1', {}, 'Bảng xếp hạng'),
       expl),
-    filters, tabs, podiumBox, listBox);
+    filters, tabs, sortHint, podiumBox, listBox);
 
   async function reload() {
     listBox.replaceChildren(h('div', { class: 'empty' }, 'Đang tải bảng xếp hạng…'));
@@ -134,6 +136,10 @@ export default async function (el, params, query) {
     expl.textContent = sel.sort === 'most'
       ? (mqN.matches ? 'Số khoanh đỏ là điểm xếp hạng; bảng này xếp theo số lượt chấm.' : 'Xếp theo số lượt chấm; số khoanh đỏ là điểm xếp hạng.')
       : (mqN.matches ? 'Số khoanh đỏ là điểm xếp hạng.' : 'Số khoanh đỏ là điểm xếp hạng — đã cân bằng theo lượt chấm.');
+    const sortLabel = (SORTS.find(([v]) => v === sel.sort) || [])[1] || '';
+    sortHint.textContent = sel.sort === 'most'
+      ? `"${sortLabel}" tính mọi trường.`
+      : `"${sortLabel}" chỉ tính trường đủ 3 lượt chấm.`;
     const hits = q.trim() ? new Set(searchSchools(q).map(s => s.id)) : null;
     const rows = items.filter(it => {
       return !hits || hits.has(it.id);
@@ -183,10 +189,8 @@ export default async function (el, params, query) {
           h('span', { class: 'muted small num p-rank-meta' }, `${fmt(it.count)} lượt`),
           scoreMark(it.points))));
     }
-    listBox.replaceChildren(list, h('p', { class: 'muted small' },
-      sel.sort === 'most'
-        ? 'Bảng này gồm mọi trường đã có người chấm.'
-        : 'Trường cần ít nhất 3 lượt chấm mới được xếp hạng.'), ...rest);
+    // chú thích cuối trang bỏ — dòng gợi ý dưới tab đã nói cùng ý, giữ một chỗ cho dễ tìm
+    listBox.replaceChildren(list, ...rest);
   }
 
   paintTabs();
